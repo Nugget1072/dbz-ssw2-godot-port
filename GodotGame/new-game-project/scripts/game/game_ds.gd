@@ -98,6 +98,7 @@ func _ready() -> void:
 					print("IOHOOK f%d %08x <- %x (%d) " % [frames, a, v, sz], get_stack().slice(1, 11).map(func(d): return "%s:%d" % [d["function"], d["line"]]))
 	core.arm7.log_snd = Game.args.has("sndlog")
 	machine.boot(rom)
+	core.cpp_start()                                   # part 46: the C++ build of the translated game (cpp=0: GDScript)
 	if Game.args.has("capinterp"):
 		display.smooth = true
 	_pipe_setup()   # (before the QoL layer: PERFORMANCE MODE from the settings needs to know)
@@ -697,6 +698,8 @@ func _tick_end(pipelined: bool) -> void:
 		_plog.aud_us += Time.get_ticks_usec() - t_aud
 	if _sh_every > 0 and frames % _sh_every == 0:   # ramhash=N: whole-machine state hash (exactness check)
 		print("STATEHASH f%d %s %s" % [frames, state_hash(), _sh_aud.hex_encode()])
+		if Game.args.has("ramhash_parts") and frames >= int(Game.flag("ramhash_parts")):   # debug: each part's own hash
+			print("STATEPARTS f%d %s" % [frames, state_parts()])
 	if Game.args.has("gxdump") and Game.args.has("capture"):   # debug: gxdump=FROM:N -> capture/gx.bin (tools/bench_gx.gd)
 		var gp := Game.flag("gxdump").split(":")
 		var g0 := int(gp[0])
@@ -744,6 +747,8 @@ func _tick_end(pipelined: bool) -> void:
 			_t_step / 600000.0, _t_step_max / 1000.0, machine.t_lines / 600000.0, a7.t_driver / 600000.0, a7.t_mix / 600000.0, _t_draw / 600000.0])
 		_t_step_max = 0
 		machine.t_lines = 0
+		if Game.args.has("cppstats") and machine.core._cpp != null:   # part 46 debug: C++ -> GDScript callbacks per 600 frames
+			print("CPPSTATS f%d %s" % [frames, machine.core._cpp.stats(true)])
 		var core: DSCoreBase = machine.core
 		if core.prof_on:   # PROFILE=1 build of ds_game.gd: functions with the most own time in the last 600 frames
 			var ps: Dictionary = core.prof_self
@@ -944,4 +949,26 @@ func state_hash() -> String:
 	h.update(c.arm7.core7.W7)
 	h.update(c.arm7.sound.regs)
 	h.update(var_to_bytes(c.gx_cmds))
+	return h.finish().hex_encode()
+
+
+func state_parts() -> String:
+	var c: DSCoreBase = machine.core
+	var parts := [c.M.slice(0, 0x400000), c.M.slice(0x400000, 0x7E0000), c.M.slice(0x7E0000), c.IO, c.hw.pal, c.hw.oam,
+		c.arm7.core7.W7, c.arm7.sound.regs, var_to_bytes(c.gx_cmds)]
+	var names := ["ram0", "ram4", "dtcm", "io", "pal", "oam", "w7", "snd", "gx"]
+	var out := []
+	for i in parts.size():
+		out.append("%s:%s" % [names[i], _md5(parts[i]).substr(0, 8)])
+	var vb := []
+	for b in c.hw.bank:
+		vb.append(_md5(b).substr(0, 6))
+	out.append("vram:" + ",".join(vb))
+	return " ".join(out)
+
+
+func _md5(b: PackedByteArray) -> String:
+	var h := HashingContext.new()
+	h.start(HashingContext.HASH_MD5)
+	h.update(b)
 	return h.finish().hex_encode()

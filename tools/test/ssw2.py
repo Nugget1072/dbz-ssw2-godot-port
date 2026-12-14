@@ -29,6 +29,11 @@ Commands
                               `turbo perf`; prints menus / fight averages (ms per game frame) and the slowest frame from
                               the PERF lines. --mask F0000 = pinned to 4 E-cores (the Steam Deck stand-in of the round-2
                               audit; x1.5 for a Deck guess), --exe = the exported finished/ build instead of the editor.
+  cppdiff SCENARIO [--near F] [--span N]
+                              differential runner of the C++ build (part 46): plays a hashcheck scenario as the
+                              GDScript build (cpp=0) and as the C++ build with a state hash every frame (from F-N to F,
+                              F = the scenario's first differing checkpoint if not given), reports the first differing
+                              frame and the main-RAM ranges that differ after it.
   hashcheck [--record] [--only a,b] [--every N]
                               the exactness check of performance work (part 46): plays the SCENARIOS below headless
                               (`turbo pipeline=0 ramhash=N`) and compares their STATEHASH lines (whole machine + audio)
@@ -357,6 +362,59 @@ def cmd_hashcheck(a):
 
 
 
+def cmd_cppdiff(a):
+    to, inputs, flags = SCENARIOS[a.scenario]
+    near = a.near
+    if not near:
+        ref = os.path.join(LOCAL, "baselines", "hash", a.scenario + ".txt")
+        run = os.path.join(LOCAL, "runs", "hash_" + a.scenario + ".log")
+        old = [l.split()[1] for l in open(ref) if l.startswith("STATEHASH")]
+        new = {l.split()[1]: l.split()[2] for l in open(run, encoding="utf-8", errors="replace") if l.startswith("STATEHASH")}
+        refh = {l.split()[1]: l.split()[2] for l in open(ref) if l.startswith("STATEHASH")}
+        near = next(int(f[1:]) for f in old if refh[f] != new.get(f))
+    lo = max(1, near - a.span)
+    dumps = ",".join(str(f) for f in range(lo, near + 1))
+    logs = {}
+    for mode in ("gd", "cpp"):
+        d = os.path.join(LOCAL, "runs", "cppdiff_%s_%s" % (a.scenario, mode))
+        os.makedirs(d, exist_ok=True)
+        run_game("cppdiff_%s_%s" % (a.scenario, mode), to=near, inputs=inputs, headless=True, fast=True,
+                 flags=["turbo", "pipeline=0", "ramhash=1", "ramhash_parts=%d" % lo, "snap=" + d, "dumpram=" + dumps] + flags + (["cpp=0"] if mode == "gd" else []))
+        logs[mode] = {int(l.split()[1][1:]): l.split()[2] for l in open(d + ".log", encoding="utf-8", errors="replace") if l.startswith("STATEHASH")}
+        logs[mode + "_dir"] = d
+    first = next((f for f in range(lo, near + 1) if logs["gd"].get(f) != logs["cpp"].get(f)), None)
+    if first is None:
+        print("no difference between f%d and f%d" % (lo, near))
+        return 0
+    print("first differing frame: f%d" % first)
+    for mode in ("gd", "cpp"):
+        for l in open(logs[mode + "_dir"] + ".log", encoding="utf-8", errors="replace"):
+            if l.startswith("STATEPARTS f%d " % first):
+                print("  %-3s %s" % (mode, l.split(" ", 2)[2].strip()))
+    for f in (first - 1, first):
+        pa = os.path.join(logs["gd_dir"], "ram_%d.bin" % f)
+        pb = os.path.join(logs["cpp_dir"], "ram_%d.bin" % f)
+        if not (os.path.exists(pa) and os.path.exists(pb)):
+            continue
+        A, B = open(pa, "rb").read(), open(pb, "rb").read()
+        rng = []
+        i = 0
+        while i < len(A):
+            if A[i] != B[i]:
+                j = i
+                while j < len(A) and (A[j] != B[j] or (j + 8 < len(A) and A[j:j + 8] != B[j:j + 8])):
+                    j += 1
+                rng.append((i, j))
+                i = j
+            else:
+                i += 1
+        print("RAM after f%d: %d differing range(s)" % (f, len(rng)))
+        for i, j in rng[:40]:
+            print("  %08x-%08x  gd %s  cpp %s" % (0x02000000 + i, 0x02000000 + j, A[i:min(j, i + 16)].hex(), B[i:min(j, i + 16)].hex()))
+    print("(ram_F.bin = main RAM 0x02000000-0x023FFFFF; the parts above say which other part differs)")
+    return 1
+
+
 def cmd_bench(a):
     import re
     to, inputs, flags = SCENARIOS["fight"]
@@ -455,6 +513,8 @@ def main():
     sp.add_parser("export")
     q = sp.add_parser("bench"); q.add_argument("name"); q.add_argument("--mask", default=""); q.add_argument("--exe", action="store_true")
     q.add_argument("--runs", type=int, default=2); q.add_argument("--flags", default="")
+    q = sp.add_parser("cppdiff"); q.add_argument("scenario"); q.add_argument("--near", type=int, default=0)
+    q.add_argument("--span", type=int, default=20)
     q = sp.add_parser("hashcheck"); q.add_argument("--record", action="store_true"); q.add_argument("--only", default="")
     q.add_argument("--every", type=int, default=20); q.add_argument("--flags", default="")
     q = sp.add_parser("clip"); q.add_argument("run"); q.add_argument("--from", dest="frm", type=int, required=True)
@@ -486,6 +546,8 @@ def main():
         return cmd_export(a)
     elif a.cmd == "bench":
         return cmd_bench(a)
+    elif a.cmd == "cppdiff":
+        return cmd_cppdiff(a)
     elif a.cmd == "hashcheck":
         return cmd_hashcheck(a)
     elif a.cmd == "clip":

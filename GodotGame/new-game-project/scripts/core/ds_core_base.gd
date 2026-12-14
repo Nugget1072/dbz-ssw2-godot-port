@@ -286,8 +286,15 @@ func _bios_crc16(crc: int = 0, src: int = 0, n: int = 0, _d = 0, _e = 0, _f = 0,
 
 
 # ---------------------------------------------------------------- CPU state / interrupts
-var cpsr_if: int = 0       ## CPSR I (0x80) and F (0x40) bits
-var in_irq: bool = false
+## part 46: CPSR I/F and the in-IRQ flag live in a small array the C++ build shares (DSGameCpp reads / writes them in
+## place: _set_i without a callback); the properties keep every GDScript use as it was
+var _cpu := PackedInt64Array([0, 0])
+var cpsr_if: int:          ## CPSR I (0x80) and F (0x40) bits
+	get: return _cpu[0]
+	set(v): _cpu[0] = v
+var in_irq: bool:
+	get: return _cpu[1] != 0
+	set(v): _cpu[1] = 1 if v else 0
 
 
 ## sets the masked CPSR bits to `bits`, returns their previous value; re-enabling delivers pending IRQs
@@ -736,6 +743,7 @@ var io_hook: Callable:   ## debug: called as io_hook(addr, size, value) for ever
 	set(f):
 		io_hook = f
 		_io_hooked = f.is_valid()
+		_io_hook_changed()
 var _io_hooked: bool = false
 var disp_dirty: bool = true   ## part 46: a display register (0x04000000-7F, 0x04001000-7F) was written since the last line capture
 
@@ -853,3 +861,64 @@ func _do_sqrt() -> void:
 	while (res + 1) * (res + 1) <= p:
 		res += 1
 	IO.encode_u32(0x2B4, res)
+
+
+# ---------------------------------------------------------------- C++ build callbacks (part 46)
+## The translated game's C++ build (DSGameCpp, native/src/gen) calls back here for everything the GDScript runtime
+## owns: I/O registers, the interrupt flag, HLE, missing functions, fast paths and functions overridden in GDScript.
+## `sp` = the C++ code's stack pointer at the call (the GDScript build keeps it in _sp all the time).
+func _ncb_io_read(sp: int, a: int, size: int) -> int:
+	_sp = sp
+	return io_read(a, size)
+
+
+func _ncb_io_write(sp: int, a: int, size: int, v: int) -> void:
+	_sp = sp
+	io_write(a, size, v)
+
+
+func _ncb_st(sp: int, a: int, size: int, v: int) -> void:
+	_sp = sp
+	_st(a, size, v)
+
+
+func _io_hook_changed() -> void:   ## (DSGameFast: tells the C++ build)
+	pass
+
+
+## _set_i's interrupt delivery, when the C++ build's own _set_i found an enabled interrupt pending
+func _ncb_deliver(sp: int) -> void:
+	_sp = sp
+	_deliver_pending_irqs()
+
+
+func _ncb_set_i(sp: int, bits: int, mask: int) -> int:
+	_sp = sp
+	return _set_i(bits, mask)
+
+
+func _ncb_hle(sp: int, addr: int, a0: int, a1: int, a2: int, a3: int, a4: int, a5: int, a6: int, a7: int) -> int:
+	_sp = sp
+	return _hle(addr, a0, a1, a2, a3, a4, a5, a6, a7)
+
+
+## _icall's runtime-HLE branch (DSCoreBase._icall: `if hle.has(addr)`)
+func _ncb_hle_icall(sp: int, addr: int, a0: int, a1: int, a2: int, a3: int, a4: int, a5: int, a6: int, a7: int) -> int:
+	_sp = sp
+	return int((hle[addr] as Callable).call(a0, a1, a2, a3, a4, a5, a6, a7))
+
+
+func _ncb_missing(sp: int, addr: int) -> int:
+	_sp = sp
+	return _missing(addr)
+
+
+func _ncb_fast(sp: int, addr: int, a0: int, a1: int, a2: int) -> Variant:
+	_sp = sp
+	return _fast_call(addr, a0, a1, a2)
+
+
+## a translated function overridden in GDScript (QoL, fast paths): the most derived method
+func _ncb_f(sp: int, name: StringName, a0: int, a1: int, a2: int, a3: int, a4: int, a5: int, a6: int, a7: int, a8: int, a9: int, a10: int, a11: int) -> int:
+	_sp = sp
+	return call(name, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)

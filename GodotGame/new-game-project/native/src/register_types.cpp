@@ -1,5 +1,6 @@
 // GDExtension entry point of the native helpers (dsnative.gdextension).
 #include "ds_fs_native.h"
+#include "ds_game_cpp.h"
 #include "ds_gx_native.h"
 #include "ds_mem_native.h"
 #include "ds_sound_native.h"
@@ -14,6 +15,7 @@ using namespace godot;
 void initialize_dsnative(ModuleInitializationLevel p_level) {
 	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) return;
 	GDREGISTER_CLASS(DSFSNative);
+	GDREGISTER_CLASS(DSGameCpp);
 	GDREGISTER_CLASS(DSGXNative);
 	GDREGISTER_CLASS(DSMemNative);
 	GDREGISTER_CLASS(DSSoundNative);
