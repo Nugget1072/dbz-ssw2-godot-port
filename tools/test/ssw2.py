@@ -332,7 +332,7 @@ def cmd_hashcheck(a):
     for n in names:
         to, inputs, flags = SCENARIOS[n]
         d = run_game("hash_" + n, to=to, inputs=inputs, headless=True, fast=True,
-                     flags=["turbo", "pipeline=0", "ramhash=%d" % a.every] + flags)
+                     flags=["turbo", "pipeline=0", "ramhash=%d" % a.every] + flags + a.flags.split())
         lines = [l.rstrip() for l in open(d + ".log", encoding="utf-8", errors="replace") if l.startswith("STATEHASH ")]
         ref = os.path.join(bdir, n + ".txt")
         if a.record:
@@ -456,7 +456,7 @@ def main():
     q = sp.add_parser("bench"); q.add_argument("name"); q.add_argument("--mask", default=""); q.add_argument("--exe", action="store_true")
     q.add_argument("--runs", type=int, default=2); q.add_argument("--flags", default="")
     q = sp.add_parser("hashcheck"); q.add_argument("--record", action="store_true"); q.add_argument("--only", default="")
-    q.add_argument("--every", type=int, default=20)
+    q.add_argument("--every", type=int, default=20); q.add_argument("--flags", default="")
     q = sp.add_parser("clip"); q.add_argument("run"); q.add_argument("--from", dest="frm", type=int, required=True)
     q.add_argument("--to", type=int, required=True); q.add_argument("--out", required=True)
     q.add_argument("--scale", type=int, default=3); q.add_argument("--crf", type=int, default=18)

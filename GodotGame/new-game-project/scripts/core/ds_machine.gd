@@ -427,6 +427,7 @@ var _runs_done: Array = [[], []]         ## the last complete frame (lines 0..19
 var _lr_cache: Array = [null, null]      ## its line buffers, built on demand
 var _cap_a := PackedByteArray()          ## the registers of the last line captured (engine A, B)
 var _cap_b := PackedByteArray()
+var _capcheck: bool = Game.args.has("capcheck")   ## part 46 debug: verify every skipped line capture (CAPCHECK MISS)
 
 
 static func _sx28(v: int) -> int:
@@ -435,6 +436,14 @@ static func _sx28(v: int) -> int:
 
 
 func _capture_line(line: int) -> void:
+	if line != 0 and not _cb.disp_dirty:   # part 46: no display register written since the last capture: unchanged
+		if _capcheck and (_cb.IO.slice(0, 128) != _cap_a or _cb.IO.slice(0x1000, 0x1080) != _cap_b):
+			print("CAPCHECK MISS line %d frame %d" % [line, syncs])   # a display register changed without io_write
+		if line == 191:
+			_runs_done = _runs
+			_lr_cache = [null, null]
+		return
+	_cb.disp_dirty = false
 	var a: PackedByteArray = _cb.IO.slice(0, 128)
 	var b: PackedByteArray = _cb.IO.slice(0x1000, 0x1080)
 	if line == 0:

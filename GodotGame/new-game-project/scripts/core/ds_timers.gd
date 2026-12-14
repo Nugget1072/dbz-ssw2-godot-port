@@ -13,6 +13,7 @@ var counter := PackedInt32Array([0, 0, 0, 0])
 var reload := PackedInt32Array([0, 0, 0, 0])
 var control := PackedInt32Array([0, 0, 0, 0])
 var sub := PackedInt32Array([0, 0, 0, 0])   ## prescaler remainder in bus cycles
+var _on: int = 0                         ## part 46: bit n = timer n running (control bit 7), kept by write()
 
 
 func _init(c) -> void:
@@ -36,6 +37,7 @@ func write(o: int, size: int, v: int) -> void:
 				if (b & 0x80) != 0 and (was & 0x80) == 0:
 					counter[n] = reload[n]
 					sub[n] = 0
+				_on = (_on & ~(1 << n)) | ((1 << n) if (b & 0x80) != 0 else 0)
 
 
 func read(o: int, size: int) -> int:
@@ -57,6 +59,8 @@ func read(o: int, size: int) -> int:
 
 ## advance all running timers by `cycles` bus cycles; overflows reload and may raise IRQs
 func advance(cycles: int) -> void:
+	if _on == 0:
+		return                               # part 46: no timer running (the loop below would change nothing)
 	var prev_over := 0
 	for n in 4:
 		var c := control[n]

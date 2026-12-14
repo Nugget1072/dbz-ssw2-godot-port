@@ -1507,6 +1507,7 @@ func _stage_regs_defer(io0: PackedByteArray) -> void:
 			if m != 0:
 				_stg_regs.append([o, IO[o] & m, m])
 				IO.encode_u8(o, (IO[o] & ~m & 0xFF) | (io0[o] & m))
+				disp_dirty = true                        # part 46: DSMachine._capture_line
 	if _shuf_dbg():
 		print("CHT stage registers deferred to the VBlank: %s" % str(_stg_regs.map(func(e): return "%x:%x/%x" % e)))
 
@@ -1517,6 +1518,7 @@ func _stage_regs_apply() -> void:
 		return                                         # the BG uploads did not run this VBlank: wait for them
 	for e in _stg_regs:
 		IO.encode_u8(e[0], (IO[e[0]] & ~e[2] & 0xFF) | e[1])
+		disp_dirty = true                                # part 46: DSMachine._capture_line
 	_stg_regs.clear()
 
 

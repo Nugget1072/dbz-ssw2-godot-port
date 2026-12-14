@@ -737,6 +737,7 @@ var io_hook: Callable:   ## debug: called as io_hook(addr, size, value) for ever
 		io_hook = f
 		_io_hooked = f.is_valid()
 var _io_hooked: bool = false
+var disp_dirty: bool = true   ## part 46: a display register (0x04000000-7F, 0x04001000-7F) was written since the last line capture
 
 
 func io_write(addr: int, size: int, v: int) -> void:
@@ -777,6 +778,8 @@ func io_write(addr: int, size: int, v: int) -> void:
 		2: IO.encode_u16(o, v & 0xFFFF)
 		8: IO.encode_s64(o, v)   # 64-bit store (strd / stm of two words), e.g. DIV/SQRT operands
 		_: IO.encode_u32(o, v & 0xFFFFFFFF)
+	if o < 0x80 or (o < 0x1080 and o + size > 0x1000):
+		disp_dirty = true        # part 46: DSMachine._capture_line copies the display registers only after a write
 	if o >= 0x100 and o < 0x110:
 		timers.write(o, size, v)
 	elif o >= 0x280 and o < 0x2A0:
