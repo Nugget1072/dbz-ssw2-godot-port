@@ -26,7 +26,8 @@ var smooth: bool = false:            ## QoL frame rates above 60: draw in-betwee
 
 
 func _ready() -> void:
-	var core: DSGame = DSGame.new() if Game.args.has("noqol") else QoLGame.new()   # QoLGame: DSGame + cheat hooks
+	_sh_init()                                         # part 46: ramhash=N (state hash)
+	var core: DSGame = DSGameFast.new() if Game.args.has("noqol") else QoLGame.new()   # QoLGame: DSGameFast + cheat hooks
 	core.fs_native = Game.flag("fsnative", "1") != "0"   # debug: fsnative=0 = translated FSi_FindPath
 	machine = DSMachine.new(core)
 	machine.hang_ms = 10000
@@ -694,6 +695,8 @@ func _tick_end(pipelined: bool) -> void:
 	_push_audio()
 	if _plog != null:
 		_plog.aud_us += Time.get_ticks_usec() - t_aud
+	if _sh_every > 0 and frames % _sh_every == 0:   # ramhash=N: whole-machine state hash (exactness check)
+		print("STATEHASH f%d %s %s" % [frames, state_hash(), _sh_aud.hex_encode()])
 	if Game.args.has("gxdump") and Game.args.has("capture"):   # debug: gxdump=FROM:N -> capture/gx.bin (tools/bench_gx.gd)
 		var gp := Game.flag("gxdump").split(":")
 		var g0 := int(gp[0])
@@ -853,6 +856,12 @@ func _refresh() -> void:
 func _push_audio() -> void:
 	var snd: DSSound = machine.core.arm7.sound
 	var buf := snd.take_out()
+	if _sh_every > 0 and not buf.is_empty():   # ramhash: running hash of every audio sample produced
+		var ha := HashingContext.new()
+		ha.start(HashingContext.HASH_MD5)
+		ha.update(_sh_aud)
+		ha.update(buf.to_byte_array())
+		_sh_aud = ha.finish()
 	if Game.args.has("capture"):
 		_wav.append_array(buf)
 		return
@@ -906,3 +915,33 @@ func _save_wav(path: String) -> void:
 	f.store_buffer("data".to_ascii_buffer())
 	f.store_32(data.size())
 	f.store_buffer(data)
+
+
+# ---- STATE HASH (part 46, after the round-2 audit's tool) ------------------------------------------------------------
+## `ramhash=N`: every N game frames (after the frame and QoL's after_step, the game thread parked) print
+## "STATEHASH f<frame> <md5 of the whole machine> <running md5 of all audio>". The machine = main RAM, I/O registers,
+## the nine VRAM banks, palette, OAM, ARM7 work RAM, sound registers and this frame's 3D command log. Two runs with
+## the same inputs must print identical lines: the exactness check of every performance change (ssw2.py hashcheck,
+## docs/TESTING.md 37). Use with `turbo` (no pipelining: the next frame must not be running while hashing).
+var _sh_every: int = -1
+var _sh_aud := PackedByteArray()
+
+
+func _sh_init() -> void:
+	_sh_every = int(Game.flag("ramhash", "0"))
+
+
+func state_hash() -> String:
+	var c: DSCoreBase = machine.core
+	var h := HashingContext.new()
+	h.start(HashingContext.HASH_MD5)
+	h.update(c.M)
+	h.update(c.IO)
+	for b in c.hw.bank:
+		h.update(b)
+	h.update(c.hw.pal)
+	h.update(c.hw.oam)
+	h.update(c.arm7.core7.W7)
+	h.update(c.arm7.sound.regs)
+	h.update(var_to_bytes(c.gx_cmds))
+	return h.finish().hex_encode()

@@ -24,6 +24,16 @@ Commands
                               changing anything) -> local/baselines/TAG/
   pngdiff DIR_A DIR_B         pixel-compare same-named p<frame>.png captures of two runs
   export                      export the Windows release build into finished/ and copy README / BUGFIXES
+  bench NAME [--mask HEX] [--exe] [--runs N] [--flags "a b"]
+                              CPU cost per game frame (part 46): the hashcheck "fight" scenario headless, uncapped,
+                              `turbo perf`; prints menus / fight averages (ms per game frame) and the slowest frame from
+                              the PERF lines. --mask F0000 = pinned to 4 E-cores (the Steam Deck stand-in of the round-2
+                              audit; x1.5 for a Deck guess), --exe = the exported finished/ build instead of the editor.
+  hashcheck [--record] [--only a,b] [--every N]
+                              the exactness check of performance work (part 46): plays the SCENARIOS below headless
+                              (`turbo pipeline=0 ramhash=N`) and compares their STATEHASH lines (whole machine + audio)
+                              with local/baselines/hash/<scenario>.txt; --record writes those baselines (from the
+                              CURRENT code: record before changing anything). Machine- and GPU-independent.
   clip RUN --from F --to T --out FILE.mp4 [--scale 3] [--crf 18] [--top]
                               MP4 (H.264 + AAC) of a `run --every 1` capture: frames F..T with their part of the run's
                               audio.wav, nearest-neighbour scaled (--top: upper screen only). Needs ffmpeg (PATH or
@@ -90,7 +100,8 @@ def godot_cmd(windowed=True):
     return cmd
 
 
-def run_game(name, every=0, frm=1, to=0, inputs="", flags=(), cfg=None, headless=False, quit_at=None, timeout=3600):
+def run_game(name, every=0, frm=1, to=0, inputs="", flags=(), cfg=None, headless=False, quit_at=None, timeout=3600,
+             fast=False):
     if not os.path.isdir(os.path.join(PROJ, ".godot")):      # first run on this machine: import the project once
         subprocess.run(godot_cmd(False) + ["--import"], cwd=PROJ)
     os.makedirs(os.path.join(LOCAL, "runs"), exist_ok=True)
@@ -112,7 +123,8 @@ def run_game(name, every=0, frm=1, to=0, inputs="", flags=(), cfg=None, headless
     if inputs:
         args.append("inputs=" + inputs)
     args += list(flags)
-    cmd = godot_cmd(not headless) + ["res://scenes/GameDS.tscn", "--"] + args
+    # fast: --fixed-fps 60 = Godot frames as fast as the CPU allows (with `turbo`: one game frame each)
+    cmd = godot_cmd(not headless) + (["--fixed-fps", "60"] if fast else []) + ["res://scenes/GameDS.tscn", "--"] + args
     t0 = time.time()
     with open(d + ".log", "w", encoding="utf-8", errors="replace") as log:
         try:
@@ -291,6 +303,105 @@ def cmd_export(a):
     return r
 
 
+def _spam(start, end, step, key, hold=3):
+    return ",".join("%d:%s:%d" % (f, key, hold) for f in range(start, end, step))
+
+
+# hashcheck scenarios (part 46): name -> (last frame, inputs, flags). Inputs / flags are fixed forever once baselines
+# exist; add new scenarios instead of changing these.
+_FIGHT_ACTS = BATTLE_ACTIONS + ",6000:X+A:8,6200:R:60,6300:L:30,6400:Y:4,6412:Y:4,6424:Y:4"
+_MASH = ",".join([_spam(4200, 9000, 12, "Y", 3), _spam(4206, 9000, 60, "A", 3), _spam(4400, 9000, 400, "X+A", 8),
+                  _spam(4600, 9000, 500, "R+B", 4), _spam(4800, 9000, 700, "R", 60)])
+SCENARIOS = {
+    "intro": (2300, "100:Right:1", []),
+    "fight": (6600, BATTLE_PATH + "," + _FIGHT_ACTS, []),
+    "cheats": (6600, BATTLE_PATH + "," + _FIGHT_ACTS, ["cheats=character_shuffle,bomb_rain,ultra_instinct,vampire,"
+                                                       "body_change,hot_potato,ricochet_ki,assist_spam,infinite_ki",
+                                                       "weird=blood,after,dmgnum,confetti,flashy,hitbox", "shufseed=3"]),
+    "allstar": (9000, BATTLE_PATH + "," + _MASH, ["allstar=1", "asp1=0,6,1", "asmseed=4"]),
+    "bossrush": (9000, BATTLE_PATH + "," + _MASH, ["allstar=1", "bossrush=1", "brstart=15", "asp1=24,0,6", "asmseed=4"]),
+    "endless": (9000, BATTLE_PATH + "," + _MASH, ["allstar=1", "endless=1", "esseed=7", "asmseed=4"]),
+}
+
+
+def cmd_hashcheck(a):
+    names = a.only.split(",") if a.only else list(SCENARIOS)
+    bdir = os.path.join(LOCAL, "baselines", "hash")
+    os.makedirs(bdir, exist_ok=True)
+    bad = 0
+    for n in names:
+        to, inputs, flags = SCENARIOS[n]
+        d = run_game("hash_" + n, to=to, inputs=inputs, headless=True, fast=True,
+                     flags=["turbo", "pipeline=0", "ramhash=%d" % a.every] + flags)
+        lines = [l.rstrip() for l in open(d + ".log", encoding="utf-8", errors="replace") if l.startswith("STATEHASH ")]
+        ref = os.path.join(bdir, n + ".txt")
+        if a.record:
+            open(ref, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+            print("%s: recorded %d hashes -> %s" % (n, len(lines), ref))
+            continue
+        if not os.path.exists(ref):
+            print("%s: no baseline (run hashcheck --record on the reference code first)" % n)
+            bad += 1
+            continue
+        old = [l.rstrip() for l in open(ref, encoding="utf-8") if l.strip()]
+        first = next((i for i in range(min(len(old), len(lines))) if old[i] != lines[i]), None)
+        if first is None and len(old) == len(lines) and lines:
+            print("%s: %d/%d state hashes identical" % (n, len(lines), len(old)))
+        else:
+            bad += 1
+            where = old[first].split()[1] if first is not None else "length %d vs %d" % (len(lines), len(old))
+            print("%s: DIFFERENT (first at %s; %d vs %d hashes)" % (n, where, len(lines), len(old)))
+    if not a.record:
+        print("HASHCHECK: %s" % ("PASS" if bad == 0 else "FAIL (%d scenario(s))" % bad))
+    return 1 if bad else 0
+
+
+
+def cmd_bench(a):
+    import re
+    to, inputs, flags = SCENARIOS["fight"]
+    res = []
+    for r in range(a.runs):
+        d = os.path.join(LOCAL, "runs", "bench_%s_%d" % (a.name, r))
+        rom, sav = find_rom(), find_sav()
+        tmp_sav = d + ".sav"
+        shutil.copy(sav, tmp_sav)
+        os.chmod(tmp_sav, 0o644)
+        args = ["nds=" + rom, "sav=" + tmp_sav, "save=" + tmp_sav, RTC, "qolcfg=" + d + ".cfg", "quit_at=%d" % to,
+                "inputs=" + inputs, "turbo", "perf"] + flags + a.flags.split()
+        if a.exe:
+            exe = os.path.join(REPO, "finished", "DBZ_SSW2_Port.exe")
+            cmd = [exe, "--headless", "--fixed-fps", "60", "--"] + args
+            cwd = os.path.dirname(exe)
+        else:
+            cmd = godot_cmd(False) + ["--fixed-fps", "60", "res://scenes/GameDS.tscn", "--"] + args
+            cwd = PROJ
+        if a.mask:                                 # child processes inherit the affinity set at creation
+            cmd = ["cmd", "/c", "start", "/b", "/wait", "/affinity", a.mask] + cmd
+        t0 = time.time()
+        with open(d + ".log", "w", encoding="utf-8", errors="replace") as log:
+            subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=3600, cwd=cwd)
+        if os.path.exists(tmp_sav):
+            os.remove(tmp_sav)
+        perf = {}
+        for l in open(d + ".log", encoding="utf-8", errors="replace"):
+            m = re.match(r"PERF frames (\d+): step ([\d.]+) ms \(slowest ([\d.]+)", l)
+            if m:
+                perf[int(m.group(1))] = (float(m.group(2)), float(m.group(3)))
+        menu = [perf[f] for f in (1800, 2400, 3000) if f in perf]
+        fight = [perf[f] for f in (4800, 5400, 6000) if f in perf]
+        if not menu or not fight:
+            print("run %d: no PERF lines (see %s.log)" % (r, d))
+            continue
+        res.append((sum(x[0] for x in menu) / len(menu), sum(x[0] for x in fight) / len(fight), max(x[1] for x in fight)))
+        print("run %d: menus %.2f ms, fight %.2f ms, slowest fight frame %.1f ms (%.0f s)" % ((r,) + res[-1] + (time.time() - t0,)))
+    if res:
+        print("BENCH %s%s%s: menus %.2f  fight %.2f  slowest %.1f  (ms per game frame, mean of %d)" % (
+            a.name, " exe" if a.exe else "", " mask " + a.mask if a.mask else "",
+            sum(x[0] for x in res) / len(res), sum(x[1] for x in res) / len(res), max(x[2] for x in res), len(res)))
+    return 0
+
+
 DS_FPS = 59.8261                                       # the DS's frame rate (33.513982 MHz / 560190 cycles)
 
 
@@ -342,6 +453,10 @@ def main():
     q = sp.add_parser("baseline"); q.add_argument("--tag", default=default_tag())
     q = sp.add_parser("pngdiff"); q.add_argument("a"); q.add_argument("b")
     sp.add_parser("export")
+    q = sp.add_parser("bench"); q.add_argument("name"); q.add_argument("--mask", default=""); q.add_argument("--exe", action="store_true")
+    q.add_argument("--runs", type=int, default=2); q.add_argument("--flags", default="")
+    q = sp.add_parser("hashcheck"); q.add_argument("--record", action="store_true"); q.add_argument("--only", default="")
+    q.add_argument("--every", type=int, default=20)
     q = sp.add_parser("clip"); q.add_argument("run"); q.add_argument("--from", dest="frm", type=int, required=True)
     q.add_argument("--to", type=int, required=True); q.add_argument("--out", required=True)
     q.add_argument("--scale", type=int, default=3); q.add_argument("--crf", type=int, default=18)
@@ -369,6 +484,10 @@ def main():
         print("identical %d, different %d %s, missing %d" % (same, len(diff), diff[:10], len(miss)))
     elif a.cmd == "export":
         return cmd_export(a)
+    elif a.cmd == "bench":
+        return cmd_bench(a)
+    elif a.cmd == "hashcheck":
+        return cmd_hashcheck(a)
     elif a.cmd == "clip":
         return cmd_clip(a)
     else:

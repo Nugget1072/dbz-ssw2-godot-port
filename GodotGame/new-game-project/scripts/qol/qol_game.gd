@@ -1,5 +1,5 @@
 class_name QoLGame
-extends DSGame
+extends DSGameFast                       # part 46: runtime fast paths (scripts/core/ds_game_fast.gd)
 ## The translated game with the QoL cheats hooked in (part 13). Each override below replaces one translated game
 ## function (direct calls and function-pointer calls both reach it: GDScript methods are virtual, and the
 ## indirect-call table `_fn` holds method references). With every cheat off each override only calls the original

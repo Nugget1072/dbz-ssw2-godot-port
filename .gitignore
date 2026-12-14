@@ -33,3 +33,5 @@ local/
 ram_*.bin
 # the user's MP mockup is cut from the game's own portraits / plates (ROM-derived): local only
 docs/mp_mockup.png
+# the independent audit's folder (reports, logs, its tools): kept on disk, not in git
+audit/

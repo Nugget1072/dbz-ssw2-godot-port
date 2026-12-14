@@ -115,26 +115,55 @@ func step_end() -> bool:
 	if hang_ms <= 0:
 		_sem_done.wait()
 		return running
+	# part 46 (audit P-02 / B-01): block until the game thread parks. Until part 45 this polled with
+	# OS.delay_usec(200), which is Sleep(1) on Windows: the frame was noticed up to ~1.8 ms late (and up to 15.6 ms
+	# when Windows coarsens the timer of a covered, silent window: 10 fps). The hang detector is a watchdog thread.
+	if _wd == null:
+		_wd = Thread.new()
+		_wd.start(_watchdog)
+	_wait_seq += 1
+	_waiting = true
+	_sem_done.wait()
+	_waiting = false
+	if _wd_hung:
+		running = false                 # the game thread may still be running: nothing reads its state from now on
+		return false
+	return running
+
+
+## Hang watchdog (part 46): wakes every 250 ms; while the main thread has been waiting for the SAME frame for more
+## than hang_ms of running time (a jump between two wake-ups, the PC suspended or the process starved, counts at
+## most 300 ms: part 22 QA), it records what the game is doing (TRACE builds), sets the error and releases the main
+## thread, which then stops presenting frames. Off the frame path: no cost per frame.
+var _wd: Thread = null
+var _wd_quit: bool = false
+var _wd_hung: bool = false
+var _waiting: bool = false
+var _wait_seq: int = 0
+
+
+func _watchdog() -> void:
 	var t := Time.get_ticks_msec()
+	var seq := -1
 	var busy := 0
-	while not _sem_done.try_wait():
-		OS.delay_usec(200)
-		# time the game thread could have run: a jump between two polls (the PC asleep / suspended, the whole
-		# process frozen or starved) is not the game hanging (part 22 QA: a 12 s freeze stopped the game)
+	while not _wd_quit and not _wd_hung:
+		OS.delay_msec(250)
 		var now := Time.get_ticks_msec()
-		busy += mini(now - t, 100)
+		if _waiting and _wait_seq == seq:
+			busy += mini(now - t, 300)
+		else:
+			busy = 0
+			seq = _wait_seq if _waiting else -1
 		t = now
-		if busy > hang_ms:
-			# diagnostics: the game did not reach its vblank wait; record what it is doing (TRACE builds)
-			core.trace_log.clear()
+		if busy > hang_ms and _waiting and _wait_seq == seq:
+			core.trace_log.clear()          # diagnostics: the game did not reach its vblank wait
 			core.trace_stack = ""
 			core._tracing = true
 			OS.delay_msec(300)
 			core._tracing = false
 			error = "game thread busy for %d ms; stack %s\nlast calls:\n%s" % [hang_ms, core.trace_stack, "\n".join(core.trace_log.slice(-20))]
-			running = false
-			return false
-	return running
+			_wd_hung = true
+			_sem_done.post()                # release the waiting main thread
 
 
 ## The translated code cannot be interrupted; the game thread stays parked in its wait and dies with the
@@ -142,6 +171,7 @@ func step_end() -> bool:
 func stop() -> void:
 	_quit = true
 	running = false
+	_wd_quit = true
 
 
 # ------------------------------------------------------------------------------------------------ game thread
