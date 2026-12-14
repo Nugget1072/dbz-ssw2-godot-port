@@ -92,6 +92,7 @@ var _bar_empty := PackedByteArray()
 var _bar_endless := PackedByteArray()  ## part 38: the Mania bar's texture (+0x6000) = the Hard bar labelled ENDLESS
 var _bar_tour := PackedByteArray()   ## part 43: the Hard bar labelled TOURNAMENT (at +BAR_TOUR); _bar_empty = BOSS RUSH
 var tour_free := -1                  ## part 43: +BAR_TOUR was empty (1) / in use (0) before the first write (-1 unknown)
+var _bars_on := false                ## part 48: the Gamemode menu ran last frame (tour_free is re-decided at each entry)
 ## part 34 phase 4: the header plate (texture +0x1000, 256x32 4-bit, palette 0 = black 3 .. white 0xF greys): its
 ## "COURSE SELECT" re-lettered (QoLAllStarRecords.retitle, the same heavy italic capitals as the records page title)
 const HDR := 0x1000
@@ -189,7 +190,12 @@ func _tile_label(bank: PackedByteArray, o: int) -> PackedByteArray:
 ## after every game frame: the Gamemode menu's bar labels (`on` = the Gamemode menu runs: scene 0xB, QoLAllStar.MENU)
 func bars_frame(core, on: bool) -> void:
 	if not on:
+		if _bars_on:
+			_bars_on = false
+			tour_free = -1                   # part 48 (audit G-04): decided again at every entry, not once per run
+			_bar_seen = [-1, -1, -1]
 		return
+	_bars_on = true
 	var hw: DSHardware = core.hw
 	var sl: Array = hw.tex_slots[0]
 	if sl.size() != 1:
@@ -209,7 +215,7 @@ func bars_frame(core, on: bool) -> void:
 		_bar_empty = _bar_label(hard, "BOSS RUSH", font)   # part 43 (was EMPTY)
 		_bar_endless = _bar_label(hard, "ENDLESS", font)
 		_bar_tour = _bar_label(hard, "TOURNAMENT", font)   # part 43
-	if tour_free < 0:                    # part 43: the 4th bar's memory: nothing of the scene's there (checked once)
+	if tour_free < 0:                    # part 43: the 4th bar's memory: nothing of the scene's there (part 48: every entry)
 		var z := bank.slice(o + BAR_TOUR, o + BAR_TOUR + 0x2000)
 		tour_free = 1 if z.count(0) == z.size() or z == _bar_tour else 0
 		if dbg:

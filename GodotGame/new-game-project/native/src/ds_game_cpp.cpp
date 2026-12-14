@@ -1343,7 +1343,15 @@ static int line_step(Ctx &c) {
 	} else {
 		tmr_advance(c, LINE_CYCLES);
 	}
-	dsg7::a7_advance(LINE_CYCLES);
+	{
+		// part 48 (audit round 3, X-01): the ARM7's IPC writes run ARM9 IRQ handlers through GDScript; one may switch
+		// to another DS thread, which sets c.sp while it runs and leaves it there when it switches back (no ARM9
+		// C++ frame below this call restores it). The GDScript loop gets the current thread's stack pointer back with
+		// the switch (core._sp = a.sp); without this the next HBlank handler ran on the sound thread's stack.
+		const int64_t sp = c.sp;
+		dsg7::a7_advance(LINE_CYCLES);
+		c.sp = sp;
+	}
 	if (c.cpu[5] != 0) {
 		c.cpu[5] = 0;
 		raise_irq(c, 19);
@@ -1378,7 +1386,10 @@ static int line_step(Ctx &c) {
 } // namespace rt
 } // namespace dsg
 
+String DSGameCpp::build_stamp() { return String(DSN_STAMP); }
+
 void DSGameCpp::_bind_methods() {
+	ClassDB::bind_static_method("DSGameCpp", D_METHOD("build_stamp"), &DSGameCpp::build_stamp);
 	ClassDB::bind_method(D_METHOD("start", "core", "mref", "hooks", "hle", "fast_on"), &DSGameCpp::start);
 	ClassDB::bind_method(D_METHOD("set_watch", "on"), &DSGameCpp::set_watch);
 	ClassDB::bind_method(D_METHOD("set_native_paths", "display_list", "mem", "fs"), &DSGameCpp::set_native_paths);

@@ -73,7 +73,7 @@ C++) · `scripts/core/ds_game_fast.gd` (DSGameFast: fast paths, `cpp_start`) · 
   D = R, Enter = Start, Backspace = Select, mouse = touch (lower screen), F3 FPS, F11 fullscreen (remappable: CONTROLS).
 - Tests: `docs/TESTING.md`. **Off-identity after every change**: `py tools\test\ssw2.py offcheck` must PASS
   (battle 21/21 PNGs + 1382 `CHT f` lines, intro 221/221). **State hashes after every runtime / native change**:
-  `py tools\test\ssw2.py hashcheck` must PASS (2,125 checkpoints); `difflong` (C++ vs GDScript, 50,000 frames per
+  `py tools\test\ssw2.py hashcheck` must PASS (12 scenarios, 4,155 checkpoints since part 48; `cppsweep` = every addition alone, C++ vs GDScript); `difflong` (C++ vs GDScript, 50,000 frames per
   scenario) after translator / gd2cpp changes. Speed: `ssw2.py bench NAME --runs 3 [--mask F0000]` (TESTING 37). PNG baselines are per machine: the first session records
   the PC's own (`baseline`, on the delivered state, before any change); CHT lines are machine-independent.
 - **Delivery**: `py tools\test\ssw2.py export` (= `--export-release "Windows Desktop"` → `finished/DBZ_SSW2_Port.exe`,
@@ -101,6 +101,14 @@ C++) · `scripts/core/ds_game_fast.gd` (DSGameFast: fast paths, `cpp_start`) · 
 - Parts 1-34 were tested in a cloud sandbox without GPU (Mesa llvmpipe); now runs use the PC's GPU, so pictures can
   differ slightly from the llvmpipe baselines (record the PC's own; GPU-only bugs: docs/TESTING.md 5).
 - Exported builds resolve relative paths against the exe folder; settings.cfg / .sav / perflog.txt live next to the exe.
+- Player files (save, settings.cfg, records) go through `PortFiles` (scripts/core/port_files.gd, part 48): atomic
+  writes, a damaged file kept as .bak, `user://fallback_NAME` only when the exe folder is not writable. Editor / test
+  runs have their own user folder `%APPDATA%\DBZSSW2Port-dev` (project.godot `custom_user_dir_name.editor`); the exe
+  keeps `DBZSSW2Port`. A new `class_name` needs `godot --headless --path GodotGame/new-game-project --import` before
+  runs, or every script using it fails with "Identifier not declared".
+- Part 48: QoL effects emit GX commands as one packed display-list entry (`gx_cmds.append([-1, 0, n, words])`, see
+  QoLGame `_fx_box`), never one `io_write` per register; hot idle overrides are gated per frame in QoLGame `_gates()`
+  (a new feature that switches one of them on must be in its condition or the C++ build skips it: `cppsweep` shows it).
 - Game speed must be 59.83 frames/s on every PC (fixed-timestep accumulator in `game_ds.gd` `_process`; never clamp it
   below zero). Check: `--headless -- pacelog fakehz=N maxfps=N quit_at=1300` (TESTING 8) / `tools/windows/pace_test.bat`.
 - QoL code never edits generated code: override in `QoLGame`, off = `super` only; call game code from the main thread

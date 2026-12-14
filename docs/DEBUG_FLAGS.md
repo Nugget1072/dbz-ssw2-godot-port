@@ -36,7 +36,7 @@ Verified against `scripts/` + `tools/` (part 32). Procedures that use them: `doc
 | Flag | Meaning |
 |---|---|
 | `perf` | timings every 600 frames (step, scanlines, sound, 3D, refresh) |
-| `perflog` (or env `DBZ_PERFLOG=1`) | `perflog.txt` next to the exe; fields in `scripts/game/ds_perflog.gd`, docs/TOOLING.md parts 26/32 |
+| `perflog` (or env `DBZ_PERFLOG=1`) | `perflog.txt` next to the exe; fields in `scripts/game/ds_perflog.gd`, docs/TOOLING.md parts 26/32; part 48: a `PERFLOG f… long frame` line for every displayed frame of 100 ms or more (GameDS._process and its parts, game thread, render, outside GameDS, unaccounted) |
 | `noprof` | perflog / perf without the scanline timers |
 | `perfmark=F1,F2` | process CPU time at those frames |
 | `pacelog` | `PACE game <frames/s>` every 5 s |
@@ -47,7 +47,9 @@ Verified against `scripts/` + `tools/` (part 32). Procedures that use them: `doc
 | `smooth=0/1` | smooth motion (in-between frames) off / on |
 | `turbo` | one game frame per Godot frame; with `--headless --fixed-fps 60` = CPU benchmark of the game step |
 | `pipeline=0\|1\|auto` · `pipedbg` · `fakerender=MS` | frame pipelining (part 26) / print auto switches / simulated driver+present time |
-| `perfmode=1` | PERFORMANCE MODE on (part 32) |
+| `perfmode=1` | PERFORMANCE MODE on (part 32; part 48: no longer a setting, this flag is the only way on) |
+| `slowms=MS` | with `perf`: `PERF slow frame F: … ms` for every game frame slower than MS (default 40) |
+| `fxprof` | (part 48) `FXPROF` every 600 effect passes: µs per frame of each effect emitter (blood, afterimages, flashy ki, hit boxes, damage numbers …) |
 | `perfhalf=0\|1\|auto` | 30-fps cadence experiment (off by default) |
 | `fakeslow=MS` | every game frame MS longer (slow-CPU simulation) |
 
@@ -100,6 +102,8 @@ Verified against `scripts/` + `tools/` (part 32). Procedures that use them: `doc
 | `cheatdbg` | party ids, HP / ki / action / live projectiles every 10 frames; boss setup |
 | `shufseed=N` | CHARACTER / CHAOS SHUFFLE picks |
 | `stgseed=N` · `stglist=a,b,…` | STAGE SHUFFLE picks |
+| `rcseed=N` | (part 48, audit T-02) RANDOM CHARACTERS / RANDOM STAGE picks (QoLGame `rng`; without it: random, LAN seeds it) |
+| `musseed=N` | (part 48, audit T-02) RANDOM MUSIC's shuffle seed (else a random one per run, or the settings file's) |
 | `chaosat=F1,F2` | chaos swaps only at these frames |
 | `dashdbg` · `nodashfix` | motion / stun trace ("SPAM", "DSH fix"); boss dash fix off (A/B) |
 | `p2keys=F:MASK:N` | scripted P2 fighter input |

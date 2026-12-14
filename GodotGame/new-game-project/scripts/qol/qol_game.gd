@@ -45,8 +45,26 @@ func _on(name: String) -> bool:
 
 # ------------------------------------------------------------------------------------------------ damage
 ## FUN_020293A4(fighter, damage, type): the only place fighters lose HP from hits
+var port_dmg := false                    ## part 48 (audit C-03): damage of the port's own cheats (port_damage)
+
+
+## BOMB RAIN, HOT POTATO, the SMASH KNOCKBACK off-camera tick: their own damage, not a hit of player 1 or the enemy:
+## HARD MODE and ONE-HIT KO leave it alone (INFINITE HEALTH still protects player 1)
+func port_damage(r: int, dmg: int) -> int:
+	port_dmg = true
+	var v := f_020293a4(r, dmg, 0)
+	port_dmg = false
+	return v
+
+
+## part 48 (audit C-05): Z-VANISH's untouchable frames (+0x250 bit 0x40) and frozen fighters (0x800)
+func untouchable(r: int) -> bool:
+	return (_ld(r + 0x250, 4, false) & 0x840) != 0
+
+
 func f_020293a4(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
-	if (_vp_coll or _db_coll) and param_2 > 0 and not _vp_in:   # part 41 VAMPIRE / DRAGON BALL HUNT: the HP really lost
+	var dn := cheats != null and cheats.damage_numbers
+	if (_vp_coll or _db_coll or dn) and param_2 > 0 and not _vp_in:   # part 41 VAMPIRE / DRAGON BALL HUNT: the HP really lost
 		_vp_in = true                                  # (measured around the whole call: the cheats below count)
 		var hp0: int = _ld(param_1 + 0x24A, 2, true)
 		var rv := f_020293a4(param_1, param_2, param_3, _x3, _x4, _x5, _x6, _x7, _x8, _x9, _x10, _x11)
@@ -56,6 +74,8 @@ func f_020293a4(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int =
 			_vp.hit(param_1, lost)
 		if _db_coll:
 			_db.hit(param_1, lost)
+		if dn and lost > 0:
+			_w3_hit(param_1, lost)                      # part 24 DAMAGE NUMBERS (part 48, C-04: the HP really lost)
 		return rv
 	if _kb_on and param_2 > 0:
 		_kb_hit[param_1] = true                         # part 39 SMASH KNOCKBACK: scaled after the collision pass
@@ -65,17 +85,15 @@ func f_020293a4(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int =
 		_blood_hit(param_1, param_2)                    # part 22 BLOOD: droplets (drawing only)
 	if cheats != null and cheats.screen_shake and param_2 > 0:
 		shake_dmg = maxi(shake_dmg, param_2)            # part 23 SCREEN SHAKE: read by DSDisplay (picture only)
-	if cheats != null and cheats.damage_numbers and param_2 > 0:
-		_w3_hit(param_1, param_2)                       # part 24 DAMAGE NUMBERS (drawing only)
 	if cheats != null and not _gd_killing:             # (part 36 GREEN DEMON: its KO ignores the damage cheats)
 		var p1 := _helped(param_1)                     # part 27: in an MP battle both players count as "player 1"
-		if _on("hard_mode") and param_2 > 0:
+		if _on("hard_mode") and param_2 > 0 and not port_dmg:
 			# HARD MODE (part 18): enemy hits on player 1 do double damage; enemies take half damage, i.e. they have
 			# double health (HP is a signed 16-bit value: boss HP x2 would not fit, so the damage is halved instead)
 			param_2 = mini(param_2 * 2, 0x7FFF) if p1 else (param_2 + 1) / 2
 		if p1 and _on("infinite_health"):
 			param_2 = 0                          # the hit still lands (reaction, effects), no HP lost
-		elif (not p1 or _mp_on()) and param_2 > 0 and _on("one_hit_ko") and (_ld(param_1 + 0x250, 4, false) & 1) == 0:   # not guarding
+		elif (not p1 or _mp_on()) and param_2 > 0 and not port_dmg and _on("one_hit_ko") and (_ld(param_1 + 0x250, 4, false) & 1) == 0:   # not guarding
 			var r := super.f_020293a4(param_1, param_2, param_3)
 			if _ld(param_1 + 0x24A, 2, true) > 0:   # what the original does for a hit bigger than the HP left
 				if param_3 == 5:
@@ -323,6 +341,11 @@ func f_0202a40c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: i
 	_mda = [0, 0]                                      # part 29: per-side assists (MP battle)
 	_clone_free = []
 	_shuf_t = -1                                       # CHARACTER SHUFFLE: new battle, new timer
+	_shuf_frame = -1                                   # part 48 (audit N-01): all of P1's shuffle state, as P2's below:
+	_shuf_down = false                                 # a value left from an offline battle made the LAN host and
+	_shuf_wait = ""                                    # guest act differently at the first swap
+	_chaos_obj_frames = 0
+	_chaos_again = -1
 	_shuf_p2 = [-1, -1, false, "", 0, -1]              # part 27: P2's shuffle state (MP battle)
 	_tri_new.clear()                                   # TRIPLE KI BLASTS (part 18)
 	_chaos_sup.clear()                                 # CHAOS SHUFFLE (part 19)
@@ -357,7 +380,11 @@ func f_0202a40c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: i
 		_bc.reset()                                    # part 42 BODY CHANGE
 	if _zv != null:
 		_zv.reset()                                    # part 42 Z-VANISH
+	if cheats != null and _db == null and _on("dragon_balls"):
+		_DB_GD.prebuild(hw.rom)                        # part 48 (P-07): its art decoded on a worker before the first battle frame
 	if allstar != null and allstar.active:
+		if allstar.cpu_base < 0:                       # part 48 (G-06): the Option difficulty's level, for the records
+			allstar.cpu_base = _ld(0x020DD552, 1, false)
 		_br_loaded()                                   # part 43 BOSS RUSH: the first two enemies as bosses (`# ---- BOSS RUSH`)
 		_tn_loaded()                                   # part 43 TOURNAMENT: this round's CPU level (`# ---- TOURNAMENT`)
 	if cheats == null:
@@ -476,6 +503,7 @@ func f_020140c8(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int =
 	_lan_battle_start()                                # part 30: a LAN battle: the sync of LAN_DESIGN 1.2 (`# ---- LAN CORE`)
 	_mp_battle_start()                                 # part 27: `mpbattle=1` (debug) / per-battle MP state
 	_tn_battle_setup()                                 # part 43: a TOURNAMENT battle: both teams, stage (`# ---- TOURNAMENT`)
+	_party_stale()                                     # part 48 (audit C-08): a battle start that never reached the init
 	if cheats != null and _on("random_characters") and _party_saved.is_empty() and _ld(GAME_MODE, 4, false) != 2:
 		_randomize_party()
 		if _mp_on() and _party_saved2.is_empty():
@@ -515,11 +543,39 @@ func f_02013d60(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int
 	return r
 
 
-var rng := RandomNumberGenerator.new()
+var rng := _flag_rng("rcseed")   ## RANDOM CHARACTERS / RANDOM STAGE (part 48, T-02: debug `rcseed=N` fixes it)
+
+
+static func _flag_rng(flag: String) -> RandomNumberGenerator:
+	var r := RandomNumberGenerator.new()
+	if Game.args.has(flag):
+		r.seed = int(Game.flag(flag))
+	return r
 
 
 ## same number of members; fighters 0-25, at most one support (26-36), never only supports; a support goes last.
 ## side 1 (part 27): player 2's party (MP battle)
+## part 48 (audit C-08): a soft reset between FUN_020140C8 and the battle init FUN_02013D60 (on the VS screen) left the
+## real party saved: the next battle kept the select's new team unrandomised and then "restored" the old one over it.
+## A saved party whose random team is no longer in the party block (the select wrote another since) is dropped.
+var _party_rand: Array = [[], []]       ## the random team written per side ([3 ids, support, count])
+
+
+func _party_read(side: int) -> Array:
+	var pa := PARTY + side * 0xC
+	return [_ld(pa, 4, false), _ld(pa + 4, 4, false), _ld(pa + 8, 4, false), _ld(PARTY_SUPPORT + side * 4, 4, false),
+		_ld(PARTY_COUNT + side, 1, false)]
+
+
+func _party_stale() -> void:
+	if not _party_saved.is_empty() and _party_read(0) != _party_rand[0]:
+		if Game.args.has("cheatdbg"):
+			print("CHT random characters: a saved party from an unfinished battle start dropped")
+		_party_saved = []
+	if not _party_saved2.is_empty() and _party_read(1) != _party_rand[1]:
+		_party_saved2 = []
+
+
 func _randomize_party(side := 0) -> void:
 	var pa := PARTY + side * 0xC
 	var ps := PARTY_SUPPORT + side * 4
@@ -542,6 +598,7 @@ func _randomize_party(side := 0) -> void:
 		_st(pa + k * 4, 4, ids[k] if k < n else 38)
 	_st(ps, 4, support)
 	_st(pc, 1, n)
+	_party_rand[side] = _party_read(side)
 
 
 # ------------------------------------------------------------------------------------------------ assist spam
@@ -1099,6 +1156,8 @@ func _shuffle_panel(f: int) -> void:
 		_shuf_panel = true
 		f_0201b78c()
 		_shuf_panel = false
+		if _panel_cache.size() >= PANEL_CACHE_MAX:     # part 48 (audit C-06): bounded (oldest triple out)
+			_panel_cache.erase(_panel_cache.keys()[0])
 		_panel_cache[key] = _panel_record(bg)
 	for k in 3:
 		_st(party + k * 4, 4, keep[k])
@@ -1134,6 +1193,7 @@ func f_02006e50(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int =
 func f_0200077e(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0, a5: int = 0, a6: int = 0, a7: int = 0, a8: int = 0, a9: int = 0, a10: int = 0, a11: int = 0) -> int:
 	if _shuf_panel or _stg_busy:                       # (STAGE SHUFFLE: the stage loader's waits)
 		_zm_gate()
+		_gates()
 		return a0
 	if _lb_at != -1:
 		_lb_debug_tick()                               # LEADERBOARD (part 23): debug flag lbreset=F only
@@ -1141,6 +1201,7 @@ func f_0200077e(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0,
 		_se_test()                                     # part 39 debug `setest`: every battle sound in turn
 	var r := super.f_0200077e(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
 	_zm_gate()                                         # (a new game frame starts here)
+	_gates()
 	return r
 
 
@@ -1159,6 +1220,63 @@ func _hooks_init() -> void:
 	_hook_set("f_020a71c8", _w3_in)
 	_zm_live = true
 	_zm_gate()
+	_gate_live.clear()
+	_gate_sig = -1
+	_gates()
+	_vbl_gate()
+
+
+## part 48 (audit P-02): the gates of the hot overrides that only call super while their features are off, worked out
+## once per game frame (VBlank wait) from what can switch them on: settings, cheats, sessions, debug flags. Every
+## condition is the feature being ON, not busy, so a feature starts in the frame it would have started anyway; state
+## that changes inside a frame (loading flags, All-Star / tournament battle flags) opens its gate where it is set
+## (_vbl_gate, the setters below). The GDScript build (cpp=0) runs every override always: `hashcheck` / `cppsweep`
+## compare the two, so a gate that is shut too early shows up as a different state hash.
+var _gate_live := {}
+
+
+func _gate(nm: String, live: bool) -> void:
+	if _gate_live.get(nm, null) != live:
+		_gate_live[nm] = live
+		_hook_set(nm, live)
+
+
+var _gate_sig := -1
+
+
+func _gates() -> void:
+	var c := cheats
+	# what the gates depend on, read cheaply (~5 us): the lookups below run only when it changes
+	var sig := (int(allstar != null and allstar.active) | int(mp != null and (mp.active or mp.lan)) << 1
+		| int(_rz.is_empty()) << 2 | int(_tri_new.is_empty() and _tri_turn.is_empty()) << 3 | int(_asb_on) << 4
+		| int(_tn_on) << 5 | int(_dash_dbg != 0) << 6 | int(_p2keys_dbg != 0) << 7)
+	if c != null:
+		sig ^= (c.cheats.hash() << 8) ^ (int(c.detailed_shadows) | int(c.blood) << 1 | int(c.afterimages) << 2
+			| int(c.flashy_ki) << 3 | int(c.ko_confetti) << 4 | int(c.damage_numbers) << 5 | int(c.rainbow_ki) << 6
+			| int(c.hitboxes) << 7 | int(bool(c.get("epic_mode"))) << 8) << 40   # (BOMB RAIN: in the cheats dictionary)
+	if sig == _gate_sig:
+		return
+	_gate_sig = sig
+	if _epic_on():
+		_epic_prebuild()                               # part 48 (P-11)
+	var anyc: bool = c != null and c.cheats_on() > 0
+	var fx: bool = c != null and (c.detailed_shadows or _fx_any())
+	_gate("f_0202954c", anyc or fx or (mp != null and (mp.active or mp.lan)) or not _rz.is_empty() or _dash_dbg != 0 or _p2keys_dbg != 0
+		or _p1hp_at >= 0 or _p2hp_at >= 0 or _rzult)
+	_gate("f_02011384", fx)
+	_gate("f_0201e5bc", c != null and (_on("ultra_instinct") or _on("smash_knockback") or _on("hot_potato")
+		or _on("vampire") or _on("dragon_balls")))
+	_gate("f_020209e0", c != null and (_on("ki_homing") or _on("triple_ki") or _on("ricochet_ki"))
+		or not _tri_new.is_empty() or not _tri_turn.is_empty())
+	_gate("f_020010f4", (allstar != null and allstar.active) or _asb_on or _tn_on)
+	_gate("f_02013064", allstar != null and allstar.active)
+
+
+## f_0201098c / f_02006518 (VBlank handlers): only while a loader runs or stage registers wait for the VBlank
+func _vbl_gate() -> void:
+	var live := _shuf_loading or _stg_busy or not _stg_regs.is_empty()
+	_gate("f_0201098c", live)
+	_gate("f_02006518", live)
 
 
 ## [total free bytes, largest free block] of the main heap (NNS expanded heap: free list head at +0x24, block
@@ -1332,7 +1450,10 @@ const VRAM_MGR := 0x020DE380             ## u32 -> texture VRAM / palette manage
 var _stg_t := -1                         ## battle frames since the last swap (-1: battle not started yet)
 var _stg_frame := -1
 var _stg_n := 0                          ## swaps this run
-var _stg_busy := false                   ## the stage loader runs for a swap
+var _stg_busy := false:                  ## the stage loader runs for a swap
+	set(v):
+		_stg_busy = v
+		_vbl_gate()                                    # part 48 (P-02)
 var _stg_wait := ""
 var _stg_rng := RandomNumberGenerator.new()
 var _stg_seeded := false
@@ -1528,6 +1649,7 @@ func _stage_regs_defer(io0: PackedByteArray) -> void:
 				_stg_regs.append([o, IO[o] & m, m])
 				IO.encode_u8(o, (IO[o] & ~m & 0xFF) | (io0[o] & m))
 				disp_dirty = true                        # part 46: DSMachine._capture_line
+	_vbl_gate()                                        # part 48 (P-02)
 	if _shuf_dbg():
 		print("CHT stage registers deferred to the VBlank: %s" % str(_stg_regs.map(func(e): return "%x:%x/%x" % e)))
 
@@ -1540,6 +1662,7 @@ func _stage_regs_apply() -> void:
 		IO.encode_u8(e[0], (IO[e[0]] & ~e[2] & 0xFF) | e[1])
 		disp_dirty = true                                # part 46: DSMachine._capture_line
 	_stg_regs.clear()
+	_vbl_gate()                                        # part 48 (P-02)
 
 
 ## move both active fighters, the effect objects and the camera from the old bounds' centre / ground line (bottom)
@@ -1606,6 +1729,7 @@ const BATTLE_STATE := 0x020DD4C5         ## u8 battle scene state (FUN_020010E4)
 ## after a redraw the queued character uploads (layer, bytes), the three map buffers and globals +0xCE0..+0xCE3 are
 ## kept per party-id triple; the same triple later is put back from the copies (same uploads, same maps).
 var _panel_cache := {}
+const PANEL_CACHE_MAX := 64              ## part 48: at most this many triples (~50 KB each) per battle
 var _panel_ups := []
 
 
@@ -1652,7 +1776,10 @@ func _put(a: int, b: PackedByteArray) -> void:
 ## skip is the fix. Only reads with ROM offset, length and destination aligned use DMA (ROM: only ghn_img.arc
 ## whole), so it is rare. Debug: `noloadskip` turns the skip off, `dmaread` adds an aligned 0x26600-byte DMA read
 ## (ghn_img.arc into 0x02780000) to every character swap: with both → freeze at the first swap; `dmaread` alone runs.
-var _shuf_loading := false
+var _shuf_loading := false:
+	set(v):
+		_shuf_loading = v
+		_vbl_gate()                                    # part 48 (P-02)
 
 
 func f_0201098c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
@@ -1944,46 +2071,39 @@ func _sil_draw(p: int, sx: int, sy: int, z: int, g: int) -> void:
 ## sprite object p's own textured quad (texture, palette, texcoord flip, texture matrix as FUN_02011384 sets them)
 ## under the position matrix m (MTX_MULT_4x3 rows), with POLYGON_ATTR `attr` and vertex colour `col`
 func _spr_emit(p: int, m: Array, attr: int, col: int, pal: int = -1) -> void:
+	# part 48 (audit P-01): the same commands as one packed display-list entry (see _fx_box)
 	var fl: int = _ld(p + 0x3E, 2, false)
-	io_write(0x4000440, 4, 2)                         # MTX_MODE position
-	io_write(0x4000444, 4, 0)                         # MTX_PUSH
+	var w := PackedInt32Array([0x10, 2, 0x11, 0x19])  # MTX_MODE position, MTX_PUSH, MTX_MULT_4x3
 	for v in m:
-		io_write(0x4000464, 4, int(roundf(v * 4096.0)) & 0xFFFFFFFF)   # MTX_MULT_4x3
-	io_write(0x4000440, 4, 3)                         # texture matrix as the drawer sets it
-	io_write(0x4000454, 4, 0)
+		w.append(int(roundf(v * 4096.0)))
+	w.append_array([0x10, 3, 0x15])                   # texture matrix as the drawer sets it (MTX_IDENTITY)
 	if (fl & 0x30) != 0:
 		var w5: int = _ld(p + 0x14, 4, true)
-		io_write(0x400046C, 4, ((w5 + ((w5 >> 16 & 0xFFFF) >> 15)) >> 17) << 12)
-		io_write(0x400046C, 4, 0x1000)
-		io_write(0x400046C, 4, 0x1000)
-	io_write(0x4000440, 4, 2)
+		w.append_array([0x1B, ((w5 + ((w5 >> 16 & 0xFFFF) >> 15)) >> 17) << 12, 0x1000, 0x1000])   # MTX_SCALE
 	var fmt: int = _ld(p + 0xC, 4, true)
 	var tp: int = (_ld(_ld(p, 4, false), 4, false) >> 3) | (fmt << 26) | 0x40000000 | (_ld(p + 0x10, 1, false) << 20) \
 		| (_ld(p + 0x11, 1, false) << 23) | (0x20070000 if (fl & 0x20) != 0 else 0x20030000)
-	io_write(0x40004A8, 4, tp & 0xFFFFFFFF)          # TEXIMAGE_PARAM: the fighter's own texture
-	io_write(0x40004AC, 4, (_ld(p + 8, 2, false) if pal < 0 else pal) >> (3 if fmt == 2 else 4))   # (part 39: another palette)
-	io_write(0x40004A4, 4, attr)
-	io_write(0x4000480, 4, col)
-	io_write(0x4000500, 4, 1)                         # BEGIN quads
 	var u0: int = ((_ld(p + 0x20, 4, true) << 8) >> 16) & 0xFFFF
 	var v0: int = ((_ld(p + 0x24, 4, true) << 8) >> 16) & 0xFFFF
 	var u1: int = ((_ld(p + 0x28, 4, true) << 8) >> 16) & 0xFFFF
 	var v1: int = ((_ld(p + 0x2C, 4, true) << 8) >> 16) & 0xFFFF
-	var flip: int = fl & 3
-	if (flip & 1) != 0:
+	if (fl & 1) != 0:
 		var t := u0
 		u0 = u1
 		u1 = t
-	if (flip & 2) != 0:
+	if (fl & 2) != 0:
 		var t2 := v0
 		v0 = v1
 		v1 = t2
-	for c in [[u0, v0, 0xF800F800], [u0, v1, 0x0800F800], [u1, v1, 0x08000800], [u1, v0, 0xF8000800]]:
-		io_write(0x4000488, 4, c[0] | (c[1] << 16))  # TEXCOORD
-		io_write(0x400048C, 4, c[2])                  # VTX_16 (x, y)
-		io_write(0x400048C, 4, 0)                     # (z)
-	io_write(0x4000504, 4, 0)                         # END
-	io_write(0x4000448, 4, 1)                         # MTX_POP
+	w.append_array([0x10, 2, 0x2A, tp & 0xFFFFFFFF,   # TEXIMAGE_PARAM: the fighter's own texture
+		0x2B, (_ld(p + 8, 2, false) if pal < 0 else pal) >> (3 if fmt == 2 else 4),   # (part 39: another palette)
+		0x29, attr, 0x20, col, 0x40, 1,               # POLYGON_ATTR, COLOR, BEGIN quads
+		0x22, u0 | (v0 << 16), 0x23, 0xF800F800, 0,   # TEXCOORD, VTX_16
+		0x22, u0 | (v1 << 16), 0x23, 0x0800F800, 0,
+		0x22, u1 | (v1 << 16), 0x23, 0x08000800, 0,
+		0x22, u1 | (v0 << 16), 0x23, 0xF8000800, 0,
+		0x41, 0x12, 1])                               # END, MTX_POP
+	gx_cmds.append([-1, 0, w.size(), w])
 
 
 # ---- CHAOS SHUFFLE FIXES (part 19) -----------------------------------------------------------------------------
@@ -2609,6 +2729,7 @@ func _epic_desc(pp: int, sp: int, map_p: int, text: String) -> void:
 	var size: int = _ld(sp, 4, false)
 	if chars_p == 0 or map_p == 0 or size <= 0:
 		return
+	_epic_wait()
 	if _epic_cells.is_empty():
 		_epic_cells = QoLFont._rom_cells(hw.rom)
 		if _epic_cells.is_empty():
@@ -2629,47 +2750,12 @@ func _epic_desc(pp: int, sp: int, map_p: int, text: String) -> void:
 			index[data] = tiles.size()
 			tiles.append(data)
 		map[k] = (e & 0xFC00) | int(index[data])
-	# text pixels
-	var px := PackedByteArray()
-	px.resize(256 * 256)
-	var lines := text.split("\n")
-	var n := lines.size()
-	var bw := 0
-	for l in lines:
-		bw = maxi(bw, l.length() * 6 - 1)
-	var left := maxi(14, (256 - bw) / 2)
-	for li in n:
-		var top := 97 - (n - 1) * 7 + li * 14
-		var x := left
-		for ch in lines[li]:
-			var g := ch.unicode_at(0) - 0x21
-			if g >= 0 and g < _epic_cells.size():
-				var cell: PackedByteArray = _epic_cells[g]
-				for cy in 15:
-					for cx in 9:
-						if cell[cy * 9 + cx]:
-							var X := x - 2 + cx
-							var Y := top - 3 + cy
-							if X >= 0 and X < 256 and Y >= 56 and Y < 192:
-								px[Y * 256 + X] = 7
-			x += 6
-	for ty in range(7, 24):
-		for tx in 32:
-			var data := PackedByteArray()
-			data.resize(32)
-			var ink := false
-			for y in 8:
-				for xx in 4:
-					var a := px[(ty * 8 + y) * 256 + tx * 8 + xx * 2]
-					var b := px[(ty * 8 + y) * 256 + tx * 8 + xx * 2 + 1]
-					data[y * 4 + xx] = a | (b << 4)
-					ink = ink or a != 0 or b != 0
-			if not ink:
-				continue
-			if not index.has(data):
-				index[data] = tiles.size()
-				tiles.append(data)
-			map[ty * 32 + tx] = 0x1000 | int(index[data])
+	for e in _epic_tiles(text):                         # the text's tiles (rows 7-23 with ink), in row order
+		var data: PackedByteArray = e[1]
+		if not index.has(data):
+			index[data] = tiles.size()
+			tiles.append(data)
+		map[int(e[0])] = 0x1000 | int(index[data])
 	if tiles.size() > 1024:
 		return
 	var need := tiles.size() * 32
@@ -2690,6 +2776,89 @@ func _epic_desc(pp: int, sp: int, map_p: int, text: String) -> void:
 		_st(map_p + k * 2, 2, map[k])
 	if _epic_dbg():
 		print("EPIC desc %x: %d tiles (was %d bytes) -> %x" % [pp, tiles.size(), size, dst])
+
+
+## Part 48 (audit P-11, which was the Mode Select screen, not the music: 25 ms on a P-core when it opened): the text
+## part of a description image depends only on the text and the font, so it is built once per text: for all of
+## QoLEpic's descriptions on a WorkerThreadPool task as soon as EPIC MODE is on (_epic_prebuild, from _gates), else here.
+var _epic_tt := {}                       ## text -> [[map cell, 32-byte tile], ...]
+var _epic_task := -1
+var _epic_pre: Array = []                ## the task's result: [font cells, {text: tiles}]
+
+
+func _epic_prebuild() -> void:
+	if _epic_task != -1 or not _epic_tt.is_empty():
+		return
+	var rom: PackedByteArray = hw.rom
+	var texts: Array = QoLEpic.MODE_DESC + QoLEpic.OPTION_DESC
+	_epic_task = WorkerThreadPool.add_task(func():
+		var cells := QoLFont._rom_cells(rom)
+		var d := {}
+		if not cells.is_empty():
+			for t in texts:
+				d[t] = _epic_text_tiles(cells, t)
+		_epic_pre = [cells, d], false, "epic descriptions")
+
+
+func _epic_wait() -> void:
+	if _epic_task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_epic_task)
+		_epic_task = -2
+		if not _epic_pre.is_empty():
+			if _epic_cells.is_empty():
+				_epic_cells = _epic_pre[0]
+			_epic_tt.merge(_epic_pre[1])
+			_epic_pre = []
+	_epic_task = -2
+
+
+func _epic_tiles(text: String) -> Array:
+	if not _epic_tt.has(text):
+		_epic_tt[text] = _epic_text_tiles(_epic_cells, text)
+	return _epic_tt[text]
+
+
+static func _epic_text_tiles(cells: Array, text: String) -> Array:
+	# text pixels
+	var px := PackedByteArray()
+	px.resize(256 * 256)
+	var lines := text.split("\n")
+	var n := lines.size()
+	var bw := 0
+	for l in lines:
+		bw = maxi(bw, l.length() * 6 - 1)
+	var left := maxi(14, (256 - bw) / 2)
+	for li in n:
+		var top := 97 - (n - 1) * 7 + li * 14
+		var x := left
+		for ch in lines[li]:
+			var g := ch.unicode_at(0) - 0x21
+			if g >= 0 and g < cells.size():
+				var cell: PackedByteArray = cells[g]
+				for cy in 15:
+					for cx in 9:
+						if cell[cy * 9 + cx]:
+							var X := x - 2 + cx
+							var Y := top - 3 + cy
+							if X >= 0 and X < 256 and Y >= 56 and Y < 192:
+								px[Y * 256 + X] = 7
+			x += 6
+	var out: Array = []
+	for ty in range(7, 24):
+		for tx in 32:
+			var data := PackedByteArray()
+			data.resize(32)
+			var ink := false
+			for y in 8:
+				for xx in 4:
+					var a := px[(ty * 8 + y) * 256 + tx * 8 + xx * 2]
+					var b := px[(ty * 8 + y) * 256 + tx * 8 + xx * 2 + 1]
+					data[y * 4 + xx] = a | (b << 4)
+					ink = ink or a != 0 or b != 0
+			if not ink:
+				continue
+			out.append([ty * 32 + tx, data])
+	return out
 
 
 ## FUN_02009B28(buf, member, pack): loads one member of an open resource pack (handle table *0x020DE214, 0x88 bytes
@@ -2865,7 +3034,21 @@ func _fx_before() -> Variant:
 	return idx
 
 
+var _fxp := Game.args.has("fxprof")    ## debug `fxprof`: time per effect emitter (FXPROF every 600 calls)
+var _fxp_acc := {}
+var _fxp_n := 0
+func _fxp_add(k: String, t0: int) -> void:
+	_fxp_acc[k] = int(_fxp_acc.get(k, 0)) + Time.get_ticks_usec() - t0
+
+
 func _fx_draw(fx: Variant) -> void:
+	if _fxp:
+		_fxp_n += 1
+		if _fxp_n % 600 == 0:
+			var ks := _fxp_acc.keys()
+			ks.sort_custom(func(a, b): return _fxp_acc[a] > _fxp_acc[b])
+			print("FXPROF ", " ".join(ks.map(func(k): return "%s=%d" % [k, _fxp_acc[k] / 600])))
+			_fxp_acc.clear()
 	if _w3_in or _rk_tinted:
 		_w3_after()                                     # part 24 WEIRD 3: the game's drawer is done
 	if fx == null:
@@ -2878,39 +3061,71 @@ func _fx_draw(fx: Variant) -> void:
 	_fx_upd = false
 	var drew := false
 	if cheats.afterimages:
+		var _t13 := Time.get_ticks_usec() if _fxp else 0
 		drew = _ai_frame(idx, cv, step) or drew
+		if _fxp: _fxp_add("_ai_frame", _t13)
 	if cheats.blood and not _bl_p.is_empty():
+		var _t17 := Time.get_ticks_usec() if _fxp else 0
 		drew = _bl_frame(cv, step) or drew
+		if _fxp: _fxp_add("_bl_frame", _t17)
 	if cheats.ko_confetti:
+		var _t21 := Time.get_ticks_usec() if _fxp else 0
 		drew = _cf_frame(cv, step) or drew              # part 23
+		if _fxp: _fxp_add("_cf_frame", _t21)
 	if cheats.flashy_ki:
+		var _t25 := Time.get_ticks_usec() if _fxp else 0
 		drew = _fk_frame(idx, cv, step) or drew         # part 23 (last: its polygon count varies most)
+		if _fxp: _fxp_add("_fk_frame", _t25)
 	if cheats.bomb_rain and _bombs != null:
+		var _t29 := Time.get_ticks_usec() if _fxp else 0
 		drew = _bombs.draw(cv) or drew                  # part 25 BOMB RAIN
+		if _fxp: _fxp_add("_bombsdraw", _t29)
 	if _gd != null and _on("green_demon"):
+		var _t33 := Time.get_ticks_usec() if _fxp else 0
 		drew = _gd.draw(cv) or drew                     # part 36 GREEN DEMON
+		if _fxp: _fxp_add("_gddraw", _t33)
 	if _ui != null and _on("ultra_instinct"):
+		var _t37 := Time.get_ticks_usec() if _fxp else 0
 		drew = _ui.draw(idx, cv, step) or drew          # part 39 ULTRA INSTINCT flashes
+		if _fxp: _fxp_add("_uidraw", _t37)
 	if _hp != null and _on("hot_potato"):
+		var _t41 := Time.get_ticks_usec() if _fxp else 0
 		drew = _hp.draw(idx, cv) or drew                # part 40 HOT POTATO bomb + countdown
+		if _fxp: _fxp_add("_hpdraw", _t41)
 	if not _kb_off.is_empty() and _on("smash_knockback"):
+		var _t45 := Time.get_ticks_usec() if _fxp else 0
 		drew = _kb_draw() or drew                       # part 40 SMASH KNOCKBACK edge markers
+		if _fxp: _fxp_add("_kb_draw", _t45)
 	if _vp != null and _on("vampire"):
+		var _t49 := Time.get_ticks_usec() if _fxp else 0
 		drew = _vp.draw(idx, cv) or drew                # part 41 VAMPIRE sparks, pulse, +N
+		if _fxp: _fxp_add("_vpdraw", _t49)
 	if _db != null and _on("dragon_balls"):
+		var _t53 := Time.get_ticks_usec() if _fxp else 0
 		drew = _db.draw(idx, cv) or drew                # part 41 DRAGON BALL HUNT balls, HUD, wish
+		if _fxp: _fxp_add("_dbdraw", _t53)
 	if _ts != null and _on("time_skip"):
+		var _t57 := Time.get_ticks_usec() if _fxp else 0
 		drew = _ts.draw(idx, cv) or drew                # part 41 TIME SKIP tint, skipper, rings
+		if _fxp: _fxp_add("_tsdraw", _t57)
 	if _bc != null and _on("body_change"):
+		var _t61 := Time.get_ticks_usec() if _fxp else 0
 		drew = _bc.draw(idx, cv) or drew                # part 42 BODY CHANGE countdown, ray, glow
+		if _fxp: _fxp_add("_bcdraw", _t61)
 	if _zv != null and _on("z_vanish"):
+		var _t65 := Time.get_ticks_usec() if _fxp else 0
 		drew = _zv.draw(idx, cv) or drew                # part 42 Z-VANISH afterimages
+		if _fxp: _fxp_add("_zvdraw", _t65)
 	if cheats.hitboxes:
 		if _hb == null:
 			_hb = _HB_GD.new(self)
+		var _t71 := Time.get_ticks_usec() if _fxp else 0
 		drew = _hb.draw(idx, cv) or drew                # part 45 HITBOXES (under the damage numbers)
+		if _fxp: _fxp_add("_hbdraw", _t71)
 	if cheats.damage_numbers:
+		var _t75 := Time.get_ticks_usec() if _fxp else 0
 		drew = _dn_frame(cv) or drew                    # part 24 DAMAGE NUMBERS (on top of everything)
+		if _fxp: _fxp_add("_dn_frame", _t75)
 	if drew:
 		io_write(0x4000480, 4, 0x7FFF)                  # vertex colour back to white (what DIF_AMB left)
 
@@ -2969,24 +3184,28 @@ func _bl_frame(cv: Array, step: bool) -> bool:
 	return true
 
 
-## one untextured w x h px quad with its top-left at (x, y); `key` = its PLTT_BASE (smooth-motion pairing, part 26)
+## one untextured w x h px quad with its top-left at (x, y); `key` = its PLTT_BASE (smooth-motion pairing, part 26).
+## Part 48 (audit P-01): one packed display-list entry per quad ([-1, 0, words, PackedInt32Array], what the game's own
+## DMA'd lists give the 3D engine: one command id per word, then its parameters) from a template with 10 words set,
+## in place of 33 io_write calls (BLOOD alone drew up to 160 of these per frame). Same commands, same order; the GX
+## ports are write-only, so their I/O copies (which io_write also stored) are nothing the game can see.
+const _FXB_TMPL: Array[int] = [0x10, 2, 0x11, 0x19, 0, 0, 0, 0, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0x2A, 0, 0x2B, 0, 0x29, 0,
+	0x20, 0, 0x40, 1, 0x22, 0, 0x23, 0xF800F800, 0, 0x22, 0, 0x23, 0x0800F800, 0, 0x22, 0, 0x23, 0x08000800, 0,
+	0x22, 0, 0x23, 0xF8000800, 0, 0x41, 0x12, 1]
+var _fxb_t := PackedInt32Array(_FXB_TMPL)
+
+
 func _fx_box(x: float, y: float, w: int, h: int, col: int, attr: int, z: int = 8, key: int = 0) -> void:
-	var m := [float(w), 0.0, 0.0, 0.0, float(h), 0.0, 0.0, 0.0, 1.0, x + w * 0.5, y + h * 0.5, float(z)]
-	io_write(0x4000440, 4, 2)
-	io_write(0x4000444, 4, 0)                         # MTX_PUSH
-	for v in m:
-		io_write(0x4000464, 4, int(roundf(v * 4096.0)) & 0xFFFFFFFF)   # MTX_MULT_4x3
-	io_write(0x40004A8, 4, 0)                         # TEXIMAGE_PARAM: no texture
-	io_write(0x40004AC, 4, key)                       # PLTT_BASE: unused without a texture; the pairing key
-	io_write(0x40004A4, 4, attr)
-	io_write(0x4000480, 4, col)
-	io_write(0x4000500, 4, 1)
-	for c in [0xF800F800, 0x0800F800, 0x08000800, 0xF8000800]:
-		io_write(0x4000488, 4, 0)                     # TEXCOORD 0 (keeps the polygon key stable)
-		io_write(0x400048C, 4, c)
-		io_write(0x400048C, 4, 0)
-	io_write(0x4000504, 4, 0)
-	io_write(0x4000448, 4, 1)                         # MTX_POP
+	var t := _fxb_t.duplicate()
+	t[4] = w * 4096                                   # MTX_MULT_4x3: scale w, h; translate to the centre, z
+	t[8] = h * 4096
+	t[13] = int(roundf((x + w * 0.5) * 4096.0))
+	t[14] = int(roundf((y + h * 0.5) * 4096.0))
+	t[15] = z * 4096
+	t[19] = key                                       # PLTT_BASE: unused without a texture; the pairing key
+	t[21] = attr
+	t[23] = col
+	gx_cmds.append([-1, 0, t.size(), t])
 
 
 ## afterimages: record positions (once per battle frame), draw 3 copies per fast fighter
@@ -3843,57 +4062,40 @@ var _dn_k := 0                          ## part 26: running PLTT_BASE pairing ke
 
 ## the next quad's PLTT_BASE: unused by untextured polygons, unique per quad of a number (its serial, total and size
 ## seed _dn_k), so smooth motion never pairs a quad with a different one (DATA_NOTES part 26)
-func _dn_key() -> void:
-	io_write(0x40004AC, 4, FXK_DN | (_dn_k & 0xFFF))
-	_dn_k += 1
-
-
 ## one number: outline pass, then the fill pass (top / bottom colours) one z unit in front
 func _dn_emit(digits: String, ps: int, tx: float, ty: float, mirror: bool, top: int, bot: int, al: int) -> void:
+	# part 48 (audit P-01): the same commands as one packed display-list entry (see _fx_box)
 	var s := 16.0 * ps                                  # vertex unit 1/256 = 1 glyph pixel
-	io_write(0x4000440, 4, 2)
-	io_write(0x4000444, 4, 0)                         # MTX_PUSH
+	var w := PackedInt32Array([0x10, 2, 0x11, 0x19])  # MTX_MODE position, MTX_PUSH, MTX_MULT_4x3
 	for v in [-s if mirror else s, 0.0, 0.0, 0.0, s, 0.0, 0.0, 0.0, 1.0, tx, ty, float(DN_Z)]:
-		io_write(0x4000464, 4, int(roundf(v * 4096.0)) & 0xFFFFFFFF)
-	io_write(0x40004A8, 4, 0)                         # no texture
-	io_write(0x4000488, 4, 0)
+		w.append(int(roundf(v * 4096.0)))
+	w.append_array([0x2A, 0, 0x22, 0])                # no texture, TEXCOORD 0
 	for pz in 2:
 		var pid := 0x26 if pz == 0 else 0x27        # own polygon IDs (game sprites 1-31, other effects 0x28-0x3E)
-		io_write(0x40004A4, 4, 0x80C0 | (al << 16) | (pid << 24))
-		io_write(0x4000480, 4, DN_OUT if pz == 0 else top)
-		io_write(0x4000500, 4, 1)                     # BEGIN quads
-		_dn_key()
-		io_write(0x400048C, 4, 0)                     # VTX_16 (0, 0, z): sets this pass's z, then a hidden quad
-		io_write(0x400048C, 4, 0 if pz == 0 else 0x1000)
-		io_write(0x4000494, 4, 0)
-		io_write(0x4000494, 4, 0)
-		io_write(0x4000494, 4, 0)
+		w.append_array([0x29, 0x80C0 | (al << 16) | (pid << 24), 0x20, DN_OUT if pz == 0 else top, 0x40, 1,
+			0x2B, FXK_DN | (_dn_k & 0xFFF),             # VTX_16 (0, 0, z): sets this pass's z, then a hidden quad
+			0x23, 0, 0 if pz == 0 else 0x1000, 0x25, 0, 0x25, 0, 0x25, 0])
+		_dn_k += 1
 		for k in digits.length():
 			var g: Array = _dn_glyphs[digits.unicode_at(k) - 48]
-			var gx := k * 6
-			if pz == 0:
-				_dn_quads(g[0], gx)
-			else:
-				_dn_quads(g[1], gx)
+			_dn_quads_w(w, g[0] if pz == 0 else g[1], k * 6)
 		if pz == 1:
-			io_write(0x4000480, 4, bot)
+			w.append_array([0x20, bot])
 			for k in digits.length():
-				_dn_quads((_dn_glyphs[digits.unicode_at(k) - 48] as Array)[2], k * 6)
-		io_write(0x4000504, 4, 0)                     # END
-	io_write(0x4000448, 4, 1)                         # MTX_POP
+				_dn_quads_w(w, (_dn_glyphs[digits.unicode_at(k) - 48] as Array)[2], k * 6)
+		w.append(0x41)                                # END
+	w.append_array([0x12, 1])                         # MTX_POP
+	gx_cmds.append([-1, 0, w.size(), w])
 
 
-func _dn_quads(rects: Array, gx: int) -> void:
+func _dn_quads_w(w: PackedInt32Array, rects: Array, gx: int) -> void:
 	for r in rects:
 		var x0: int = ((gx + r[0]) * 256) & 0xFFFF
 		var x1: int = ((gx + r[0] + r[2]) * 256) & 0xFFFF
 		var y0: int = ((r[1] * 256) & 0xFFFF) << 16
 		var y1: int = (((r[1] + r[3]) * 256) & 0xFFFF) << 16
-		_dn_key()                                       # part 26
-		io_write(0x4000494, 4, x0 | y0)               # VTX_XY
-		io_write(0x4000494, 4, x0 | y1)
-		io_write(0x4000494, 4, x1 | y1)
-		io_write(0x4000494, 4, x1 | y0)
+		w.append_array([0x2B, FXK_DN | (_dn_k & 0xFFF), 0x25, x0 | y0, 0x25, x0 | y1, 0x25, x1 | y1, 0x25, x1 | y0])
+		_dn_k += 1
 
 
 # ---- HITBOXES (part 45) ---------------------------------------------------------------------------------------------
@@ -3972,8 +4174,16 @@ func _gd_kill(r: int, x: float) -> void:
 ## moves the fight; the 1-UP is one more object in the world
 func f_02021dd4(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	var r := super.f_02021dd4(param_1, param_2, _x2, _x3, _x4, _x5, _x6, _x7, _x8, _x9, _x10, _x11)
+	var dx := ((param_1 + 0x80000000) & 0xFFFFFFFF) - 0x80000000
+	var dy := ((param_2 + 0x80000000) & 0xFFFFFFFF) - 0x80000000
 	if _gd != null and _on("green_demon"):
-		_gd.shift(((param_1 + 0x80000000) & 0xFFFFFFFF) - 0x80000000, ((param_2 + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+		_gd.shift(dx, dy)
+	# part 48 (audit C-01): the balls and bombs on the stage move with the fight too (STAGE SHUFFLE, the open stages'
+	# wrap-around); a ball left behind out of reach stopped the hunt for the rest of the battle
+	if _db != null and _on("dragon_balls"):
+		_db.shift(dx, dy)
+	if _bombs != null and cheats.bomb_rain:
+		_bombs.shift(dx, dy)
 	return r
 
 
@@ -5614,7 +5824,11 @@ const ASB_G := 0x020DE3A0                 ## u32 -> battle globals (timer u16 +0
 const ASB_FPS := 59.8261
 const ASB_CAP := 5999                     ## seconds shown at most (99:59)
 const ASB_SCRATCH := 0x027C8000           ## port-only RAM (unused): HUD tile composition
-var _asb_on := false                      ## this battle is an All-Star battle
+var _asb_on := false:                     ## this battle is an All-Star battle
+	set(v):
+		_asb_on = v
+		if v:
+			_gate("f_020010f4", true)                  # part 48 (P-02)
 var _asb_next := 0                        ## order index of the next enemy to load into the KO'd bench record
 var _asb_ko := [false, false, false]      ## side-1 records counted as KO'd (until reloaded)
 var _asb_dbg := Game.args.has("asdbg")
@@ -6438,7 +6652,11 @@ func _br_boss(r: int) -> void:
 ## (QoLTournamentPage) shows; FIGHT lets it load. A won match asks for the results (10): rerouted to a new battle (0)
 ## that waits for the page again (next round), or -- the final won / a match lost (0x14) -- to the team select (4) with
 ## the page over it. QUIT on the page (or the pause menu's Return to Character Select) leaves for the select.
-var _tn_on := false                       ## this battle is a tournament battle (decided at FUN_020140C8)
+var _tn_on := false:                      ## this battle is a tournament battle (decided at FUN_020140C8)
+	set(v):
+		_tn_on = v
+		if v:
+			_gate("f_020010f4", true)                  # part 48 (P-02)
 var _tn_frames := 0                       ## game frames of this battle's fight (the champion's time)
 
 
@@ -6727,8 +6945,8 @@ func _kb_tick(f: int) -> void:
 	var mx: int = _ld(f + 0x24C, 2, false)
 	var sc: int = _ld(_ld(TEAMS, 4, false) + 0x1676, 2, false)
 	var want: int = maxi(1, int(mx * KB_DMG))
-	if sc > 0:
-		f_020293a4(f, (want * 256 + sc - 1) / sc, 0)
+	if sc > 0 and not untouchable(f):
+		port_damage(f, (want * 256 + sc - 1) / sc)
 	_kb_flash[f] = 8
 	if _ld(f + 0x24A, 2, true) <= 0 and _ld(f + 6, 1, false) != 0x33:
 		_st(f + 0x250, 4, 0)                           # a KO off the camera: the game's KO follows (as GREEN DEMON)

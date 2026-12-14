@@ -22,6 +22,9 @@ protected:
 	static void _bind_methods();
 
 public:
+	static String build_stamp();   // part 48 (N-02): the sources' stamp (build.sh)
+
+public:
 	bool start(const Variant &core, const Array &mref, const PackedInt64Array &hooks, const PackedInt64Array &hle, bool fast_on);
 	void set_watch(bool on);
 	void set_native_paths(bool display_list, bool mem, bool fs);

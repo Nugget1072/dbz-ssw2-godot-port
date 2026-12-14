@@ -416,10 +416,12 @@ func _asrec_states(rom: PackedByteArray, root2: Node, font: QoLFont) -> void:
 	_states = [
 		["as_empty_new", func():
 			var e: Dictionary = E.call(12, 34, 1, [0, 5, 6])
+			e["lv"] = 5                                    # part 48 (G-06): the difficulty in the status row
 			S.call([e], e, 0, "", 16)],
 		["as_empty_new_off", func(): page._t = 24; page.queue_redraw()],
 		["as_full_1st", func():
 			var e: Dictionary = E.call(7, 59, 0, [9, 12, 30])
+			e["lv"] = 3
 			S.call([e] + full.slice(0, 4), e, 0, "", 16)],
 		["as_full_1st_off", func(): page._t = 24; page.queue_redraw()],
 		["as_full_5th", func():
@@ -427,7 +429,10 @@ func _asrec_states(rom: PackedByteArray, root2: Node, font: QoLFont) -> void:
 			var t := full.slice(0, 4)
 			t.append(e)
 			S.call(t, e, 4, "", 24)],
-		["as_out", func(): S.call(full, E.call(25, 0, 3, [17, 18]), -1, "out", 16)],
+		["as_out", func():
+			var e: Dictionary = E.call(25, 0, 3, [17, 18])
+			e["lv"] = 1
+			S.call(full, e, -1, "out", 16)],
 		["as_cheats", func(): S.call(full.slice(0, 2), E.call(3, 2, 0, [10, 11, 34]), -1, "cheats", 16)],
 		["as_partial", func(): S.call([], E.call(0, 41, 0, [0]), -1, "partial", 16)],
 		["as_long", func():

@@ -25,7 +25,8 @@ extends Node
 ##   geo: geometry engine (native, worker thread) ms per displayed frame
 ##   gap: main-thread time per displayed frame between the end of a pipelined game frame and the start of the next
 ##     one (the game thread idles then); cpu: process CPU time per game frame (all threads; Linux only, else -1)
-## and "PERFLOG performance ..." lines say whether PERFORMANCE MODE (settings, BIG CHANGES) is on and what it does.
+## Part 48: "PERFLOG f<N> long frame" for every displayed frame of 100 ms or more: GameDS._process (and its parts),
+##   the game thread's run time, the render times, the main-thread time outside GameDS and what none of them covers.
 
 const PERIOD_US := 5000000
 
@@ -53,6 +54,8 @@ var _sw0: int = 0                      ## DS thread switches at _t0
 var _frames: int = 0                   ## displayed frames in this window
 var _steps: int = 0
 var _hist := PackedInt32Array([0, 0, 0, 0])
+const LONG_US := 100000                ## part 48 (P-12): a displayed frame this long gets its own "long frame" line
+var _acc: Array = []                   ## the accumulators at the previous displayed frame
 var _dts := PackedFloat32Array()       ## frame intervals (ms) in this window
 var _last: int = 0
 var _main_us: int = 0
@@ -185,16 +188,29 @@ func frame(steps: int, main_us: int) -> void:
 		aud_us = 0
 		pic_us = 0
 		return
-	_dts.append((now - _last) / 1000.0)
+	var dt := now - _last
+	_dts.append(dt / 1000.0)
 	_last = now
+	var rc := 0.0
+	var rg := 0.0
+	for r in _vps:
+		rc += RenderingServer.viewport_get_measured_render_time_cpu(r)
+		rg += RenderingServer.viewport_get_measured_render_time_gpu(r)
+	var acc := [run_us, wait_us, pic_us, qol_us, aud_us, gap_us, gap2_us, game.frames]
+	if dt >= LONG_US and not _acc.is_empty():
+		# part 48 (audit P-12): where a long displayed frame went (deltas since the previous displayed frame)
+		_out("PERFLOG f%d long frame %.0f ms | GameDS._process %.1f (wait for game thread %.1f, picture %.1f, qol %.1f, audio %.1f) | game thread run %.1f over %d game frames | render cpu %.1f gpu %.1f | outside GameDS %.1f (after it %.1f) | unaccounted %.1f ms (other nodes' _process / _draw, Godot, OS, V-Sync)" % [
+			game.frames, dt / 1000.0, main_us / 1000.0, (acc[1] - _acc[1]) / 1000.0, (acc[2] - _acc[2]) / 1000.0,
+			(acc[3] - _acc[3]) / 1000.0, (acc[4] - _acc[4]) / 1000.0, (acc[0] - _acc[0]) / 1000.0, acc[7] - _acc[7], rc, rg,
+			(acc[5] - _acc[5]) / 1000.0, (acc[6] - _acc[6]) / 1000.0, maxf(0.0, dt / 1000.0 - main_us / 1000.0 - rc)])
+	_acc = acc
 	_frames += 1
 	_steps += steps
 	_hist[mini(steps, 3)] += 1
 	_main_us += main_us
 	_main_max = maxi(_main_max, main_us)
-	for r in _vps:
-		_rcpu += RenderingServer.viewport_get_measured_render_time_cpu(r)
-		_rgpu += RenderingServer.viewport_get_measured_render_time_gpu(r)
+	_rcpu += rc
+	_rgpu += rg
 	if now - _t0 < PERIOD_US or _frames == 0:
 		return
 	var secs := (now - _t0) / 1e6

@@ -81,10 +81,8 @@ static func load_titles() -> Array:
 	if p == "":
 		return [0, {}]
 	var c := ConfigFile.new()
-	var err := c.load(p)
-	if err != OK and OS.has_feature("template") and not Game.args.has("tnrec"):
-		err = c.load("user://" + FILE)
-	if err != OK:
+	# part 48 (audit G-02): a damaged file is kept as tournament_records.cfg.bak before the next title replaces it
+	if PortFiles.load_cfg(c, p, PortFiles.fallback_on(Game.args.has("tnrec"))) != PortFiles.OK_LOADED:
 		return [0, {}]
 	var n: Variant = c.get_value("records", "titles", 0)
 	var b: Variant = c.get_value("records", "best", {})
@@ -102,17 +100,14 @@ static func save_titles(n: int, b: Dictionary) -> bool:
 	c.set_value("records", "titles", n)
 	if not b.is_empty():
 		c.set_value("records", "best", b)
-	var err := c.save(p)
-	if err != OK and OS.has_feature("template") and not Game.args.has("tnrec"):
-		err = c.save("user://" + FILE)
-	return err == OK
+	return PortFiles.save_cfg(c, p, PortFiles.fallback_on(Game.args.has("tnrec")))
 
 
 ## part 43 (settings HI-SCORES RESET): the titles file removed too
 static func reset_file() -> void:
 	var ps := [path()]
-	if OS.has_feature("template") and not Game.args.has("tnrec"):
-		ps.append("user://" + FILE)
+	if PortFiles.fallback_on(Game.args.has("tnrec")) and ps[0] != "":
+		ps.append(PortFiles.fallback(ps[0]))
 	for p in ps:
 		if p != "" and FileAccess.file_exists(p):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
@@ -154,7 +149,7 @@ func _open() -> void:
 	if tour.state == "champion":
 		var cheats: int = qol.settings.cheats_on()
 		var ids: Array = (tour.teams[tour.p1_slot] as Array).duplicate()
-		if tour.p1_support < 37 and ids.size() < 3:
+		if tour.p1_support < 37 and ids.size() < 3 and not tour.p1_support in ids:   # (part 48, G-05)
 			ids.append(tour.p1_support)
 		var e := {"frames": maxi(1, tour.battle_time), "ids": ids, "date": Time.get_datetime_string_from_system(false, true)}
 		if cheats > 0:

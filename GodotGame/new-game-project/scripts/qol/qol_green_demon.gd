@@ -214,8 +214,8 @@ func _box_dist(hb: Array) -> float:
 func _hittable(r: int) -> bool:
 	if _ld(r + 0x24A, 2, true) <= 0 or (_ld(r + 0x12, 2) & 8) != 0:
 		return false
-	if (_ld(r + 0x250, 4) & 0x800) != 0:
-		return false                                 # frozen (game-controlled sequence)
+	if (_ld(r + 0x250, 4) & 0x840) != 0:
+		return false                                 # frozen (game-controlled sequence); Z-VANISH untouchable (part 48)
 	var a: int = _ld(r + 6, 1)
 	return not (a in [0x13, 0x14, 0x15, 0x33])       # intro / win poses, KO
 

@@ -628,9 +628,26 @@ func _mix15(base: Array, col: Array, b: float) -> int:
 
 ## static entries (ramp + nebula) and the twinkle entries: written to the BG manager's shadow (a re-queued palette
 ## upload keeps them) and to palette RAM, each only when it differs from what palette RAM holds
+## Part 48 (audit P-05): the static block (~120 entries, ~50 us a frame to re-check) is checked in full every
+## PAL_FULL frames and right after any of its sentinels (the first entry of each 16-colour bank it touches and its last
+## entry) changed; the game's palette uploads write whole banks, so a bank that was overwritten shows at its sentinel.
+const PAL_FULL := 32
+var _pal_sent: Array[int] = []           ## static entries checked every frame (indices into _static_pal)
 func _palette(mgr: int) -> void:
-	for i in _static_pal.size():
-		_pal_put(mgr, PAL_FIRST + i, _static_pal[i])
+	if _pal_sent.is_empty() and not _static_pal.is_empty():
+		for i in _static_pal.size():
+			if i == 0 or (PAL_FIRST + i) % 16 == 0 or i == _static_pal.size() - 1:
+				_pal_sent.append(i)
+	var full := _t % PAL_FULL == 0 or _pal_now.size() < _static_pal.size()
+	if not full:
+		for i in _pal_sent:
+			var p: int = PAL_FIRST + i
+			if _pal_now.get(p, -1) != _static_pal[i] or g._ld(0x05000000 + p * 2, 2, false) != _static_pal[i]:
+				full = true
+				break
+	if full:
+		for i in _static_pal.size():
+			_pal_put(mgr, PAL_FIRST + i, _static_pal[i])
 	for e in _slot_colours(_t):
 		_pal_put(mgr, int(e[0]), int(e[1]))
 

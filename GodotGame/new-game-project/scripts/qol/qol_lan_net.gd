@@ -348,13 +348,17 @@ func close_graceful() -> void:
 	_queue.clear()
 	_inbox.clear()
 	_last_due = [0, 0, 0]
+	var cl := _closing != null
 	_mutex.unlock()
-	if _closing != null:
+	if cl:
 		_start_thread()
 
 
 func closing() -> bool:
-	return _closing != null
+	_mutex.lock()                                # part 48 (audit N-09): the network thread clears it under the mutex
+	var c := _closing != null
+	_mutex.unlock()
+	return c
 
 
 ## keeps a gracefully closing connection alive until its peer disconnected (or 1.5 s passed) (the network thread does

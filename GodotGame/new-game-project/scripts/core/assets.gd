@@ -168,9 +168,9 @@ const BUILTIN_SAVE := "res://data/save100.sav"
 
 
 func save_bytes(user_path: String) -> PackedByteArray:
-	if FileAccess.file_exists(user_path):
+	if user_path != "" and FileAccess.file_exists(user_path):
 		var b := FileAccess.get_file_as_bytes(user_path)
-		if b.size() == SAVE_SIZE and b.slice(0, 4).get_string_from_ascii() == "DBZ2":   # else damaged: reseed
+		if save_ok(b):   # else damaged: reseed
 			return b
 	var cands := _rom_candidates("sav", ["100Save"])
 	cands.append(BUILTIN_SAVE)
@@ -180,6 +180,11 @@ func save_bytes(user_path: String) -> PackedByteArray:
 			if b.size() >= SAVE_SIZE:
 				return b.slice(0, SAVE_SIZE)
 	return PackedByteArray()
+
+
+## a whole save of this game (8 KiB, tag "DBZ2")
+static func save_ok(b: PackedByteArray) -> bool:
+	return b.size() == SAVE_SIZE and b.slice(0, 4).get_string_from_ascii() == "DBZ2"
 
 
 func _rom_candidates(ext: String, folders: Array) -> PackedStringArray:

@@ -40,6 +40,10 @@ Commands
                               GDScript build (cpp=0) and as the C++ build with a state hash every frame (from F-N to F,
                               F = the scenario's first differing checkpoint if not given), reports the first differing
                               frame and the main-RAM ranges that differ after it.
+  cppsweep [--only a,b,c_*] [--frames N] [--every N]
+                              part 48 (audit round 3): every addition on its own (32 cheats, 16 effects, shadows, zoom,
+                              TOURNAMENT, local MP, each of the 15 stages) as the C++ build and as cpp=0 in parallel;
+                              CPPSWEEP: PASS = all identical (about 60 s per configuration; after runtime / native changes)
   difflong [--frames N] [--every N] [--only a,b]
                               the C++ build against the GDScript reference (cpp=0), two instances in parallel, over
                               N frames (default 50,000) per LONG scenario; DIFFLONG: PASS = all state hashes identical
@@ -372,6 +376,16 @@ def _spam(start, end, step, key, hold=3):
 _FIGHT_ACTS = BATTLE_ACTIONS + ",6000:X+A:8,6200:R:60,6300:L:30,6400:Y:4,6412:Y:4,6424:Y:4"
 _MASH = ",".join([_spam(4200, 9000, 12, "Y", 3), _spam(4206, 9000, 60, "A", 3), _spam(4400, 9000, 400, "X+A", 8),
                   _spam(4600, 9000, 500, "R+B", 4), _spam(4800, 9000, 700, "R", 60)])
+# fixed seeds of every cheat's random numbers (part 48, T-02: rcseed = RANDOM CHARACTERS / STAGE, musseed = MUSIC)
+_SEEDS = ["shufseed=3", "stgseed=3", "bombseed=3", "gdseed=3", "hpseed=3", "rzseed=3", "tsseed=3", "dbseed=3",
+          "zvseed=3", "rcseed=3", "musseed=3"]
+CHEATS = ["no_cooldown", "infinite_health", "one_hit_ko", "infinite_ki", "ki_homing", "same_characters",
+          "boss_characters", "random_characters", "infinite_assists", "assist_spam", "random_music", "character_shuffle",
+          "chaos_shuffle", "stage_shuffle", "triple_ki", "attack_spam", "hard_mode", "random_stage", "green_demon",
+          "bomb_rain", "ultra_instinct", "randomizer", "flightless", "smash_knockback", "hot_potato", "ricochet_ki",
+          "vampire", "time_skip", "dragon_balls", "nondirectional", "z_vanish", "body_change"]
+WEIRD = ["bevel", "fuzzy", "epic", "fiddle", "blood", "after", "gameboy", "mirror", "flashy", "shake", "confetti",
+         "dmgnum", "rainbow", "inputs", "crt", "hitbox"]
 SCENARIOS = {
     "intro": (2300, "100:Right:1", []),
     "fight": (6600, BATTLE_PATH + "," + _FIGHT_ACTS, []),
@@ -381,6 +395,19 @@ SCENARIOS = {
     "allstar": (9000, BATTLE_PATH + "," + _MASH, ["allstar=1", "asp1=0,6,1", "asmseed=4"]),
     "bossrush": (9000, BATTLE_PATH + "," + _MASH, ["allstar=1", "bossrush=1", "brstart=15", "asp1=24,0,6", "asmseed=4"]),
     "endless": (9000, BATTLE_PATH + "," + _MASH, ["allstar=1", "endless=1", "esseed=7", "asmseed=4"]),
+    # part 48 (audit round 3, T-01): every stage once (STAGE SHUFFLE moves the fight every 600 battle frames, in
+    # stglist order); player 1 only flies / guards, INFINITE HEALTH, so nobody is KO'd before the last stage
+    "stages": (14200, BATTLE_PATH + "," + _spam(4300, 14200, 300, "R", 40) + "," + _spam(4450, 14200, 300, "Up", 20),
+               ["cheats=stage_shuffle,infinite_health", "stglist=" + ",".join(str(s) for s in range(15)), "stgseed=3"]),
+    # part 48 (T-01): the rest of the additions (the cheats above + these two groups = all 32 cheats)
+    "cheats2": (6600, BATTLE_PATH + "," + _MASH, ["cheats=no_cooldown,ki_homing,boss_characters,same_characters,"
+                                                  "infinite_assists,triple_ki,attack_spam,hard_mode,green_demon,flightless,"
+                                                  "smash_knockback,nondirectional,z_vanish,one_hit_ko"] + _SEEDS),
+    "cheats3": (6600, BATTLE_PATH + "," + _MASH, ["cheats=random_characters,random_stage,random_music,chaos_shuffle,"
+                                                  "time_skip,dragon_balls,randomizer,infinite_health"] + _SEEDS),
+    "weird": (6600, BATTLE_PATH + "," + _MASH, ["weird=" + ",".join(WEIRD), "shadows=1", "zoom=0"]),
+    "tournament": (6600, BATTLE_PATH + "," + _MASH, ["allstar=1", "tournament=1", "tnseed=5"]),
+    "mp": (6600, BATTLE_PATH + "," + _MASH, ["mp=1", "mpbattle=1", "mpseed=3"]),
 }
 
 
@@ -435,6 +462,52 @@ LONG = {
 def _mash(f0, to):
     return ",".join([_spam(f0, to, 12, "Y", 3), _spam(f0 + 6, to, 60, "A", 3), _spam(f0 + 200, to, 400, "X+A", 8),
                      _spam(f0 + 400, to, 500, "R+B", 4), _spam(f0 + 600, to, 700, "R", 60)])
+
+
+def _sweep_list():
+    """part 48 (audit round 3, T-01): every addition on its own (name -> flags)"""
+    L = [("base", [])]
+    L += [("c_" + c, ["cheats=" + c] + _SEEDS) for c in CHEATS]
+    L += [("w_" + w, ["weird=" + w]) for w in WEIRD]
+    L += [("shadows", ["shadows=1"]), ("zoom0", ["zoom=0"]), ("zoom4", ["zoom=4"])]
+    L += [("tournament", ["allstar=1", "tournament=1", "tnseed=5"]), ("mp", ["mp=1", "mpbattle=1", "mpseed=3"])]
+    L += [("stage%d" % st, ["cheats=stage_shuffle,infinite_health", "stglist=%d,%d" % (st, (st + 7) % 15), "stgseed=3"])
+          for st in range(15)]
+    return L
+
+
+def cmd_cppsweep(a):
+    """each addition (_sweep_list) as the C++ build and as the GDScript reference (cpp=0), two instances in parallel;
+    CPPSWEEP: PASS = every state hash identical"""
+    import threading
+    L = _sweep_list()
+    if a.only:
+        keep = a.only.split(",")
+        L = [x for x in L if x[0] in keep or any(x[0].startswith(k.rstrip("*")) for k in keep if k.endswith("*"))]
+    bad = []
+    for n, fl in L:
+        logs = {}
+
+        def one(mode):
+            logs[mode] = run_game("sweep_%s_%s" % (n, mode), to=a.frames, inputs=BATTLE_PATH + "," + _mash(4200, a.frames),
+                                  headless=True, fast=True,
+                                  flags=["turbo", "pipeline=0", "ramhash=%d" % a.every, "cpp=" + mode] + fl)
+        ts = [threading.Thread(target=one, args=(m,)) for m in ("0", "1")]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
+        h = {m: [l.split()[:3] for l in open(logs[m] + ".log", encoding="utf-8", errors="replace") if l.startswith("STATEHASH ")]
+             for m in logs}
+        first = next((i for i in range(min(len(h["0"]), len(h["1"]))) if h["0"][i] != h["1"][i]), None)
+        if first is None and len(h["0"]) == len(h["1"]) and h["0"]:
+            print("%-22s %d/%d identical" % (n, len(h["1"]), len(h["0"])))
+        else:
+            bad.append(n)
+            print("%-22s DIFFERENT (first at %s; %d vs %d hashes)" % (n, h["0"][first][1] if first is not None else "-",
+                                                                   len(h["1"]), len(h["0"])))
+    print("CPPSWEEP: %s" % ("PASS (%d configurations)" % len(L) if not bad else "FAIL: " + ",".join(bad)))
+    return 1 if bad else 0
 
 
 def cmd_difflong(a):
@@ -672,6 +745,8 @@ def main():
     q.add_argument("--span", type=int, default=20)
     q = sp.add_parser("difflong"); q.add_argument("--only", default=""); q.add_argument("--frames", type=int, default=50000)
     q.add_argument("--every", type=int, default=500)
+    q = sp.add_parser("cppsweep"); q.add_argument("--only", default=""); q.add_argument("--frames", type=int, default=6600)
+    q.add_argument("--every", type=int, default=20)
     q = sp.add_parser("hashcheck"); q.add_argument("--record", action="store_true"); q.add_argument("--only", default="")
     q.add_argument("--every", type=int, default=20); q.add_argument("--flags", default="")
     q.add_argument("--shell", action="store_true")   # with the export shells in place of scripts/gen/ds_game*.gd
@@ -709,6 +784,8 @@ def main():
         return cmd_bench(a)
     elif a.cmd == "cppdiff":
         return cmd_cppdiff(a)
+    elif a.cmd == "cppsweep":
+        return cmd_cppsweep(a)
     elif a.cmd == "difflong":
         return cmd_difflong(a)
     elif a.cmd == "hashcheck":

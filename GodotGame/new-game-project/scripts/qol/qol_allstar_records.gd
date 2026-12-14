@@ -453,8 +453,8 @@ static func path(e: Variant = false) -> String:
 static func reset_files() -> void:
 	for e in [0, 1, 2]:
 		var ps := [path(e)]
-		if OS.has_feature("template") and not Game.args.has(_flag(e)):
-			ps.append("user://" + _file(e))
+		if PortFiles.fallback_on(Game.args.has(_flag(e))) and ps[0] != "":
+			ps.append(PortFiles.fallback(ps[0]))
 		for p in ps:
 			if p != "" and FileAccess.file_exists(p):
 				DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
@@ -466,11 +466,11 @@ static func load_table(p: String, e: Variant = false) -> Array:
 	if p == "":
 		return [out, false]
 	var c := ConfigFile.new()
-	var err := c.load(p)
-	if err != OK and OS.has_feature("template") and not Game.args.has(_flag(e)):
-		err = c.load("user://" + _file(e))   # (written there when the exe folder was read-only)
-	if err != OK:
-		return [out, err != ERR_FILE_NOT_FOUND and FileAccess.file_exists(p)]
+	# part 48 (audit G-01 / G-03): PortFiles - a damaged file is kept as .bak at once (the first load's error counts:
+	# the user:// fallback is not read over it), the read-only-folder fallback only when the file is missing
+	var st := PortFiles.load_cfg(c, p, PortFiles.fallback_on(Game.args.has(_flag(e))))
+	if st != PortFiles.OK_LOADED:
+		return [out, st == PortFiles.DAMAGED]
 	if c.has_section("records"):
 		for k in c.get_section_keys("records"):
 			var x := entry_from(c.get_value("records", k, null), _mi(e) == 1)
@@ -510,6 +510,9 @@ static func entry_from(v: Variant, e := false) -> Dictionary:
 	var out := {"frames": f, "ids": ids, "hearts": h, "date": date if date is String else ""}
 	if e:
 		out["beaten"] = bt
+	var lv := _int(d.get("lv"))                        # part 48 (G-06): the CPU level of the run (older files: none)
+	if lv >= 1 and lv <= 9:
+		out["lv"] = lv
 	return out
 
 
@@ -552,15 +555,12 @@ static func rank_of(t: Array, e: Dictionary, endless_order := false) -> int:
 static func save_table(p: String, t: Array, damaged: bool, e: Variant = false) -> bool:
 	if p == "":
 		return false
-	if damaged and FileAccess.file_exists(p):
-		DirAccess.copy_absolute(ProjectSettings.globalize_path(p), ProjectSettings.globalize_path(p) + ".bak")
+	if damaged and FileAccess.file_exists(p) and not FileAccess.file_exists(p + ".bak"):
+		PortFiles.keep_bak(p)                  # (load_table already kept it; this covers a caller that did not load)
 	var c := ConfigFile.new()
 	for i in t.size():
 		c.set_value("records", "r%d" % (i + 1), t[i])
-	var err := c.save(p)
-	if err != OK and OS.has_feature("template") and not Game.args.has(_flag(e)):
-		err = c.save("user://" + _file(e))       # read-only folder: keep it in the user data folder (as settings.cfg)
-	return err == OK
+	return PortFiles.save_cfg(c, p, PortFiles.fallback_on(Game.args.has(_flag(e))))
 
 
 static func time_text(frames: int) -> String:
@@ -607,11 +607,13 @@ func _open(demo: bool) -> void:
 	var full := allstar != null and allstar.start_index == 0 and allstar.order == (QoLAllStar.BOSS_ORDER if bossrush else QoLAllStar.ROSTER)
 	var ids: Array = []
 	for i in ((allstar.p1_ids + [allstar.p1_support]) if allstar != null else []):   # fighters, then the support
-		if int(i) >= 0 and int(i) < 37 and ids.size() < 3:
-			ids.append(int(i))
+		if int(i) >= 0 and int(i) < 37 and ids.size() < 3 and not (int(i) >= 26 and int(i) in ids):
+			ids.append(int(i))                       # (part 48, G-05: a support in the party list is not counted twice)
 	var e := {"frames": maxi(1, allstar.elapsed_frames if allstar != null else 1), "ids": ids,
 		"hearts": clampi(allstar.hearts_used if allstar != null else 0, 0, 3),
 		"date": Time.get_datetime_string_from_system(false, true)}
+	if allstar != null and allstar.cpu_base >= 1 and allstar.cpu_base <= 9:
+		e["lv"] = allstar.cpu_base
 	if Game.args.has("asfakewin") or demo:     # debug: a cheat-free full run with this time / hearts / team
 		var p := Game.flag("asfakewin").split(":") if Game.args.has("asfakewin") else PackedStringArray(["12", "34"])
 		if p.size() >= 2:
@@ -656,12 +658,14 @@ func _open_endless(demo: bool) -> void:
 	var cheats: int = qol.settings.cheats_on()
 	var ids: Array = []
 	for i in ((allstar.p1_ids + [allstar.p1_support]) if allstar != null else []):   # fighters, then the support
-		if int(i) >= 0 and int(i) < 37 and ids.size() < 3:
-			ids.append(int(i))
+		if int(i) >= 0 and int(i) < 37 and ids.size() < 3 and not (int(i) >= 26 and int(i) in ids):
+			ids.append(int(i))                       # (part 48, G-05: a support in the party list is not counted twice)
 	var e := {"beaten": clampi(allstar.beaten if allstar != null else 0, 0, BEATEN_MAX),
 		"frames": maxi(1, allstar.elapsed_frames if allstar != null else 1), "ids": ids,
 		"hearts": clampi(allstar.hearts_used if allstar != null else 0, 0, 3),
 		"date": Time.get_datetime_string_from_system(false, true)}
+	if allstar != null and allstar.cpu_base >= 1 and allstar.cpu_base <= 9:
+		e["lv"] = allstar.cpu_base
 	if Game.args.has("esfake") or demo:      # debug: a cheat-free run with these enemies / time / hearts
 		var p := Game.flag("esfake").split(":") if Game.args.has("esfake") else PackedStringArray(["12", "8", "21"])
 		if p.size() >= 1:
@@ -956,6 +960,26 @@ func _make_table_glyphs() -> void:
 			parts.append([dot, _core_col(l, false) - _core_col(dot, false), int(f.glyphs["."][1])])
 		var u := _union(parts, f.rank)
 		f.add("!", u[0], u[1])
+	if f.has("u") and f.has("l") and not f.has("y"):   # part 48 (G-06 "Easy"): u + the end of l's stem below its right
+		var uc: Canvas = f.glyphs["u"][0]                 # stem as the descender + a 2-px foot to the left
+		var l: Canvas = f.glyphs["l"][0]
+		var uy := int(f.glyphs["u"][1])
+		var ur := _core_rows(uc)
+		var lr := _core_rows(l)
+		var piece := l.crop(0, lr.y - 4, l.w, l.h - (lr.y - 4))
+		var dx := _core_col(uc, true) - _core_col(l, false)
+		var u := _union([[uc, 0, uy], [piece, dx, uy + ur.y - 2]], f.rank)
+		var c: Canvas = u[0]
+		var oy := uy - int(u[1])                          # u's row 0 inside the union
+		var ox := -mini(0, dx)
+		var yb := oy + ur.y + 2
+		var xs := ox + dx + _core_col(l, false)
+		for k in range(1, 3):
+			if xs - k >= 0 and yb + 1 < c.h:
+				_put_max(c, xs - k, yb, 1, f.rank)
+				_put_max(c, xs - k, yb - 1, 6, f.rank)
+				_put_max(c, xs - k, yb + 1, 4, f.rank)
+		f.add("y", c, u[1])
 	if not f.has("-"):
 		f.add("-", _template(["766667", "411114", "766667"]), 5)
 	if not _wfont.has("-"):
@@ -1767,6 +1791,8 @@ func _table_lines() -> Array:
 		"nofile":
 			status = "File Error"
 			value = "Not Recorded"
+	if value == "":
+		value = _lv_word(entry)
 	return [["Enemies", "%d/%d" % [beaten, total]], ["Hearts Used", str(entry.get("hearts", 0))], ["Rank", rank],
 		["Best", best], [status, value]]
 
@@ -1790,8 +1816,20 @@ func _table_lines_e() -> Array:
 		"nofile":
 			status = "File Error"
 			value = "Not Recorded"
+	if value == "":
+		value = _lv_word(entry)
 	return [["Enemies", str(int(entry.get("beaten", 0)))], ["Hearts Used", str(entry.get("hearts", 0))], ["Rank", rank],
 		["Best", best], [status, value]]
+
+
+## part 48 (audit G-06): the run's difficulty (the game's Option setting, as the CPU level of the first battle: 1
+## Easy, 3 Normal, 6 Hard: DATA_NOTES FUN_0200231C) for the status row's free value slot; "" for older records or a letter the table's font lacks
+func _lv_word(e: Dictionary) -> String:
+	var lv := int(e.get("lv", 0))
+	if lv <= 0:
+		return ""
+	var w := "Easy" if lv <= 2 else ("Normal" if lv <= 4 else "Hard")
+	return w if _tfont != null and _tfont.missing(w) == "" else ""
 
 
 ## a value right-aligned to `xr` on table line k: digits / ':' / '/' / '-' in the table's yellow digit cells (8 x 16,

@@ -120,11 +120,19 @@ func save_cfg(c: ConfigFile) -> void:
 	c.set_value("controls", "cursor_speed_v", 2)
 
 
-func _valid(v: String, kind: String) -> bool:
+## part 48 (audit S-08): values Godot can produce (key codes below 2^23, pad buttons 0-127, axes 0-9); anything
+## else (a hand-edited file) falls back to the default mapping of that button
+static func valid(v: String, kind: String) -> bool:
 	var p := v.split(":")
 	if kind == "key":
-		return p.size() == 2 and p[0] == "k" and p[1].is_valid_int() and int(p[1]) > 0
-	return (p.size() == 2 and p[0] == "b" and p[1].is_valid_int()) or (p.size() == 3 and p[0] == "a" and p[1].is_valid_int() and p[2] in ["1", "-1"])
+		return p.size() == 2 and p[0] == "k" and p[1].is_valid_int() and int(p[1]) > 0 and int(p[1]) < (1 << 23)
+	if p.size() == 2 and p[0] == "b" and p[1].is_valid_int():
+		return int(p[1]) >= 0 and int(p[1]) < 128
+	return p.size() == 3 and p[0] == "a" and p[1].is_valid_int() and int(p[1]) >= 0 and int(p[1]) < 10 and p[2] in ["1", "-1"]
+
+
+func _valid(v: String, kind: String) -> bool:
+	return valid(v, kind)
 
 
 ## the Godot input map as `map` says (keys by physical position, like project.godot)
@@ -141,6 +149,9 @@ func apply() -> void:
 		if a.begins_with("qol_cur_") and a != "qol_cur_click":
 			dz = CURSOR_DEADZONE
 		InputMap.action_set_deadzone(a, dz)
+		# part 48 (audit S-02): an action pressed through its old key / button would stay "held" until its NEW key is
+		# released (a swap made B's key A's): every action starts released after a remap
+		Input.action_release(a)
 
 
 ## an input event -> "k:..", "b:..", "a:..:±1" ("" = not usable for a mapping)

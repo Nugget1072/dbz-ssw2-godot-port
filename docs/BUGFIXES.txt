@@ -1,6 +1,65 @@
 DBZ SUPERSONIC WARRIORS 2 PORT - BUGS FIXED
 ===========================================
 
+PART 48
+
+AH. Five stages could compute their scrolling slightly differently from the DS (fast version only)
+   Since part 46 the game runs as fast native code. On five of the fifteen stages a sound-system event in the middle
+   of a frame left the next background-scroll routine working on the wrong part of memory, so a few bytes - and the
+   results that depend on them - differed from the original game. Fixed at the cause; a new test plays all fifteen
+   stages and compares every frame with the reference version of the port: identical.
+
+AI. Save, settings and records files are written safely
+   Files are now written to a temporary file and then swapped in, so a crash or a full disk never leaves half a file.
+   A file the game can't read (for example after editing it by hand) is kept as NAME.bak and the defaults are used,
+   instead of being overwritten. If the game's folder can't be written to (e.g. inside Program Files), progress,
+   settings and records go to the user data folder and are found there at the next start (before, the progress of
+   such a session was lost at the next start). An old settings file left in the user data folder by an earlier
+   version no longer wins over the one next to the exe. settings.cfg is only rewritten when something changed.
+
+AJ. WINDOW SIZE fits your screen
+   Only 1X-4X are offered and a size that does not fit on the screen (with the window frame) is dimmed and can't be
+   picked; the window is centred with its frame. An unconfirmed size is no longer kept if the game is closed before
+   KEEP. Pressing the size that is already chosen applies it again (useful after moving the window to another
+   monitor), and the frame-rate cap follows a monitor with another refresh rate.
+
+AK. Cheats and effects
+   - DRAGON BALL HUNT + STAGE SHUFFLE: the balls (and BOMB RAIN's bombs) now move with the battle to the new stage;
+     before, they were left behind off screen and the hunt could not go on.
+   - DAMAGE NUMBERS show the HP actually lost (they showed the hit's raw value, e.g. with INFINITE HEALTH or HARD
+     MODE).
+   - ONE-HIT KO and HARD MODE now apply to the fighters' hits only, as the description says; BOMB RAIN, HOT POTATO
+     and SMASH KNOCKBACK do their normal damage. Those three (and GREEN DEMON) now respect Z-VANISH's untouchable
+     moment.
+   - RANDOM CHARACTERS: a soft reset on the VS screen no longer brings back the old team over the one picked next.
+   - CHAOS SHUFFLE in LAN: the first swap of a LAN battle could differ between the two PCs after an offline battle
+     (a desync); the shuffle state now starts fresh every battle.
+
+AL. ALL-STAR / ENDLESS / BOSS RUSH / TOURNAMENT
+   - A team of one fighter and a support was recorded with the support twice.
+   - Records now remember the difficulty they were set on, and the records page shows it.
+   - The TOURNAMENT bar is checked every time the Gamemode menu opens (before: once per run).
+
+AM. Local and LAN play
+   - Unplugging a player's controller during a local battle pauses it with a notice until it is plugged back in (or
+     START / Enter goes on without it); before, that fighter just stood still.
+   - Holding L+R+START+SELECT across two players' controllers no longer soft-resets a local battle (as in LAN).
+   - AUTO PAUSE: a LAN session that ends while the window is in the background now pauses the game; presses and the
+     click that brings the window back no longer reach the game.
+   - LAN: the guest's own cheats come back only after the aborted battle has left the screen; a third PC that
+     connects during a session is turned away at once, and one that never says hello is dropped after 5 seconds;
+     messages with out-of-range values are ignored; both PCs must run the same native library (it is part of the
+     version check now).
+   - CONTROLS: mapping a button to a key that another button used swaps them cleanly (no stuck key), and the
+     settings file can't hold key / button numbers that can't work.
+
+AN. Fewer hitches
+   - Effects (blood, confetti, sparks, hit boxes, damage numbers, ...) are sent to the 3D engine in one piece each:
+     with all of them on, a battle frame costs about a third less CPU.
+   - EPIC MODE: no more stutter when the Mode Select screen opens; DRAGON BALL HUNT: no more stutter at the first
+     frame of a battle; the space sky of ALL-STAR / ENDLESS / BOSS RUSH costs less per frame.
+   - The PERFORMANCE setting is gone (not needed any more).
+
 PART 47
 
 AE. Rare crash while closing the game

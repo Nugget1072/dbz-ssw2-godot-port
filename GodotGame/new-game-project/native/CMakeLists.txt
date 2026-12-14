@@ -14,4 +14,10 @@ target_link_libraries(dsnative PRIVATE godot-cpp)
 target_include_directories(dsnative PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 # identical floating point results to the engine's own math (no fused multiply-add contraction)
 target_compile_options(dsnative PRIVATE -ffp-contract=off -O2)
+# part 48 (audit N-02): a stamp of the sources (build.sh: MD5 of src/, line ends removed: the same on every OS) that
+# the LAN handshake compares; only ds_game_cpp.cpp is rebuilt when it changes
+if(NOT DSN_STAMP)
+  set(DSN_STAMP "unstamped")
+endif()
+set_source_files_properties(src/ds_game_cpp.cpp PROPERTIES COMPILE_DEFINITIONS "DSN_STAMP=\"${DSN_STAMP}\"")
 set_target_properties(dsnative PROPERTIES PREFIX "lib" OUTPUT_NAME "dsnative.${DS_PLATFORM}")

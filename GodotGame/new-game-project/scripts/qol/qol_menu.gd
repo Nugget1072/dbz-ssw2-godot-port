@@ -214,7 +214,7 @@ func _build() -> void:
 			for i in ZOOM_LABELS.size():
 				zm.append(["zoom:%d" % i, ZOOM_LABELS[i]])
 			_add_row("ZOOM", zm, "Battle camera distance in %:\n100.......the game's own camera\n70 85......see more of the stage\n115 130....closer, while the\nfighters are near each other.")
-			_add_row("HI-SCORES", [["lbask", "RESET"]], "Z-Battle HI-SCORE RANKING back\nto the game's own list, ALL-STAR\nand ENDLESS records cleared\n(asks first). No scores with\ncheats on; weird stuff is fine.")
+			_add_row("HI-SCORES", [["lbask", "RESET"]], "Z-Battle HI-SCORE RANKING back\nto the game's own list; the\nrecords of all four new modes\ncleared (asks first). No scores\nwith cheats on; weird stuff ok.")
 			_layout_main()
 			if page == "lbconfirm":
 				_rows.append({"label": "", "desc": "", "buttons": [
@@ -228,8 +228,7 @@ func _build() -> void:
 			_layout_main()
 		"mpset":
 			_add_row("MULTIPLAYER", [["mpon:1", "ON"], ["mpon:0", "OFF"]], "ON: VS BATTLE on the Mode Select\nscreen opens LOCAL (two players\non this PC, keyboard / gamepads)\nand LAN (a friend's PC on your\nnetwork). OFF: as in the game.")
-			_add_row("PERFORMANCE", [["perf:1", "ON"], ["perf:0", "OFF"]], "ON: for slow PCs / Steam Deck.\nThe picture is prepared while\nthe game runs on, no in-between\nframes. The game plays exactly\nthe same. OFF: as before.")
-			_add_row("NEW GAMEMODES", [["newmodes:1", "ON"], ["newmodes:0", "OFF"]], "ON: the FREE BATTLE tile on the\nMode Select screen becomes\nGAMEMODE: the new modes\nALL-STAR and ENDLESS. OFF:\nFREE BATTLE as in the game.")
+			_add_row("NEW GAMEMODES", [["newmodes:1", "ON"], ["newmodes:0", "OFF"]], "ON: the FREE BATTLE tile on the\nMode Select screen becomes\nGAMEMODE: ALL-STAR, ENDLESS,\nBOSS RUSH and TOURNAMENT.\nOFF: FREE BATTLE as before.")
 			_layout_main()
 		"controls1", "controls2":
 			var bl: Array = QoLControls.BUTTONS
@@ -273,7 +272,7 @@ func _build() -> void:
 			for v in QoLSettings.SCALES:
 				win.append(["win:%d" % v, "%dX" % v])
 			win.append(["win:full", "FULL"])
-			_add_row("WINDOW SIZE", win, "Size of the game window:\n1X-8X.......times the DS screens\nFULL........full screen\nA new size must be kept (KEEP)\nwithin %d seconds." % CONFIRM_SECONDS)
+			_add_row("WINDOW SIZE", win, "Size of the game window:\n1X-4X.......times the DS screens\n(grey: too big for this screen)\nFULL........full screen\nKeep a new size with KEEP.")
 			var fr := []
 			for v in QoLSettings.FPS:
 				fr.append(["fps:%d" % v, "MAX" if v == 0 else str(v)])
@@ -432,12 +431,12 @@ func focus_title() -> String:
 func focus_desc() -> String:
 	match page:
 		"jukebox": return "Listen to the game's music:\nPREVIOUS / NEXT...change track\nPLAY/PAUSE........play or pause\nBACK..............the settings"
-		"lbconfirm": return "HI-SCORE RANKING back to the\ngame's list, ALL-STAR / ENDLESS\nrecords cleared. Nothing else\nchanges (unlocks, story).\nYES......reset    NO......keep"
+		"lbconfirm": return "HI-SCORE RANKING back to the\ngame's list, the new modes'\nrecords cleared. Nothing else\nchanges (unlocks, story).\nYES......reset    NO......keep"
 		"confirm": return "Keep the new window size?\nKEEP......keep it\nUNDO......go back\nWithout an answer the old size\ncomes back by itself."
 	if cur_id() == "bosslist":
 		return BOSS_LIST
 	if cur_id() == "lbask" and _notice_lb != "":
-		return _notice_lb + "\nThe Z-Battle HI-SCORE RANKING\nis back to the game's own list;\nALL-STAR / ENDLESS records\nare cleared."
+		return _notice_lb + "\nThe Z-Battle HI-SCORE RANKING\nis back to the game's own list;\nthe new modes' records\nare cleared."
 	if cur_id() == "exit":
 		return "Leave the settings and go back\nto the Mode Select menu.\n(B does the same.)"
 	if cur_id() == "cback":
@@ -475,14 +474,20 @@ func _controls_desc() -> String:
 func _press(id: String) -> void:
 	var s: QoLSettings = qol.settings
 	_flash[id] = 0.15
-	qol.se(QoLController.SE_BACK if id in ["exit", "cback", "back", "undo", "lbno"] else (QoLController.SE_MOVE if id.begins_with("pg_") else QoLController.SE_DECIDE))
 	var p := id.split(":")
+	if p[0] == "win" and p[1] != "full" and not _win_fits(int(p[1])):   # part 48 (S-03): too big for this screen
+		qol.se(QoLController.SE_BACK)
+		queue_redraw()
+		return
+	qol.se(QoLController.SE_BACK if id in ["exit", "cback", "back", "undo", "lbno"] else (QoLController.SE_MOVE if id.begins_with("pg_") else QoLController.SE_DECIDE))
 	match p[0]:
 		"win":
 			var full := p[1] == "full"
-			if _is_value(id):
+			if _is_value(id):   # part 48 (S-10): the size it already has, again (after a resize by hand): no question
+				qol.apply_window()
 				return
 			_prev_window = {"scale": s.scale, "full": s.fullscreen}
+			s.window_keep = _prev_window.duplicate()
 			s.fullscreen = full
 			if not full:
 				s.scale = int(p[1])
@@ -551,6 +556,7 @@ func _press(id: String) -> void:
 			close()
 			return
 		"keep":
+			s.window_keep = {}
 			page = "main"
 			_build()
 			_focus_value(1)
@@ -585,6 +591,7 @@ func _press(id: String) -> void:
 
 func _undo_window() -> void:
 	var s: QoLSettings = qol.settings
+	s.window_keep = {}
 	if not _prev_window.is_empty():
 		s.scale = _prev_window["scale"]
 		s.fullscreen = _prev_window["full"]
@@ -803,7 +810,7 @@ func _draw() -> void:
 				for i in _rows[r]["buttons"].size():
 					var b: Dictionary = _rows[r]["buttons"][i]
 					var cur: bool = not modal and r == row and i == col
-					_hex(b["rect"], b["text"], _is_value(b["id"]), cur, _flash.has(b["id"]))
+					_hex(b["rect"], b["text"], _is_value(b["id"]), cur, _flash.has(b["id"]), _dim(b["id"]))
 					if b["id"].begins_with("pg_"):
 						_arrow(b["rect"].get_center(), -1 if b["id"] == "pg_prev" else 1)
 			font.draw_centered(self, Rect2(150, 4, 36, 20), "%d/%d" % [_page_no(), PAGES.size()], HEX_TEXT, QoLFont.BOLD, Color.BLACK)
@@ -880,14 +887,23 @@ func _hex_points(r: Rect2, inset: float) -> PackedVector2Array:
 
 
 ## an Option-screen hexagon button: orange (cursor: white) rim, black line, brown face; the value in red
-func _hex(r: Rect2, text: String, value: bool, cursor: bool, flash: bool) -> void:
+## part 48 (S-03): a window size that does not fit this screen is shown grey and refused
+func _win_fits(sc: int) -> bool:
+	return not qol.has_method("scale_fits") or qol.scale_fits(sc)
+
+
+func _dim(id: String) -> bool:
+	return id.begins_with("win:") and id != "win:full" and not _win_fits(int(id.substr(4)))
+
+
+func _hex(r: Rect2, text: String, value: bool, cursor: bool, flash: bool, dim := false) -> void:
 	draw_colored_polygon(_hex_points(r, 0), CURSOR if cursor else HEX_EDGE)
 	draw_colored_polygon(_hex_points(r, 2), Color.BLACK)
 	draw_colored_polygon(_hex_points(r, 3), HEX_EDGE if flash else HEX_FILL)
 	if text != "":
 		# 7-letter pad names (R-STICK, PADDLE1) in the CONTROLS boxes: the narrower font, not over the rim (part 24 QA)
 		var st := QoLFont.BOLD if font.width(text, QoLFont.BOLD) <= r.size.x - 10 else QoLFont.REGULAR
-		font.draw_centered(self, r, text, HEX_RED if value else HEX_TEXT, st)
+		font.draw_centered(self, r, text, HEX_RED if value else (HEX_TEXT.darkened(0.55) if dim else HEX_TEXT), st)
 
 
 func _draw_jukebox() -> void:

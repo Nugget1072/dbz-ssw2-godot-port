@@ -94,6 +94,16 @@ var _fxc := 0                            ## debug: bombfxcycle
 var _hw := 0                             ## slots in use since the last time none was alive (all drawn)
 
 
+## the game moved the fight by (dx, dy) world units (24.8, f_02021dd4): falling / landed bombs go along (part 48)
+func shift(dx: int, dy: int) -> void:
+	for sl in _slots:
+		if sl != null:
+			sl[0] += dx / 256.0
+			sl[1] += dy / 256.0
+			sl[5] += dy / 256.0
+			sl[6] += dx / 256.0
+
+
 func _init(game, img: Image) -> void:
 	g = game
 	var t0 := Time.get_ticks_usec()
@@ -379,8 +389,8 @@ func _sin(a: float) -> float:
 func _hittable(r: int) -> bool:
 	if _cool.has(r) or _ld(r + 0x24A, 2, true) <= 0 or (_ld(r + 0x12, 2) & 8) != 0:
 		return false
-	if (_ld(r + 0x250, 4) & 0x800) != 0:
-		return false                                 # frozen (game-controlled sequence)
+	if (_ld(r + 0x250, 4) & 0x840) != 0:
+		return false                                 # frozen (game-controlled sequence); Z-VANISH untouchable (part 48)
 	var a: int = _ld(r + 6, 1)
 	return not (a in [0x13, 0x14, 0x15, 0x33])       # intro / win poses, KO
 
@@ -448,7 +458,7 @@ func _hurt(r: int, frac: float, push: int, react: int, x: float, y: float, pf: i
 	var arg := 0
 	if want > 0 and sc > 0:
 		arg = (want * 256 + sc - 1) / sc
-		g.f_020293a4(r, arg, 0)
+		g.port_damage(r, arg)                       # part 48 (C-03): not scaled by HARD MODE / ONE-HIT KO
 	if not guard:
 		if _ld(r + 6, 1) != 0x33:
 			_st(r + 0x250, 4, 0)

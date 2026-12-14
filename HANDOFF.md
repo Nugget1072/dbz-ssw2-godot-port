@@ -1,6 +1,6 @@
 # HANDOFF — state of the port
 
-_Last updated: 2026-12-14 (part 47 — audit leftovers: translator fixes + unit tests, LAN robustness, clean exit, renderer; part 46 — performance audit: the game runs as C++, start-up 1.8 s; part 45 — HITBOXES setting; part 44 — release clean-up, README / release notes, showcase clips; part 43 — gamemodes BOSS RUSH and TOURNAMENT; part 42 — POWERS before CHALLENGES, slower Dragon Balls, cheats NONDIRECTIONAL, Z-VANISH, BODY CHANGE, cheat-mix bug hunt in local MP + LAN; part 41 — cheats VAMPIRE, TIME SKIP, DRAGON BALL HUNT, new cheat page POWERS, marker / bomb sizes fixed; part 40 — RANDOMIZER ultimates fixed, FLIGHTLESS jump, SMASH KNOCKBACK off camera, cheats HOT POTATO + RICOCHET KI; part 39 ULTRA INSTINCT etc.; part 38 ENDLESS; parts 36-37 were the first Claude Code
+_Last updated: 2026-12-14 (part 48 — audit round 3: X-01 C++ stage-scroll exactness fix, 12-scenario hash net + cppsweep, safe player files, window sizes, cheat / LAN fixes, effects as display lists, PERFORMANCE retired; part 47 — audit leftovers: translator fixes + unit tests, LAN robustness, clean exit, renderer; part 46 — performance audit: the game runs as C++, start-up 1.8 s; part 45 — HITBOXES setting; part 44 — release clean-up, README / release notes, showcase clips; part 43 — gamemodes BOSS RUSH and TOURNAMENT; part 42 — POWERS before CHALLENGES, slower Dragon Balls, cheats NONDIRECTIONAL, Z-VANISH, BODY CHANGE, cheat-mix bug hunt in local MP + LAN; part 41 — cheats VAMPIRE, TIME SKIP, DRAGON BALL HUNT, new cheat page POWERS, marker / bomb sizes fixed; part 40 — RANDOMIZER ultimates fixed, FLIGHTLESS jump, SMASH KNOCKBACK off camera, cheats HOT POTATO + RICOCHET KI; part 39 ULTRA INSTINCT etc.; part 38 ENDLESS; parts 36-37 were the first Claude Code
 sessions on the user's PC; part 35 was the last Cowork part: `docs/CLAUDE_CODE.md`)._ Start with `CLAUDE.md` (rules, map, commands).
 Per-part history: `docs/HISTORY.md`.
 
@@ -10,7 +10,7 @@ Z-Battle series, Maximum, Free Battle, Practice, Data File, Options, VS host scr
 original sound driver. The user plays it on Windows (RTX 4070 laptop) from `finished/` ("almost perfect visually and
 plays very well") and on a Steam Deck under Proton. The exported folder is portable and contains no game data (the exe
 finds the player's ROM in its own folder under any name). On top: the QoL layer behind Mode Select's centre (PORT) tile —
-13 menu pages (settings 1-3, BIG CHANGES = MULTIPLAYER + PERFORMANCE + NEW GAMEMODES, cheats 5-10, WEIRD STUFF 11-13),
+13 menu pages (settings 1-3, BIG CHANGES = MULTIPLAYER + NEW GAMEMODES (PERFORMANCE retired in part 48), cheats 5-10, WEIRD STUFF 11-13),
 LOCAL MULTIPLAYER (parts 27-29), LAN MULTIPLAYER (parts 30-32, lockstep), PERFORMANCE MODE (part 32), NEW GAMEMODES
 ALL-STAR (parts 34-35), ENDLESS (part 38), BOSS RUSH and TOURNAMENT (part 43). Map of all of it:
 `docs/QOL_ARCHITECTURE.md`.
@@ -426,3 +426,43 @@ regeneration and every runtime / renderer change; difflong PASS; cmp_gx identica
   still ticks: Pilot PASS). The `Pilot` autoload stays (inert without `pilot=`).
 Next: user test of the new build (normal play, a LAN session, closing the game); nothing else open from the audit.
 
+
+## Part 48: audit round 3 (`audit/AUDIT_REPORT_ROUND3.txt`, all findings) (2026-12-14) — DONE
+User decisions: ONE-HIT KO (and HARD MODE) = player 1's hits only (port hazards do normal damage); PERFORMANCE MODE
+retired (debug flag `perfmode=1` only); records store the difficulty; commits stay local (not pushed). Details:
+TESTING 39, DATA_NOTES "Part 48 findings", QOL_ARCHITECTURE (player files, effect display lists, gates).
+- **X-01 (exactness bug, C++ build only)**: the ARM7 step inside the C++ scanline loop left the ARM9 `sp` on the sound
+  stream thread's stack when an IPC message woke that thread, so the next HBlank handler (stage scroll) worked on the
+  wrong stack on 5 of 15 stages. Fixed in `line_step`; DLL rebuilt (with a build stamp, N-02: the LAN version check
+  includes it). Stage sweep: 0 / 1,420 checkpoints differ.
+- **T-01 hash net**: hashcheck 12 scenarios (+ stages, cheats2, cheats3, weird, tournament, mp; `cheats` re-recorded:
+  intended changes, see TESTING 39); `ssw2.py cppsweep` = every addition alone, C++ vs `cpp=0`. T-02 seeds `rcseed=` /
+  `musseed=`. T-03 `noqol` closes the QoL hooks in the C++ build. hashcheck PASS 4,155 checkpoints; with the
+  part-47 DLL `stages` FAILs (f4500), so the net catches X-01. T-06 editor / test runs use %APPDATA%\DBZSSW2Port-dev.
+- **Player files** (S-01, S-05..S-07, G-01..G-03): `PortFiles` (atomic writes, NAME.bak, fallback_NAME only when the
+  exe folder is read-only); settings.cfg written only on a change. Window (S-03, S-04, S-09, S-10, S-13): 1X-4X, sizes
+  that do not fit dimmed, centred with the frame, no unconfirmed size saved, cap follows the monitor. S-02 / S-08
+  controls, S-11 AUTO PAUSE input, S-12 menu texts.
+- **Cheats**: C-01 Dragon Balls / bombs shift with STAGE SHUFFLE; C-03 ONE-HIT KO / HARD MODE only for the fighters'
+  hits (`port_damage`); C-04 damage numbers = HP lost; C-05 Z-VANISH respected by the port hazards; C-06 CHAOS
+  SHUFFLE panel cache capped at 64; C-08 RANDOM CHARACTERS party re-read after a soft reset (tag-out while transformed
+  was code-reviewed only, not run).
+- **Modes**: G-04 TOURNAMENT bar checked at every Gamemode menu entry (the suspected bug was not reproduced: +0x8000 is
+  free again after a battle); G-05 support recorded once; G-06 records carry `lv` (shown on the records page).
+- **LAN / MP**: N-01 CHAOS SHUFFLE state reset per battle (desync cause), N-02 build stamp in the version id, N-03 range
+  checks, N-04 soft-reset mask in local MP, N-05 pending peers (5-s HELLO, extra peers rejected undecoded), N-06 AUTO
+  PAUSE after a session ends in the background, N-07 guest values back only after the aborted battle, N-08 pad
+  unplug pauses a local battle (not run-tested with a real pad), N-09 `closing()` under the mutex. X-02: LAN pair with
+  different CAMERA ZOOM (0 / 4) and three heavy cheats: gameplay / RNG / scene hashes identical, lan_cmp exit 0.
+- **Speed**: P-01 effects as packed display lists (pictures identical, 301 / 301): all 16 weird options + shadows
+  1.36 -> 0.88 ms per fight frame (base 0.55): the audit's +0.2 ms target is not met (+0.33; hitboxes ~127 us and
+  FLASHY KI ~90 us remain); P-02 hot idle overrides gated per frame (~4.7 us); P-05 sky palette sentinels; P-07 Dragon
+  Ball art decoded on a worker; P-11 EPIC MODE Mode Select text tiles built on a worker (31 ms frame -> none >= 12 ms);
+  P-12 perflog prints any frame >= 100 ms with where its time went. Not done: P-03 (runtime callbacks left in
+  GDScript), P-04 (rare E-core slow frames), P-06 (CAMERA ZOOM 0 / 1 cost).
+- Docs: D-01..D-05 (PLAYER_README, LAN_DESIGN, TESTING), BUGFIXES part 48.
+- Still open: the Linux .so is the part-45 one (T-05: Linux runs the GDScript build until rebuilt on Linux).
+Checks (TESTING 39): hashcheck PASS (12 scenarios, 4,155), cppsweep PASS (69), offcheck PASS, LAN pair C++ + GDScript
+lan_cmp 0, LANFUZZ PASS, PORTFILES PASS, exported-exe player-file checks (damaged files, no settings, read-only
+folder) OK, C-01 run OK, records page preview (Easy / Normal / Hard; `y` built from the font's strokes).
+Next: user test of the new build (window sizes on their screen, a LAN session, a real gamepad unplug).

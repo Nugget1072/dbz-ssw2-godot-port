@@ -4,6 +4,8 @@
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$HERE/../bin}
+# part 48 (audit N-02): the sources' stamp (LAN build check), independent of the OS's line ends
+STAMP=$(cd "$HERE/src" && find . -type f \( -name '*.cpp' -o -name '*.h' \) | LC_ALL=C sort | xargs cat | tr -d '\r' | md5sum | cut -c1-16)
 case "$(uname -s)" in
   MINGW*|MSYS*|CYGWIN*)
     # part 46: on Windows (Git Bash) with the toolchain in tools/ (docs/TOOLING.md "Native library on Windows"):
@@ -16,7 +18,7 @@ case "$(uname -s)" in
       mkdir -p "$(dirname "$API")"
       (cd "$(dirname "$API")" && "$REPO/tools/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe" --headless --dump-extension-api > /dev/null 2>&1 || true)
     fi
-    COMMON="-DGODOT_CPP_DIR=$GODOT_CPP -DGODOTCPP_CUSTOM_API_FILE=$API -DGODOTCPP_BUILD_PROFILE=$HERE/build_profile.json -DCMAKE_BUILD_TYPE=Release -G Ninja"
+    COMMON="-DDSN_STAMP=$STAMP -DGODOT_CPP_DIR=$GODOT_CPP -DGODOTCPP_CUSTOM_API_FILE=$API -DGODOTCPP_BUILD_PROFILE=$HERE/build_profile.json -DCMAKE_BUILD_TYPE=Release -G Ninja"
     # PROF=1: the same build with debug info (-g), in its own build folder (DSSampler reports: symbols)
     BW="$HERE/build-windows${PROF:+-prof}"
     cmake -S "$HERE" -B "$BW" $COMMON -DDS_PLATFORM=windows.x86_64 ${PROF:+-DCMAKE_BUILD_TYPE=RelWithDebInfo} \
@@ -31,7 +33,7 @@ esac
 GODOT_CPP=${GODOT_CPP:-/home/claude/toolchain/godot-cpp}
 API=${API:-$GODOT_CPP/extension_api.json}
 MINGW=${MINGW:-/home/claude/toolchain/llvm-mingw-20260922-ucrt-ubuntu-22.04-x86_64}
-COMMON="-DGODOT_CPP_DIR=$GODOT_CPP -DGODOTCPP_CUSTOM_API_FILE=$API -DGODOTCPP_BUILD_PROFILE=$HERE/build_profile.json -DCMAKE_BUILD_TYPE=Release -G Ninja"
+COMMON="-DDSN_STAMP=$STAMP -DGODOT_CPP_DIR=$GODOT_CPP -DGODOTCPP_CUSTOM_API_FILE=$API -DGODOTCPP_BUILD_PROFILE=$HERE/build_profile.json -DCMAKE_BUILD_TYPE=Release -G Ninja"
 mkdir -p "$HERE/../bin"
 if [ "${1:-all}" != windows ]; then
   cmake -S "$HERE" -B "$HERE/build-linux" $COMMON -DDS_PLATFORM=linux.x86_64 > /dev/null

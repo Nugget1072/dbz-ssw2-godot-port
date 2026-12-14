@@ -2,7 +2,7 @@ class_name QoLSettings
 extends RefCounted
 ## The port's own options (QoL settings menu), stored in settings.cfg next to the exe (editor: user://).
 
-const SCALES := [1, 2, 4, 8]               ## window size = DS screens (256x384) times this
+const SCALES := [1, 2, 3, 4]               ## window size = DS screens (256x384) times this (part 48: 3X; 8X gone)
 const FPS := [60, 120, 240, 0]             ## display frame rate cap; 0 = uncapped (V-Sync off)
 
 var scale: int = 2
@@ -48,7 +48,7 @@ var bomb_rain: bool:
 var input_display: bool = false           ## part 25: player 1's buttons shown on the battle screen
 var hitboxes: bool = false                ## part 45 (settings page 3): the collision boxes drawn (hit red, hurt blue)
 var crt_tv: bool = false                  ## part 25: old-TV picture (scanlines, glow, dark corners)
-var performance_mode: bool = false        ## part 32 (BIG CHANGES page): cheaper paths for slow PCs / Steam Deck
+var performance_mode: bool = false        ## part 32 cheaper paths; part 48: debug `perfmode=1` only (off the menu)
 var new_gamemodes: bool = false           ## part 34 (BIG CHANGES page): FREE BATTLE tile -> GAMEMODE (ALL-STAR)
 var multiplayer: bool = false             ## part 27 (MULTIPLAYER page): VS BATTLE opens LOCAL / LAN
 var lan_name := ""                        ## part 30 LAN menus: the last DISPLAY NAME and host IP[:PORT] typed ([lan])
@@ -72,17 +72,25 @@ static func path() -> String:
 	return "user://settings.cfg"
 
 
-## The user:// copy is the exported game's fallback for a read-only game folder (save_file). Part 37: never for an
-## explicit `qolcfg=` file: a test run with a fresh qolcfg used to load the player's own user:// settings (cheats /
-## weird options on) in the exported exe only, which looked like an editor-vs-exe emulation difference.
+## Part 48 (audit S-05 / S-06 / S-07): PortFiles - atomic writes, a damaged file kept as settings.cfg.bak, the
+## exported game's read-only-folder fallback is user://fallback_settings.cfg, read only when settings.cfg is missing
+## (the editor build has its own user folder; the old shared user://settings.cfg is never read: deleting settings.cfg
+## gives the defaults). Part 37: never a fallback for an explicit `qolcfg=` file.
+var window_keep := {}                     ## {scale, full}: the window before a change the KEEP page still asks about
+var _saved_text := ""                     ## what the file holds (save_file skips a write that changes nothing)
+
+
+func _fallback_on() -> bool:
+	return PortFiles.fallback_on(Game.args.has("qolcfg"))
+
+
 func load_file() -> void:
 	var c := ConfigFile.new()
-	var fallback := OS.has_feature("template") and not Game.args.has("qolcfg")
-	if path() == "" or (c.load(path()) != OK and (not fallback or c.load("user://settings.cfg") != OK)):
+	if path() == "" or PortFiles.load_cfg(c, path(), _fallback_on()) != PortFiles.OK_LOADED:
 		return
 	scale = int(_val(c, "display", "window_scale", scale))
 	if not scale in SCALES:
-		scale = 2
+		scale = 4 if scale > 4 else 2           # (8X of older versions: the largest offered; apply_window fits it)
 	fullscreen = bool(_val(c, "display", "fullscreen", fullscreen))
 	fps_counter = bool(_val(c, "display", "fps_counter", fps_counter))
 	fps = int(_val(c, "display", "fps", fps))
@@ -97,7 +105,8 @@ func load_file() -> void:
 	auto_skip = bool(_val(c, "game", "auto_skip", auto_skip))
 	multiplayer = bool(_val(c, "mp", "enabled", multiplayer))
 	new_gamemodes = bool(_val(c, "game", "new_gamemodes", new_gamemodes))
-	performance_mode = bool(_val(c, "display", "performance_mode", performance_mode))
+	# part 48: PERFORMANCE MODE retired from the menu (no gain since the C++ core, audit S-14): a file's old
+	# performance_mode=true is not read (debug `perfmode=1` still switches the code paths on)
 	lan_name = str(_val(c, "lan", "name", lan_name)).left(10)
 	lan_ip = str(_val(c, "lan", "last_ip", lan_ip)).left(21)
 	bevel_emboss = bool(_val(c, "weird", "bevel_emboss", bevel_emboss))
@@ -114,6 +123,7 @@ func load_file() -> void:
 	if not c.has_section_key("cheats", "bomb_rain"):   # part 38: files from before BOMB RAIN became a cheat
 		cheats["bomb_rain"] = bool(_val(c, "weird", "bomb_rain", false))
 	music_seed = int(_val(c, "cheats", "music_seed", 0))
+	_saved_text = _to_cfg().encode_to_text()   # the file already says this: no write until something changes
 
 
 ## a value of the default's type: a hand-edited or damaged settings.cfg ("true" in quotes, a list, ...) must not
@@ -136,9 +146,19 @@ static func _val(c: ConfigFile, sec: String, key: String, def: Variant) -> Varia
 func save_file() -> void:
 	if path() == "":
 		return
+	var c := _to_cfg()
+	var text := c.encode_to_text()
+	if text == _saved_text:
+		return
+	if PortFiles.save_cfg(c, path(), _fallback_on()):
+		_saved_text = text
+
+
+func _to_cfg() -> ConfigFile:
 	var c := ConfigFile.new()
-	c.set_value("display", "window_scale", scale)
-	c.set_value("display", "fullscreen", fullscreen)
+	# part 48 (audit S-04): while the KEEP page asks, the file keeps the size before the change
+	c.set_value("display", "window_scale", int(window_keep.get("scale", scale)))
+	c.set_value("display", "fullscreen", bool(window_keep.get("full", fullscreen)))
 	c.set_value("display", "fps", fps)
 	c.set_value("display", "fps_counter", fps_counter)
 	c.set_value("sound", "music", music)
@@ -150,7 +170,6 @@ func save_file() -> void:
 	c.set_value("game", "auto_skip", auto_skip)
 	c.set_value("mp", "enabled", multiplayer)
 	c.set_value("game", "new_gamemodes", new_gamemodes)
-	c.set_value("display", "performance_mode", performance_mode)
 	c.set_value("lan", "name", lan_name)
 	c.set_value("lan", "last_ip", lan_ip)
 	c.set_value("weird", "bevel_emboss", bevel_emboss)
@@ -172,9 +191,7 @@ func save_file() -> void:
 				c.set_value("cheats", "music_seed", _own[k])
 			else:
 				c.set_value("weird", k, _own[k])
-	var err := c.save(path())
-	if err != OK and OS.has_feature("template") and not Game.args.has("qolcfg"):   # read-only folder: keep it in the user data folder (never a test's qolcfg values, part 37)
-		c.save("user://settings.cfg")
+	return c
 
 
 ## frames above the DS's 60 are blended between game frames (smooth motion)

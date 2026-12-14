@@ -25,6 +25,7 @@ var controls: QoLControls:                ## the DS button mapping (part 16), ke
 	get: return settings.controls
 var paused := false                      ## AUTO PAUSE: the window is not in front (GameDS does not step the game)
 var _focused := true
+var resumed_ms := -100000                 ## when AUTO PAUSE last ended by the window coming back (GameDS ignores that click)
 var sound := QoLSound.new()
 var menu: QoLMenu
 var top: QoLTopInfo
@@ -107,6 +108,7 @@ func setup(g, m: DSMachine, rom: PackedByteArray) -> void:
 	top.font = font
 	g.screen_root.add_child(top)
 	_as_setup(g)                         # part 34: Gamemode menu upper screen + labels (`# ---- ALLSTAR`)
+	_pad_setup(g)                        # part 48 (audit N-08): a player's pad unplugged in a local battle
 	menu = QoLMenu.new()
 	menu.qol = self
 	menu.font = font
@@ -162,6 +164,8 @@ func setup(g, m: DSMachine, rom: PackedByteArray) -> void:
 		g.screen_root.add_child(c)
 		mp_cursors.append(c)
 	if m.core is QoLGame:
+		if Game.args.has("musseed"):   # part 48 (T-02): debug, a fixed RANDOM MUSIC shuffle
+			settings.music_seed = int(Game.flag("musseed")) | 1
 		if settings.music_seed == 0:
 			settings.music_seed = randi() | 1
 		m.core.shuffle_music(settings.music_seed, sound.seq_size)
@@ -360,6 +364,11 @@ func cursor_event(event: InputEvent) -> void:
 ## raw key / gamepad events (GameDS._input, before anything else): while CONTROLS waits for a new input the
 ## event is taken for the mapping and kept from the game. Returns true when the event was used.
 func raw_input(event: InputEvent) -> bool:
+	if pad_lost >= 0 and event.is_pressed() and not event.is_echo() and (
+			(event is InputEventKey and (event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER))
+			or (event is InputEventJoypadButton and event.button_index == JOY_BUTTON_START)):
+		_pad_resume("Start")             # part 48 (N-08): go on without the unplugged pad
+		return true
 	if lan_menu != null and lan_menu.key_event(event):   # part 30: typing on the LAN keyboard pages (ESC = B)
 		return true
 	if mp_menu != null and mp_menu.waiting():   # part 27: a player's mapping page (only that player's device)
@@ -401,6 +410,8 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		_focused = false
 	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		if paused:
+			resumed_ms = Time.get_ticks_msec()   # part 48 (S-11): the click that brought the window back
 		_focused = true
 	else:
 		return
@@ -409,9 +420,46 @@ func _notification(what: int) -> void:
 
 func _update_pause() -> void:
 	var p := settings.auto_pause and not _focused and not Game.args.has("capture") and lan.state == QoLLan.IDLE   # part 30: never in LAN
+	p = p or pad_lost >= 0
 	if p != paused:
 		paused = p
 		AudioServer.set_bus_mute(0, paused or settings.volume == 0)
+
+
+## part 48 (audit N-08): a LOCAL MULTIPLAYER battle whose player's pad is unplugged stops (like AUTO PAUSE: no game
+## time, sound off) with a notice on the upper screen until that pad is plugged in again (Godot gives it the same
+## device number) or Start / Enter is pressed (then the battle goes on without it, as before). Never in LAN (the other
+## machine would wait) or in a one-player battle (the keyboard still works there).
+var pad_lost := -1                       ## the unplugged device (-1 none)
+var _pad_top: QoLTopInfo
+
+
+func _pad_setup(g) -> void:
+	_pad_top = QoLTopInfo.new()
+	_pad_top.font = font
+	_pad_top.visible = false
+	g.screen_root.add_child(_pad_top)
+	Input.joy_connection_changed.connect(_on_joy)
+
+
+func _on_joy(dev: int, connected: bool) -> void:
+	if not connected and pad_lost < 0 and mp.active and not mp.lan and mp.in_battle() and dev in mp_input.dev:
+		pad_lost = dev
+		var who := mp_input.dev.find(dev) + 1
+		_pad_top.show_text("PLAYER %d PAD UNPLUGGED" % who, "The battle is paused.\nPlug the controller back in to\ngo on, or press Start / Enter\nto go on without it.")
+		_pad_top.visible = true
+		print("QOL pad %d (player %d) unplugged: battle paused" % [dev, who])
+		_update_pause()
+	elif connected and dev == pad_lost:
+		_pad_resume("plugged in again")
+
+
+func _pad_resume(why: String) -> void:
+	print("QOL pad %d: battle goes on (%s)" % [pad_lost, why])
+	pad_lost = -1
+	_pad_top.visible = false
+	resumed_ms = Time.get_ticks_msec()   # (the press that resumed reaches nothing)
+	_update_pause()
 
 
 ## the window icon: the game's own icon from the ROM's banner (32x32, 4 bpp, 16 colours; NDS header +0x68 =
@@ -432,8 +480,10 @@ func _set_icon(rom: PackedByteArray) -> void:
 	var big := img.duplicate()
 	big.resize(128, 128, Image.INTERPOLATE_NEAREST)
 	DisplayServer.set_icon(big)
-	if Game.args.has("qoldbg"):
-		big.save_png(OS.get_user_data_dir().path_join("banner_icon.png"))
+	if Game.args.has("qoldbg") and not OS.has_feature("template"):   # part 48 (T-06): a ROM picture -> local/ only
+		var d := ProjectSettings.globalize_path("res://").path_join("../../local")
+		if DirAccess.dir_exists_absolute(d):
+			big.save_png(d.path_join("banner_icon.png"))
 		print("QOL icon from the ROM banner")
 
 
@@ -492,7 +542,10 @@ func apply_display(startup: bool = false) -> void:
 	var fps: int = 60 if settings.performance_mode else settings.fps
 	# part 26: an unknown refresh rate (hz <= 0: Wine / Proton under gamescope, some Linux setups) is left to V-Sync
 	# too, a 60 limiter on top of V-Sync only adds stutter there
-	Engine.max_fps = 0 if fps > 0 and (hz <= 0 or hz <= fps + 1.0) else fps
+	# part 48 (S-09): with V-Sync forced off in the driver nothing else would limit it: a loose cap that V-Sync
+	# never reaches (twice the refresh rate, at least 240) instead of none
+	var loose := int(maxf(hz * 2.0, 240.0)) if hz > 0 else 480
+	Engine.max_fps = loose if fps > 0 and (hz <= 0 or hz <= fps + 1.0) else fps
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED if fps == 0 else DisplayServer.VSYNC_ENABLED)
 	if Game.args.has("maxfps"):          # debug overrides (pace tests)
 		Engine.max_fps = int(Game.flag("maxfps"))
@@ -531,16 +584,50 @@ func apply_window() -> void:
 		print("QOL window mode %d size %s" % [DisplayServer.window_get_mode(), DisplayServer.window_get_size()])
 
 
+## part 48 (audit S-03 / S-13): a size is used only if the window with its title bar and borders fits the screen's
+## usable area (without the taskbar); a saved size that does not fit (another screen) gets the largest that does, and
+## the window is centred with its title bar on the screen
 func set_window_scale(s: int) -> void:
 	if Game.args.has("capture") or DisplayServer.get_name() == "headless":
 		return
 	if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	s = mini(s, largest_scale())
 	var size := Vector2i(256 * s, 384 * s)
 	DisplayServer.window_set_size(size)
-	var scr := DisplayServer.window_get_current_screen()
-	var area := DisplayServer.screen_get_usable_rect(scr)
-	DisplayServer.window_set_position(area.position + Vector2i(maxi(0, (area.size.x - size.x) / 2), maxi(0, (area.size.y - size.y) / 2)))
+	var area := DisplayServer.screen_get_usable_rect(DisplayServer.window_get_current_screen())
+	var d := _decorations()
+	var free: Vector2i = area.size - size - (d[0] as Vector2i)
+	DisplayServer.window_set_position(area.position + (d[1] as Vector2i) + Vector2i(maxi(0, free.x / 2), maxi(0, free.y / 2)))
+
+
+## [size of the title bar + borders, offset of the picture inside them] (measured from the window when it is
+## windowed; Windows 10 / 11 defaults before that)
+func _decorations() -> Array:
+	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED:
+		var d := DisplayServer.window_get_size_with_decorations() - DisplayServer.window_get_size()
+		var o := DisplayServer.window_get_position() - DisplayServer.window_get_position_with_decorations()
+		if d.x >= 0 and d.y >= 0 and d.y < 200 and o.x >= 0 and o.y >= 0:
+			_deco = [d, o]
+	return _deco
+var _deco := [Vector2i(16, 39), Vector2i(8, 31)]
+
+
+## does a window of `s` times the DS screens (with its decorations) fit the screen it is on?
+func scale_fits(s: int) -> bool:
+	if s <= 1 or DisplayServer.get_name() == "headless":
+		return true
+	var area := DisplayServer.screen_get_usable_rect(DisplayServer.window_get_current_screen())
+	var d: Vector2i = _decorations()[0]
+	return 256 * s + d.x <= area.size.x and 384 * s + d.y <= area.size.y
+
+
+func largest_scale() -> int:
+	var best := 1
+	for v in QoLSettings.SCALES:
+		if scale_fits(v):
+			best = maxi(best, v)
+	return best
 
 
 ## debug (`cheatdbg`): battle state every 10 frames: HP of both active fighters, P1 ki, P1 action, live P1 effects
@@ -716,6 +803,9 @@ func mp_frame(keys: int, ext: int, touch: Vector2i) -> Array:
 				dsw |= w1
 			if mp_panel != null:
 				t = mp_panel.route(mp)
+	# part 48 (audit N-04): L + R + SELECT + START made of both players' keys is no soft reset (one player's own is)
+	if (dsw & 0x30C) == 0x30C and (w0 & 0x30C) != 0x30C and (w1 & 0x30C) != 0x30C:
+		dsw &= ~0x008
 	dsw |= mp.inject
 	mp.inject = 0
 	return [0x3FF & ~(dsw & 0x3FF), 0x2C00 & ~(dsw & 0xC00), t]
@@ -836,13 +926,14 @@ func lan_lockstep() -> bool:
 
 ## every Godot frame (GameDS._process, game thread parked): network, timers, AUTO PAUSE off while a session runs
 func lan_poll() -> void:
+	lan.own_back_check()                 # part 48 (audit N-07)
 	if lan.state == QoLLan.IDLE and lan.net.con == null and not lan.net.closing():
 		return
 	lan.poll()
 	if lan.lockstep or lan.aborting:
 		lan_panel.update_bands()         # part 30 phase 3: WAITING FOR PLAYER while no game frame runs
-	if paused:
-		_update_pause()
+	if paused or not _focused:
+		_update_pause()                  # part 48 (audit N-06): a session that ended in the background pauses now
 
 
 ## GameDS._tick_begin, after filter_input / MIRROR: [keys, ext, touch] the DS sees (lockstep: from both records)

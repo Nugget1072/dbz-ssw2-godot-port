@@ -115,7 +115,8 @@ CRC32 or MD5 over: team blocks u32 [0x020DE3D0] .. +0x167C (both teams' records 
 effect pool) with **+0x140..+0x143 of each of the 6 records and team +0x8A4..+0x8A7 zeroed**; the effect pool u32
 [0x020DE3CC] .. +0x4DF0 (48 × 0x164 objects, 8 more at +0x42C0, count at +0x4DE0) with **+0x140..+0x143 of each object
 zeroed**; RNG 0x020DD4E4..+6; battle state u8 0x020DD4C5; timer u16 G+0x1BCA6; camera x / y u32 [0x020DE3A4]+0xC / +0x10.
-Reference implementation: scratch `game_ds.gd` `_lanr_gameplay_hash()` (~6 KB hashed per frame, negligible). V: A6 / D6
+Reference implementation: scratch `game_ds.gd` `_lanr_gameplay_hash()` (~6 KB hashed per frame, negligible; as built
+about 25.7 KB per frame, part 48 audit D-04). V: A6 / D6
 (different zoom / shadows) equal all 2600 frames; 1861 distinct values in 2600 frames (sensitive); EA2 / EB2 differ.
 
 ### 1.6 Other notes from the runs
@@ -300,6 +301,8 @@ scene 4 B with no picks -> game's own exit -> 0x11 lobby ; lobby B -> LEAVE? -> 
   V (`enet/enet_test.gd`, `enet/enet_2p.gd`): bind on 8082 OK, a second bind → `ERR_CANT_CREATE` (detect "port in use");
   connect in 2-470 ms; two processes on localhost: RTT 7 ms (60 Hz polling), 0 % loss, 900/900 frames, 61-byte packets.
 - Host: `create_host_bound("*", port, 1, 3)` (1 peer: a second JOIN gets "SESSION FULL"); guest: `create_host(1, 3)` +
+  **(as built, part 48 audit D-04: the host binds 2 peer slots, the second only to send a REJECT "FULL"; a second peer
+  is turned away without its data being decoded and one that sends no HELLO within 5 s is disconnected, N-05)**
   `connect_to_host(ip, port, 3)`, 15 s timeout → "UNABLE TO CONNECT".
 - Channels: 0 = session messages, FLAG_RELIABLE; 1 = input packets, FLAG_UNSEQUENCED (redundant records); 2 = pings,
   unreliable.
@@ -313,7 +316,8 @@ scene 4 B with no picks -> game's own exit -> 0x11 lobby ; lobby B -> LEAVE? -> 
 - Local addresses for the host page: `IP.get_local_addresses()` filtered to IPv4 private ranges (10/8, 172.16/12,
   192.168/16; 169.254/16 last), no 127.x / IPv6; show up to 3 with the port. (Optional later: LAN discovery broadcast.)
 - Network work stays on the main thread (ENet objects are not thread-safe); if long loading hitches ever trip timeouts,
-  move QoLLanNet to its own thread with locked queues.
+  move QoLLanNet to its own thread with locked queues. **As built (D-04): QoLLanNet services ENet on its own thread
+  (every ENet call under one mutex, queues in and out); the main thread only reads the inbox.**
 
 ### 5.2 Handshake (channel 0, `var_to_bytes` of a Dictionary, `bytes_to_var` without objects; reject anything else)
 - Guest → HELLO {magic "DBZ-SSW2-LAN", proto 1, build (see below), rom_md5 (MD5 of the whole ROM image, hashed once on a
@@ -336,7 +340,8 @@ frame u32, count u8, records[count] (7 bytes each), ack u32, current frame u32, 
 - Snapshot (host → guest in WELCOME, again if the host somehow changes them — it cannot during a session): `{"v": 1,
   "cheats": {name: bool for QoLSettings.CHEATS (19 since part 36: + green_demon)}, "music_seed": int, "weird": {name: bool for QoLSettings.WEIRD (14:
   bevel_emboss, touch_fuzzy, epic_mode, second_fiddle, blood, afterimages, game_boy, mirror_mode, flashy_ki, screen_shake,
-  ko_confetti, rainbow_ki, bomb_rain, crt_tv)}}`. Not copied (settings): window / fps / music / sfx / volume / auto pause /
+  ko_confetti, rainbow_ki, bomb_rain, crt_tv)}}`. (Part 48, audit D-04: today 32 cheats and 13 weird options, the
+  lists in QoLSettings.CHEATS / WEIRD; BOMB RAIN moved to the cheats in part 38. The snapshot sends whatever the lists hold.) Not copied (settings): window / fps / music / sfx / volume / auto pause /
   detailed shadows / camera zoom / auto skip / damage numbers / input display / controls / mp devices / multiplayer.
 - QoLSettings gets `begin_override(snap)` (stores the guest's own values of exactly those keys in `_own`, sets the host's,
   `override_active = true`) and `end_override()` (puts `_own` back). **`save_file()` while `override_active` writes `_own`

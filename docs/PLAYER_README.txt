@@ -30,9 +30,10 @@ SETTINGS (new in this port)
     Up/Down choose a row - Left/Right move the white cursor - X (A) or Enter press the button - Z (B) back.
     Every button can also be clicked. The top screen explains the row under the cursor. The menu uses the game's
     own cursor / select / back sounds.
-  WINDOW SIZE ...... 1X, 2X, 4X or 8X the DS screens, or FULL (full screen, as large as your screen allows,
-                     same shape as the DS, every DS pixel the same size). A new size must be confirmed with
-                     KEEP within 10 seconds, otherwise the old size comes back by itself.
+  WINDOW SIZE ...... 1X, 2X, 3X or 4X the DS screens, or FULL (full screen, as large as your screen allows,
+                     same shape as the DS, every DS pixel the same size). Sizes that do not fit on your screen
+                     are dimmed and can't be picked. A new size must be confirmed with KEEP within 10 seconds,
+                     otherwise the old size comes back by itself (also if the game is closed before that).
   FRAME RATE ....... 60, 120, 240 or MAX (uncapped) pictures per second. The game always runs at the DS's normal
                      speed; above 60 the extra pictures show moving things in between their DS positions
                      (smoother motion, about one frame of extra delay). 60 = exactly like the DS.
@@ -110,6 +111,8 @@ LOCAL MULTIPLAYER (settings page 4, BIG CHANGES -> MULTIPLAYER; OFF by default -
   pauses. After the battle (or "Return to Character Select") you are back at the character select for another
   round; "Return to Menu" ends local play. In local play every cheat works for both players (HARD MODE: both take
   double damage); BOSS CHARACTERS: hold L while picking; RANDOM CHARACTERS gives both players a random team.
+  If a player's controller is unplugged during a battle, the battle pauses until it is plugged back in (or START /
+  Enter is pressed to go on without it).
 
 LAN MULTIPLAYER (MULTIPLAYER ON, VS BATTLE -> LAN; two PCs / Steam Decks on the same home network, no internet play)
   - Both players need the SAME port build (the same downloaded version) and the same ROM; otherwise the guest sees
@@ -131,15 +134,19 @@ LAN MULTIPLAYER (MULTIPLAYER ON, VS BATTLE -> LAN; two PCs / Steam Decks on the 
   - PING (bottom left, under Team Arts) is the network round trip: a few ms on a wired / good Wi-Fi network; the
     bars turn yellow from 30 ms and red from 80 ms. Both PCs run the same battle frame by frame (lockstep), so
     "WAITING FOR PLAYER" appears when the other PC falls behind (slow Wi-Fi, a loading hitch); a dropped connection
-    shows CONNECTION LOST after a few seconds and both players are back in the room / LAN page.
+    shows CONNECTION LOST after about 10 seconds (20 if the other PC goes silent without disconnecting) and both
+    players are back in the room / LAN page.
 
-CHEATS (settings pages 5-10, sorted by theme; all OFF unless you turn them on; they act for player 1 only)
+CHEATS (settings pages 5-10, sorted by theme; all OFF unless you turn them on; they act for player 1 only, except
+the ones whose text says "both teams" / "both players")
   While any cheat is on, Z-Battle scores are not put in the HI-SCORE RANKING and ALL-STAR / ENDLESS / BOSS RUSH runs
   and TOURNAMENT titles are not recorded (settings and weird stuff don't count).
  Page 5 FIGHTING
   INFINITE HEALTH .. player 1's team takes no damage (hits still land, the life bar stays full).
   HARD MODE ........ enemy attacks do double damage to you, and enemies have double health (they take half damage).
-  ONE-HIT KO ....... every hit from player 1 knocks out the enemy fighter (guarded hits do normal damage).
+                     The port's own hazards (BOMB RAIN, HOT POTATO, SMASH KNOCKBACK) do their normal damage.
+  ONE-HIT KO ....... every hit from player 1 knocks out the enemy fighter (guarded hits do normal damage; the
+                     port's own hazards - BOMB RAIN, HOT POTATO, SMASH KNOCKBACK - do their normal damage).
   NO COOLDOWN ...... attacks can be used again at once: ki blasts and super attacks start even while another
                      attack is still firing (a beam that gets cut short keeps going for a second).
   ATTACK SPAM ...... attacks restart at once and every hit connects: spam heavy attacks, dash attacks and combos
@@ -274,7 +281,10 @@ WEIRD STUFF (settings pages 11-13, after the cheats; all OFF unless you turn the
                      floor for a moment.
   RAINBOW KI ....... ki blasts and beams cycle through the colours of the rainbow.
   Cheats are saved with the settings; the PORT tile's description says how many are on.
-  Settings (and your controls) are kept in settings.cfg next to the exe (delete it for the defaults).
+  Settings (and your controls) are kept in settings.cfg next to the exe (delete it for the defaults). The save,
+  settings and records files are written safely (a crash or full disk never leaves half a file); a file the game
+  can't read is kept as NAME.bak and the defaults are used. If the exe's folder can't be written to (e.g. inside
+  Program Files), they go to %APPDATA%\DBZSSW2Port (Linux / Deck: ~/.local/share/DBZSSW2Port) instead.
   The window's icon is the game's own icon, read from your ROM when the game starts (the exe file itself has a
   plain "SW2" icon, because nothing from the ROM is built into it). Full screen has black borders.
 
@@ -307,7 +317,8 @@ NEW GAMEMODES / ALL-STAR / ENDLESS / BOSS RUSH / TOURNAMENT (settings page 4, BI
   health, also after a heart, a revive or when the next enemy comes in; each team member keeps its own bar colour
   (yellow / lavender / green), as in the original game.
   After a win the ALL-STAR RECORDS screen, laid out like the game's own results screen: top = your team's portraits,
-  ALL-STAR table (enemies beaten, hearts used, rank, best time, New Record! / Not Ranked / not recorded with cheats)
+  ALL-STAR table (enemies beaten, hearts used, rank, best time, New Record! / Not Ranked / not recorded with cheats,
+  and the difficulty the run was played on: Easy / Normal / Hard from the game's Option screen; also ENDLESS / BOSS RUSH)
   with your clear TIME in the orange bar and the WINNER banner; bottom = the top 5 clear times (fastest first; equal
   times: fewer hearts used first) with each team's faces and hearts used, your new row lit. Records are kept in
   allstar_records.cfg next to the exe (settings page 2 HI-SCORES RESET clears them); nothing is recorded while cheats are on. Press A / START /
@@ -340,15 +351,11 @@ NEW GAMEMODES / ALL-STAR / ENDLESS / BOSS RUSH / TOURNAMENT (settings page 4, BI
   tournament (tournament_records.cfg; not with cheats on); lose a match -> KNOCKED OUT, and the bracket shows who
   went on to win. OK (A / START / B or tap) -> back to the team select. For now TOURNAMENT is for one player.
 
-PERFORMANCE (settings page 4, BIG CHANGES; OFF by default)
-  For slow PCs and the Steam Deck. ON: the next game frame is computed while the current picture is uploaded and
-  drawn, and FRAME RATE 120 / 240 / MAX act as 60 (no in-between frames). The game itself plays exactly the same
-  (same speed, same results; LAN partners may use different settings). OFF: as before. Part of the speed-up is
-  always on (both modes), with identical results.
-
 STEAM DECK / LINUX (PROTON)
   The Windows exe runs under Proton. If a frame takes longer than the PC can show it, the game now works out the
   next frame while the picture is being drawn (automatic; fast PCs are unchanged). To measure the speed, add
   DBZ_PERFLOG=1 %command% to the game's Steam launch options: the game then writes perflog.txt next to the exe
-  (frames per second, game frames per second and frame times every 5 seconds, and whether PERFORMANCE is on).
+  (frames per second, game frames per second and frame times every 5 seconds, plus a line for any frame that took
+  100 ms or more saying where the time went). The PERFORMANCE setting of earlier versions is gone: the game is now
+  fast enough without it (an old settings file that had it on is simply read without it).
   F3 shows the FPS counter. LAN timing log: start with "-- lanpace pingdbg" (Steam: %command% -- lanpace pingdbg).

@@ -187,15 +187,17 @@ func _poly(wp: Array, col: int, cv: Array, slot: int, q: Dictionary) -> void:
 		return                                          # off the picture
 	var key: int = FXK_HB + slot * QUADS
 	var n: int = q.get(slot, 0)
-	_begin(0x80C0 | (FILL_AL << 16) | (PID << 24), col, Z_FILL, 0)
+	# part 48 (audit P-01): the same commands as one packed display-list entry per polygon (QoLGame._fx_box)
+	var w := PackedInt32Array()
+	_begin_w(w, 0x80C0 | (FILL_AL << 16) | (PID << 24), col, Z_FILL, 0)
 	for i in range(1, sp.size() - 1):
-		_key(key, n)
+		w.append_array([0x2B, key + mini(n, QUADS - 1)])
 		n += 1
-		_vtx(sp[0])
-		_vtx(sp[i])
-		_vtx(sp[i + 1])
-	_end()
-	_begin(0x80C0 | (31 << 16) | (PID << 24), col, Z_LINE, 1)
+		_vtx_w(w, sp[0])
+		_vtx_w(w, sp[i])
+		_vtx_w(w, sp[i + 1])
+	w.append_array([0x41, 0x12, 1])
+	_begin_w(w, 0x80C0 | (31 << 16) | (PID << 24), col, Z_LINE, 1)
 	for i in sp.size():
 		var a: Vector2 = sp[i]
 		var b: Vector2 = sp[(i + 1) % sp.size()]
@@ -203,42 +205,24 @@ func _poly(wp: Array, col: int, cv: Array, slot: int, q: Dictionary) -> void:
 		if d.length() < 0.01:
 			continue
 		var m := Vector2(-d.y, d.x).normalized() * 0.5   # half a pixel each side: a 1 px line
-		_key(key, n)
+		w.append_array([0x2B, key + mini(n, QUADS - 1)])
 		n += 1
-		_vtx(a + m)
-		_vtx(b + m)
-		_vtx(b - m)
-		_vtx(a - m)
-	_end()
+		_vtx_w(w, a + m)
+		_vtx_w(w, b + m)
+		_vtx_w(w, b - m)
+		_vtx_w(w, a - m)
+	w.append_array([0x41, 0x12, 1])
+	g.gx_cmds.append([-1, 0, w.size(), w])
 	q[slot] = n
 
 
-## GX: polygon attributes + colour, a 256x scale (vertex unit = 1 screen px / 16 in 4.12) at depth z, BEGIN_VTXS
-func _begin(attr: int, col: int, z: int, prim: int) -> void:
-	g.io_write(0x4000440, 4, 2)
-	g.io_write(0x4000444, 4, 0)                         # MTX_PUSH
-	for v in [256.0, 0.0, 0.0, 0.0, 256.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, float(z)]:
-		g.io_write(0x4000464, 4, int(roundf(v * 4096.0)) & 0xFFFFFFFF)   # MTX_MULT_4x3
-	g.io_write(0x40004A8, 4, 0)                         # TEXIMAGE_PARAM: no texture
-	g.io_write(0x40004A4, 4, attr)
-	g.io_write(0x4000480, 4, col)
-	g.io_write(0x4000500, 4, prim)                      # BEGIN_VTXS: 0 triangles, 1 quads
+## GX: MTX_PUSH, a 256x scale (vertex unit = 1 screen px / 16 in 4.12) at depth z, no texture, polygon attributes +
+## colour, BEGIN_VTXS (0 triangles, 1 quads)
+func _begin_w(w: PackedInt32Array, attr: int, col: int, z: int, prim: int) -> void:
+	w.append_array([0x10, 2, 0x11, 0x19, 256 * 4096, 0, 0, 0, 256 * 4096, 0, 0, 0, 4096, 0, 0, z * 4096,
+		0x2A, 0, 0x29, attr, 0x20, col, 0x40, prim])
 
 
-func _end() -> void:
-	g.io_write(0x4000504, 4, 0)
-	g.io_write(0x4000448, 4, 1)                         # MTX_POP
-
-
-## PLTT_BASE: unused without a texture; the polygon's smooth-motion pairing key (part 26)
-func _key(key: int, n: int) -> void:
-	g.io_write(0x40004AC, 4, key + mini(n, QUADS - 1))
-
-
-## VTX_16 at screen px p (z 0 in the 256x space: the matrix's depth)
-func _vtx(p: Vector2) -> void:
-	g.io_write(0x4000488, 4, 0)                         # TEXCOORD 0 (keeps the polygon key stable)
-	var x := int(roundf(p.x * 16.0)) & 0xFFFF
-	var y := int(roundf(p.y * 16.0)) & 0xFFFF
-	g.io_write(0x400048C, 4, x | (y << 16))
-	g.io_write(0x400048C, 4, 0)
+## TEXCOORD 0 (keeps the polygon key stable), VTX_16 at screen px p (z 0 in the 256x space: the matrix's depth)
+func _vtx_w(w: PackedInt32Array, p: Vector2) -> void:
+	w.append_array([0x22, 0, 0x23, (int(roundf(p.x * 16.0)) & 0xFFFF) | ((int(roundf(p.y * 16.0)) & 0xFFFF) << 16), 0])

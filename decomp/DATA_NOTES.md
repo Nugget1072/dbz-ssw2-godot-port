@@ -3486,3 +3486,33 @@ Evidence: local/runs br1-br3, tn1-tn3, gm1 (ssw2.py; `asdbg tndbg`), preview `to
   OS_ExitThread 0x020AA168) is dropped from the port's thread table when the switch leaves it; its Godot thread stays
   parked (it cannot be unwound), so a new OSThread at the same address gets a fresh Godot thread instead of waking
   the dead one. No thread ends in the scenarios tested (`retired_threads` 0). | M |
+
+## Part 48 findings (audit round 3) — V = port verified, C = code read
+- **X-01: the ARM7 step changed the ARM9 stack pointer in the C++ scanline loop** (V stage sweep, `ramhash_parts`,
+  C++ vs `cpplines=0` / `cpp=0`; C ds_game_cpp.cpp `line_step`): the ARM7 is stepped from inside the ARM9's scanline
+  loop. An ARM7 -> ARM9 IPC message delivered there runs the ARM9 IPC IRQ handler, which wakes the sound stream
+  thread (OSThread 0x020E2680, stack 0x020E2714..0x020E2B14, initial `_sp` = +0x84 + 8 = 0x020E271C) and switches to
+  it through GDScript; the switch back left the shared C++ context's `sp` at the stream thread's 0x020E271C, so the
+  next HBlank handler (0x0201B254, stage parallax / line scroll) ran with its locals on the stream thread's stack: 4
+  bytes of that stack and the handler's results differed from the GDScript reference on 5 of the 15 stages (the
+  shipped path's stage 14 never hit it). Fix: `line_step` keeps `c.sp` across `a7_advance`. After: stage sweep
+  0 / 1,420 checkpoints differ (C++ vs `cpplines=0` and vs `cpp=0`). The GDScript build was never affected
+  (DSMachine._switch restores `core._sp`). | H |
+- **Tournament / Gamemode menu texture +0x8000 after a battle** (V `asdbg`, ALL-STAR battle lost -> records -> B ->
+  Gamemode menu): bank 0 +0x8000..+0x9FFF is all zero again on that second entry (the scene clears or never touches
+  it), so the 4th bar (TOURNAMENT) is shown then too; the port now re-checks it at every entry (audit G-04). | M |
+- **CPU level of an All-Star run** (C QoLGame f_0202A40C post-hook; part 43 fact): u8 0x020DD552 after the loader =
+  the level from the Option difficulty (FUN_0200231C(1 / 3 / 6): 1 Easy, 3 Normal, 6 Hard, line 2242; TOURNAMENT raises it per round later); the records
+  store the first battle's value as "lv" (audit G-06). | H |
+- **Party block with a support** (C qol_allstar_records `_open`, audit G-05): a team of one fighter + one support has
+  the support id (26-36) in the party list itself (s32[3] 0x020DD524) as well as in the support slot s32 0x020DD53C; joining both lists
+  counted it twice. | H |
+- **EPIC MODE's 25 ms frame** (V `perf slowms=12`, `cppstats_at=2458`): it was the Mode Select description redraw
+  (FUN_02075CC4 post-hook, 9 description images rebuilt with the game's font), not a music change as the audit
+  guessed; the text tiles are now built once per text on a worker. | H |
+- **Effect drawing as display lists** (V 301 / 301 identical captures, old vs new path): the 3D engine takes a
+  packed FIFO word list `[-1, 0, n, PackedInt32Array]` (one command id per word, then its parameters, as the game's
+  own DMA'd lists) in GDScript (ds_gx.gd `run` / `_run_words`) and C++ (ds_gx_native.cpp `run_words`) alike; a QoL
+  effect quad as one such entry is the same picture as 33 single register writes. The GX ports 0x04000400-0x040005FF
+  are write-only, so the I/O copies the single writes left are nothing the game reads (they are in the state hash's
+  I/O part, which is why `cheats` was re-recorded). | H |

@@ -175,7 +175,8 @@ func _boom(pf: int) -> void:
 	var sc: int = _ld(_ld(TEAMS, 4) + 0x1676, 2)
 	if sc > 0:
 		var want: int = maxi(1, int(mx * BOOM))
-		g.f_020293a4(r, (want * 256 + sc - 1) / sc, 0)
+		if not g.untouchable(r):                       # (part 48, C-05: Z-VANISH's untouchable frames)
+			g.port_damage(r, (want * 256 + sc - 1) / sc)
 	var opp: int = g.f_02027bd0(_side)
 	var away := 0x30 if opp == 0 or _ld(r + 0x38, 4, true) >= _ld(opp + 0x38, 4, true) else 0x50
 	g.f_020213a8(r, 0x500, -0x40, 0, away)

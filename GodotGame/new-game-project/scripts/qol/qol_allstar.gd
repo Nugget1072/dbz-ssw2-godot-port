@@ -41,6 +41,8 @@ var start_index := 0                ## first enemy of a battle (`asstart=N`; 0 n
 var index := 0                      ## order index of the enemy now active on side 1 (phase 2 advances it)
 var beaten := 0                     ## enemies KO'd in this battle
 var hearts_used := 0                ## hearts used in this battle (0..3)
+var cpu_base := -1                  ## part 48 (audit G-06): the CPU level the game set from the Option difficulty at
+									## this run's first battle load (1 Easy, 3 Normal, 6 Hard; the records keep it)
 var elapsed_frames := 0             ## battle clock in game frames (phase 2 counts it)
 var result := ""                    ## "" while fighting / in menus, then "win", "lose" or "quit" (set when the battle is left)
 var p1_ids: Array = []              ## P1's team (fighter ids, support last; 38 = none) at the start of the battle
@@ -159,6 +161,7 @@ func battle_reset() -> void:
 	beaten = 0
 	hearts_used = 0
 	elapsed_frames = 0
+	cpu_base = -1
 	result = ""
 	battles += 1
 	stage = BATTLE

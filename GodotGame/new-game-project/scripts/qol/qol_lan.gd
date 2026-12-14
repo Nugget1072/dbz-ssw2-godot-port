@@ -186,6 +186,7 @@ func host(name: String, p := DEFAULT_PORT) -> bool:
 	_end_session()
 	my_name = _clean_name(name, "HOST")
 	_ids()
+	_pending.clear()
 	var err := net.host(p)
 	if err != OK:
 		reason = "PORT IN USE"
@@ -292,6 +293,13 @@ func poll() -> void:
 	if net.con == null:
 		return
 	var now := Time.get_ticks_msec()
+	if not _pending.is_empty():                       # part 48 (audit N-05): connected, never said HELLO: slot freed
+		for q in _pending.keys():
+			if q == net.peer or now - int(_pending[q]) > HELLO_WAIT_MS:
+				_pending.erase(q)
+				if q != net.peer:
+					net.disconnect_peer(q, true)
+					_log("a peer that sent no HELLO in %d ms was disconnected" % HELLO_WAIT_MS)
 	if state == CONNECTING and now - _t_connect > CONNECT_TIMEOUT_MS:
 		_fail_connect("TIMEOUT")
 		return
@@ -665,6 +673,10 @@ static func build_id() -> String:
 		for b in names:
 			paths.append(dir.path_join(b))
 	paths.append("res://scripts/game/game_ds")
+	# part 48 (audit N-02): the native library's own stamp (a hash of its sources, the same on every OS): the same exe
+	# with another DLL no longer passes as the same build
+	if ClassDB.class_exists("DSGameCpp"):
+		h.update(str(ClassDB.class_call_static("DSGameCpp", "build_stamp")).to_utf8_buffer())
 	for pth: String in paths:
 		var b := FileAccess.get_file_as_bytes(pth + ".gd")
 		if b.is_empty():
@@ -708,10 +720,13 @@ func _on_net(ev: Dictionary) -> void:
 	var p: ENetPacketPeer = ev["peer"]
 	match ev["type"]:
 		"connect":
+			if role == "host" and p != net.peer:
+				_pending[p] = Time.get_ticks_msec()    # part 48 (N-05): until its HELLO
 			if role == "guest" and state == CONNECTING:
 				_send_msg({"t": "HELLO", "magic": MAGIC, "proto": PROTO, "build": _build, "rom": _rom_md5, "name": my_name})
 				_log("connected to %s, HELLO sent" % target)
 		"disconnect":
+			_pending.erase(p)
 			if role == "guest" and state == CONNECTING:
 				_fail_connect("NO ANSWER")
 			elif p == net.peer and net.peer != null:
@@ -724,6 +739,13 @@ func _on_net(ev: Dictionary) -> void:
 			var ch: int = ev["ch"]
 			var data: PackedByteArray = ev["data"]
 			if ch == QoLLanNet.CH_SESSION:
+				if role == "host" and net.peer != null and p != net.peer:
+					# part 48 (audit N-05): a second peer while a session runs: turned away without decoding its data
+					_send_msg({"t": "REJECT", "reason": "FULL"}, p)
+					net.disconnect_peer(p, true)
+					_pending.erase(p)
+					return
+				_pending.erase(p)
 				var v = bytes_to_var(data) if data.size() > 0 else null
 				if v is Dictionary and v.has("t") and _msg_ok(v):
 					_on_msg(p, v)
@@ -741,6 +763,8 @@ func _on_net(ev: Dictionary) -> void:
 const _MSG_NUM := ["sid", "flow", "round", "seed", "delay", "stage", "p", "battle", "frame", "crc", "proto", "session",
 	"icon", "chosen", "winner"]
 const _MSG_STR := ["t", "reason", "build", "name", "rom", "magic"]
+## part 48 (audit N-03): stage id (-1 = keep), stage select icon / choice (16 icons, -1 = none)
+const _MSG_RANGE := {"stage": [-1, 14], "icon": [-1, 15], "chosen": [-1, 15]}
 
 
 static func _msg_ok(m: Dictionary) -> bool:
@@ -751,12 +775,16 @@ static func _msg_ok(m: Dictionary) -> bool:
 		if k in _MSG_NUM:
 			if typeof(v) != TYPE_INT and not (typeof(v) == TYPE_FLOAT and is_finite(v)):
 				return false
+			if _MSG_RANGE.has(k) and (int(v) < _MSG_RANGE[k][0] or int(v) > _MSG_RANGE[k][1]):
+				return false                         # part 48 (audit N-03): values that index the game's tables
 		elif k in _MSG_STR:
 			if typeof(v) != TYPE_STRING or (v as String).length() > 256:
 				return false
 		elif k in ["team", "boss", "teams", "icons"]:
 			if not _ids_ok(v, 2 if k == "teams" or k == "boss" else 1):
 				return false
+			if k == "teams" and ((v as Array).size() > 2 or (v as Array).any(func(e): return typeof(e) != TYPE_ARRAY)):
+				return false                         # part 48 (N-03): [] or [[ids], [ids]], never a flat list
 		elif k == "save":
 			if typeof(v) != TYPE_PACKED_BYTE_ARRAY or (v as PackedByteArray).size() != SAVE_COPY_LEN:
 				return false
@@ -778,7 +806,7 @@ static func _ids_ok(v, depth: int) -> bool:
 			if depth < 2 or not _ids_ok(e, 1):
 				return false
 		elif typeof(e) == TYPE_INT:
-			if e < -1 or e > 0xFFFF:
+			if e < -1 or e > 38:                     # character ids (part 48, N-03: was any 16-bit value)
 				return false
 		elif typeof(e) != TYPE_BOOL:
 			return false
@@ -800,6 +828,10 @@ static func _snap_ok(v) -> bool:
 		elif typeof(e) != TYPE_INT:
 			return false
 	return true
+
+
+var _pending := {}                       ## part 48 (N-05): host: connected peers without a HELLO yet -> connect time (ms)
+const HELLO_WAIT_MS := 5000
 
 
 func _on_msg(p: ENetPacketPeer, m: Dictionary) -> void:
@@ -1020,6 +1052,28 @@ func _peer_gone(kind: String, why: String) -> void:
 		force_leave = _scene == 4 or _scene == 5
 
 
+var _own_back := ""                      ## part 48 (N-07): the role whose own settings come back once the battle is gone
+
+
+## the session's settings end: the guest's own cheats / weird options again
+func _own_values_back(r: String) -> void:
+	var was: bool = settings.override_active
+	settings.end_override()
+	if was:
+		_log("settings: own values back: %s" % _on_list())
+	if qol != null and r == "guest":
+		qol.apply_session_settings()
+
+
+## (main thread, every displayed frame: QoLController.lan_poll) the deferred _own_values_back of an aborted battle
+func own_back_check() -> void:
+	if _own_back != "" and not in_battle:
+		var r := _own_back
+		_own_back = ""
+		if not settings.override_active or state == IDLE:
+			_own_values_back(r)
+
+
 func _end_session(graceful := false) -> void:
 	if net.con != null:
 		if graceful:
@@ -1027,12 +1081,10 @@ func _end_session(graceful := false) -> void:
 		else:
 			net.close()
 	if settings != null:
-		var was: bool = settings.override_active
-		settings.end_override()                     # the guest's own cheats / weird options again
-		if was:
-			_log("settings: own values back: %s" % _on_list())
-		if qol != null and role == "guest":
-			qol.apply_session_settings()
+		if in_battle and aborting:
+			_own_back = role                         # part 48 (audit N-07): after the aborted battle has left the screen
+		else:
+			_own_values_back(role)
 	state = IDLE
 	role = ""
 	peer_name = ""

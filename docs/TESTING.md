@@ -495,7 +495,8 @@ Speed (never from one run; repeats within ~3 % headless):
   `--mask F0000` pins the process to four E-cores of the i7-13700HX = the audit's Steam Deck stand-in (x1.5 for a Deck
   guess). The audit's game-thread figure is the perflog's `run` (add `--flags "perflog"`, line `PERFLOG f6021 … run`).
 - Part 46 results (editor build, mean of 2-3 runs): fight 6.15 -> 0.57 ms P, 11.26 -> 1.60 ms E (step);
-  game thread in a fight 0.83-0.86 ms E (~1.3 ms Deck guess); slowest fight frame <= 11 ms E; scene changes 12-14 ms E
+  game thread in a fight 0.83-0.86 ms E (~1.3 ms Deck guess); slowest fight frame <= 11 ms E in these runs (part 48,
+  audit round 3 D-03: NOT a bound: two plain E-core runs had 14-29 ms frames at moving frames, P-04); scene changes 12-14 ms E
   (frames 216 / 2721; some runs show one 20-30 ms frame elsewhere from OS scheduling on four cores).
   Start-up with the export shells 1.84 s, peak working set 269 MB (was 8.9 s / 1,962 MB).
 - Real time (audit section 9): `ssw2.py realtime NAME --exe --mask F0000` (windowed, V-Sync on, default settings,
@@ -539,3 +540,46 @@ runs without the native library). Check after an export: `git status` shows no c
   1-3 held frames (33-37 ms) per 10 s; `maxfps=0` (every refresh) 14.4 / 21.7 ms, 0-4 per 10 s.
 - R-04: `realtime NAME --flags "maxfps=0 vsync=0"` vs the same + `vpdemand=0`: pictures per second and the perflog
   `render … gpu …` ms (part 47: 1,445 vs 1,305 /s, 0.081 vs 0.095 ms GPU).
+
+## 39. Part 48 (audit round 3)
+State-hash net (audit T-01) — every addition, not one path:
+- `hashcheck` has 12 scenarios: the six of part 46 + `stages` (STAGE SHUFFLE through all 15 stages, `stglist=0..14
+  stgseed=3`, 14,200 frames), `cheats2` / `cheats3` (the cheats `cheats` leaves out, seeded), `weird` (every weird
+  option + `shadows=1 zoom=0`), `tournament` (`allstar=1 tournament=1 tnseed=5`), `mp` (`mp=1 mpbattle=1 mpseed=3`).
+  Part 48 recorded the six new baselines and re-recorded `cheats` from the GDScript reference
+  (`hashcheck --record --only … --flags cpp=0`, nothing edited while it ran): `cheats` changed on purpose (C-04 damage
+  numbers show the HP lost, C-03 / C-05 port damage, effect quads as display lists: the GX ports' I/O copies are gone).
+- `ssw2.py cppsweep [--only base,c_*,stage3,…] [--frames N]`: every cheat, every weird option, shadows, zoom 0 / 4,
+  TOURNAMENT, MP and each stage on its own, the C++ build against `cpp=0` in two parallel instances → `CPPSWEEP: PASS
+  (69 configurations)`. Long (about 45 minutes); run it after a runtime / native / gating change.
+- Seeds for the cheats that were not repeatable (T-02): `rcseed=N` (RANDOM CHARACTERS / RANDOM STAGE), `musseed=N`
+  (RANDOM MUSIC); every scenario passes the seed list `_SEEDS` (ssw2.py).
+- Acceptance of the net: with the part-47 library (no X-01 fix) `hashcheck --only stages` must FAIL. Part 48: FAIL
+  (first difference f4500) with the part-47 DLL; with the part-48 DLL `hashcheck` PASS on all 12 scenarios (4,155
+  checkpoints: intro 115, fight / cheats / cheats2 / cheats3 / weird / tournament / mp 330 each, allstar / bossrush /
+  endless 450 each, stages 710).
+- `noqol` (T-03): the C++ build closes every hook but f_01ff8308; its state hashes equal `noqol hook_gate=0` (330/330,
+  fight path). `noqol` differs from the QoL baseline from Mode Select on (f2460: the PORT tile), as always.
+Effect speed (P-01) without a picture change: run the same effect-heavy fight with the old and the new emitter
+(a temporary switch) at every 5th frame (301 captures, `weird=blood,confetti,flashy,hitbox,dmgnum,after,rainbow`,
+`cheats=vampire,dragon_balls,time_skip,body_change,ultra_instinct,infinite_health dbhere=300`, frames 4300-5800) and
+`pngdiff`: identical. `bench NAME --flags "weird=<all 16> shadows=1"` and `fxprof` (µs per emitter).
+Hitches: `perf slowms=12` prints every slow game frame; `cppstats cppstats_at=F` lists that frame's GDScript callbacks.
+Debug shortcuts are not the player (P-08 / T-04): `asrecdemo=`, `esrecdemo=`, `brrecdemo=` and `tournament=1` build the
+records / bracket art in the frame that opens the page, and turbo runs give worker threads no wall-clock time, so the
+long frames of those runs (35-600 ms) are not what a player sees (the player's path gives the workers seconds).
+Player files (G-01..G-03, S-01, S-05..S-07): `godot --headless --path GodotGame/new-game-project --script
+res://tools/portfiles_test.gd` → `PORTFILES: PASS`; on the exported exe's real paths: a records / titles / settings file
+with a syntax error leaves NAME.bak and the defaults; a deleted settings.cfg gives the defaults; a read-only exe folder
+keeps progress in %APPDATA%\DBZSSW2Port\fallback_* across a restart. Part 48 on a copy of the exported exe (ROM by `nds=`):
+damaged settings.cfg + allstar_records.cfg -> both .bak, defaults / a new table with the run's record; no settings.cfg
+-> defaults; a folder that denies creating files (icacls `/deny USER:(WD,AD)`): records and save go to the fallback
+files, the 2nd run's table holds the 1st run's record, a byte marked in fallback_DBZ_SSW2_Port.sav survives a run that
+rewrites it (the fallback save was loaded, not the built-in one). tournament_records.cfg uses the same
+`PortFiles.load_cfg` (covered by portfiles_test). C-01: `cheats=dragon_balls,stage_shuffle,infinite_health dbhere=700
+stglist=0,5,0,5 stgseed=3 dbdbg`: `DB f… ball(s) shifted … with the stage` at every change, a ball grabbed at f8305.
+cppsweep part 48: PASS (69 configurations). LAN pair (green_demon) C++ and `-extra "cpp=0"`: lan_cmp exit 0, 722
+distinct gameplay hashes. offcheck PASS after all changes.
+LAN (N-01..N-09, X-02): `lan_fuzz.tscn` → `LANFUZZ PASS`; `tools\windows\lan_pair.ps1 -tag x02 -hextra "zoom=0" …` (host
+CAMERA ZOOM 0, guest 4): gameplay / RNG / scene hashes identical every lockstep frame (part 48: 2,600 frames, 480
+distinct gameplay hashes, `lan_cmp exit 0`; the G hash covers non-gameplay RAM such as the RTC and differs as before).

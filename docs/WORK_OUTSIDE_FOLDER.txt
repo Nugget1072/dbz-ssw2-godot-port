@@ -138,3 +138,11 @@ Session 1, part 2 (cloud sandbox, Linux) — same rule as above, nothing written
   them to remove all trace). The user allowed Java (tools\jdk21) through the Windows firewall when Ghidra first
   started (Windows Defender Firewall -> Allowed apps: remove the "OpenJDK Platform binary" entries to undo).
 - Nothing else outside SupersonicMain (scratch scripts and measurements only in Claude Code's temp scratchpad).
+
+2026-12-14 (part 48, audit round 3):
+- Editor and test runs (Godot editor / `ssw2.py` runs of the project, not the exported exe) now use their own user data
+  folder %APPDATA%\DBZSSW2Port-dev (project.godot `config/custom_user_dir_name.editor`, audit T-06), created by Godot at
+  the first such run. It holds test leftovers only (fallback files of runs whose folder was read-only, logs); delete it
+  any time. The exported exe keeps %APPDATA%\DBZSSW2Port for its fallback files (fallback_*.cfg / .sav; it never
+  reads the older plain-named files there). Debug pictures (`qoldbg` banner icon) now go to local\ only.
+- Nothing else outside SupersonicMain (scratch scripts only in Claude Code's temp scratchpad).

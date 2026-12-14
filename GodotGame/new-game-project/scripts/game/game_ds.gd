@@ -7,8 +7,9 @@ const PILOT_NAMES := ["A", "B", "Select", "Start", "Right", "Left", "Up", "Down"
 
 var machine: DSMachine
 var display: DSDisplay
-## The game's save memory. Exported game: DBZ_SSW2_Port.sav next to the exe (user:// if that folder is read-only);
-## editor runs: user://save100.sav; `save=PATH` overrides. A missing or damaged file is recreated from the completed
+## The game's save memory. Exported game: DBZ_SSW2_Port.sav next to the exe (user://fallback_DBZ_SSW2_Port.sav if that
+## folder is read-only, part 48: PortFiles); editor runs: user://save100.sav (the editor's own user folder since part
+## 48); `save=PATH` overrides. A missing file is recreated from the completed (a damaged one is kept as .bak first)
 ## save (100Save/ folder, else the copy built into the game, res://data/save100.sav), so everything stays unlocked.
 var save_path := "user://save100.sav"
 var frames: int = 0
@@ -46,10 +47,10 @@ func _ready() -> void:
 		save_path = Game.flag("save")
 	elif not OS.has_feature("editor"):
 		save_path = OS.get_executable_path().get_base_dir().path_join("DBZ_SSW2_Port.sav")
-	core.arm7.backup = Assets.save_bytes(save_path)
+	core.arm7.backup = _load_save()
 	if not Game.args.has("capture") and not core.arm7.backup.is_empty():   # (re)create the save file right away
 		var fs := FileAccess.open(save_path, FileAccess.READ)
-		var ok := fs != null and fs.get_length() == core.arm7.backup.size()
+		var ok := fs != null and fs.get_length() == core.arm7.backup.size() and not _save_from_fb
 		fs = null
 		if not ok:
 			core.arm7.backup_dirty = true   # written by the first _tick (falls back to user:// if read-only)
@@ -441,7 +442,7 @@ func _process(delta: float) -> void:
 		_dt_avg = delta if _dt_avg <= 0.0 else lerpf(_dt_avg, minf(delta, 0.1), 0.05)
 		_late_ema = lerpf(_late_ema, 1.0 if delta > 1.3 * _period else 0.0, 0.05)   # pipelining (auto)
 		_late_slow = lerpf(_late_slow, 1.0 if delta > 1.3 * _period else 0.0, 0.01)   # PERFORMANCE MODE half rate
-		var hz := float(Game.flag("fakehz")) if Game.args.has("fakehz") else DisplayServer.screen_get_refresh_rate()
+		var hz := _refresh_hz()
 		var locked := hz > 58.5 and hz < 61.5 and absf(_dt_avg * hz - 1.0) < 0.03   # one frame per refresh of a ~60 Hz display
 		var period := 1.0 / hz if locked else 1.0 / DS_HZ
 		if qol != null and qol.lan_lockstep():   # part 30 LAN time sync: the machine that is ahead runs up to 1 % slower
@@ -547,6 +548,8 @@ func _input(event: InputEvent) -> void:
 			presenter.recheck()
 		get_viewport().set_input_as_handled()
 		return
+	if qol != null and (qol.paused or Time.get_ticks_msec() - qol.resumed_ms < 250):
+		return   # part 48 (audit S-11): nothing pressed during AUTO PAUSE (nor the click that ends it) reaches the game
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_tap_touch = true
 	elif (event is InputEventKey or event is InputEventJoypadButton) and event.is_pressed() and not event.is_echo():
@@ -902,19 +905,52 @@ func _tick_end(pipelined: bool) -> void:
 	_write_save()
 
 
+## the display's refresh rate, read once a second (audit P-09); a change (the window moved to another monitor)
+## re-applies the frame cap (S-09)
+var _hz := -2.0
+var _hz_t := 0
+
+
+func _refresh_hz() -> float:
+	if Game.args.has("fakehz"):
+		return float(Game.flag("fakehz"))
+	var now := Time.get_ticks_msec()
+	if _hz < -1.0 or now - _hz_t >= 1000:
+		_hz_t = now
+		var h := DisplayServer.screen_get_refresh_rate()
+		if _hz >= -1.0 and absf(h - _hz) > 0.5 and qol != null:
+			qol.apply_display()
+		_hz = h
+	return _hz
+
+
 ## the game wrote its save memory: store it in the save file
 func _write_save() -> void:
 	if machine.core.arm7.backup_dirty:
 		machine.core.arm7.backup_dirty = false
 		if Game.args.has("capture") and not Game.args.has("save"):
 			return   # part 37: test captures never touch the player's save (the frozen clock rewrites its time stamps)
-		var f := FileAccess.open(save_path, FileAccess.WRITE)
-		if f == null and not save_path.begins_with("user://"):   # game folder not writable: keep it in user://
-			save_path = "user://save100.sav"
-			f = FileAccess.open(save_path, FileAccess.WRITE)
-		if f:
-			f.store_buffer(machine.core.arm7.backup)
-			f.close()
+		# part 48 (audit S-01 / S-07): atomic (a crash mid-write leaves the old save, not a short one); a read-only
+		# game folder -> user://fallback_DBZ_SSW2_Port.sav, which _load_save reads back at the next start
+		PortFiles.save_bytes(machine.core.arm7.backup, save_path, PortFiles.fallback_on(Game.args.has("save")))
+
+
+var _save_from_fb := false                 ## the save came from the read-only-folder fallback (rewrite it next to the exe)
+
+
+## the save file, else (exported game) its read-only-folder fallback, else the completed save (Assets.save_bytes).
+## A file that is there but not a save (short, wrong size or tag) is kept as NAME.bak before it is replaced.
+func _load_save() -> PackedByteArray:
+	var fb := PortFiles.fallback_on(Game.args.has("save"))
+	for q in ([save_path, PortFiles.fallback(save_path)] if fb else [save_path]):
+		if not FileAccess.file_exists(q):
+			continue
+		var b := FileAccess.get_file_as_bytes(q)
+		if Assets.save_ok(b):
+			_save_from_fb = q != save_path
+			return b
+		PortFiles.keep_bak(q)
+	return Assets.save_bytes("")
 
 
 ## Drawing happens once per displayed frame (Godot may run several 60 Hz game steps in one frame when it falls

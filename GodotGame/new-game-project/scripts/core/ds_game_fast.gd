@@ -62,9 +62,15 @@ func _hook_set(nm: String, on: bool) -> void:
 var _hook_gate: bool = Game.flag("hook_gate", "1") != "0"
 
 
-## the initial gates (QoLGame)
+## the initial gates (QoLGame overrides this). Part 48 (audit T-03): the plain DSGameFast (`noqol`) overrides only
+## f_01ff8308, so every other HOOKED function would be a round trip into its stub that calls straight back into C++:
+## close them, so `noqol` is the game without the layer for benchmarks too.
 func _hooks_init() -> void:
-	pass
+	if get_script() != DSGameFast:
+		return
+	for nm in _hook_idx:
+		if nm != "f_01ff8308":
+			_hook_set(nm, false)
 
 
 func _io_hook_changed() -> void:

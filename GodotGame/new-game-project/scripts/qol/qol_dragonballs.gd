@@ -102,12 +102,46 @@ func _st(a: int, n: int, v: int) -> void:
 
 
 # ---- art ------------------------------------------------------------------------------------------------------------
-## the clear-event pack's texture + palettes from the player's ROM -> 16-colour textures in the port's block
+## the clear-event pack's texture + palettes from the player's ROM -> 16-colour textures in the port's block.
+## Part 48 (audit P-07): the decoding (18 ms on a P-core, ~45 ms on an E-core, in the first battle frame) is a pure
+## function of the ROM, built once per run: on a WorkerThreadPool task when a battle with the cheat loads
+## (`prebuild`, QoLGame.f_0202a40c), waited for here if it has not finished; only the texture writes stay here.
+static var _built: Array = []                  ## [normal palette, bright palette, 7 stage textures, 7 HUD textures]
+static var _task := -1
+static var _task_mx := Mutex.new()
+
+
+static func prebuild(rom: PackedByteArray) -> void:
+	_task_mx.lock()
+	if _built.is_empty() and _task == -1:
+		_task = WorkerThreadPool.add_task(func(): _built = _decode(rom), false, "dragon ball art")
+	_task_mx.unlock()
+
+
 func _load_art() -> void:
-	var rom: PackedByteArray = g.hw.rom
+	_task_mx.lock()
+	var t := _task
+	_task = -2                                  # (waited for / built here: never started again)
+	_task_mx.unlock()
+	if t >= 0:
+		WorkerThreadPool.wait_for_task_completion(t)
+	if _built.is_empty():
+		_built = _decode(g.hw.rom)
+	if _built.is_empty():
+		return
+	_pnorm = _built[0]
+	_pbright = _built[1]
+	var tb = g._tex_block()
+	for k in 7:
+		tb.put_abs(TEX_STAGE + k * 0x200, _built[2][k])
+		tb.put_abs(TEX_HUD + k * 0x80, _built[3][k])
+	_art = true
+
+
+static func _decode(rom: PackedByteArray) -> Array:
 	var f := QoLFont.nitro_file(rom, "romdata/scene/common/clearevent.bin")
 	if f.x < 0 or f.y - f.x < 0x100:
-		return
+		return []
 	var want := {"db_normal.ntft": PackedByteArray(), "db_normal.ntfp": PackedByteArray(), "db_bright.ntfp": PackedByteArray()}
 	var hs := rom.decode_u32(f.x + 4)
 	var cnt := rom.decode_u16(f.x + 2)
@@ -121,19 +155,20 @@ func _load_art() -> void:
 			var ss := rom.decode_u32(e + 68)
 			var a := f.x + hs + rom.decode_u32(e + 72)
 			if a + ss > f.y or us > 0x10000:
-				return
+				return []
 			var raw := rom.slice(a, a + ss)
 			want[nm] = raw if us == ss else QoLEpicImg._decompress(raw, us)
 	var tex: PackedByteArray = want["db_normal.ntft"]
-	_pnorm = want["db_normal.ntfp"]
-	_pbright = want["db_bright.ntfp"]
-	if tex.size() != 16384 or _pnorm.size() != 32 or _pbright.size() != 32:
-		return
+	var pnorm: PackedByteArray = want["db_normal.ntfp"]
+	var pbright: PackedByteArray = want["db_bright.ntfp"]
+	if tex.size() != 16384 or pnorm.size() != 32 or pbright.size() != 32:
+		return []
 	var rgb: Array = []                                 # palette colours 0..15 as Vector3 (0..31)
 	for i in 16:
-		var c := _pnorm.decode_u16(i * 2)
+		var c := pnorm.decode_u16(i * 2)
 		rgb.append(Vector3(c & 31, (c >> 5) & 31, (c >> 10) & 31))
-	var tb = g._tex_block()
+	var stage: Array = []
+	var hud: Array = []
 	for k in 7:
 		var cx := (k % 4) * 64
 		var cy := (k / 4) * 64
@@ -149,11 +184,11 @@ func _load_art() -> void:
 					x1 = maxi(x1, x)
 					y1 = maxi(y1, y)
 		if x1 < 0:
-			return
+			return []
 		var side := maxi(x1 - x0, y1 - y0) + 1
-		tb.put_abs(TEX_STAGE + k * 0x200, _shrink(tex, rgb, cx + x0, cy + y0, side, S_STAGE, 32))
-		tb.put_abs(TEX_HUD + k * 0x80, _shrink(tex, rgb, cx + x0, cy + y0, side, S_HUD, 16))
-	_art = true
+		stage.append(_shrink(tex, rgb, cx + x0, cy + y0, side, S_STAGE, 32))
+		hud.append(_shrink(tex, rgb, cx + x0, cy + y0, side, S_HUD, 16))
+	return [pnorm, pbright, stage, hud]
 
 
 static func _ix(tex: PackedByteArray, x: int, y: int) -> int:
@@ -273,6 +308,19 @@ func tick(pf: int) -> void:
 		_wait -= 1
 		if _wait <= 0:
 			_spawn(pf)
+
+
+## the game moved the fight by (dx, dy) world units (24.8, f_02021dd4: STAGE SHUFFLE, wrap-around): the balls on the
+## stage and the running effects go along (part 48, audit C-01)
+func shift(dx: int, dy: int) -> void:
+	for b in _free:
+		b["x"] += dx
+		b["y"] += dy
+	for e in _fx:
+		e[2] += dx / 256.0
+		e[3] += dy / 256.0
+	if _dbg and not _free.is_empty():
+		print("DB f%d %d ball(s) shifted by %d,%d with the stage" % [g._port_frame(), _free.size(), dx >> 8, dy >> 8])
 
 
 func _grab(side: int, r: int, b: Dictionary, pf: int) -> void:

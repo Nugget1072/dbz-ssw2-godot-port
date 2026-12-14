@@ -37,10 +37,10 @@ RAM addresses / decoded facts: `decomp/DATA_NOTES.md` (index: `decomp/DATA_NOTES
 - `QoLMenu` (`qol_menu.gd`) draws on the bottom screen in the style of the game's OPTION MODE screen (part 12) over the
   game's own Mode Select BG1 (`DSDisplay.set_layer_keep` / `layer_keep` uniform in ds_engine2d.gdshader hides the other
   layers while the menu is open). Header row = ◀ page ▶ + EXIT (L / R flip pages); every button by D-pad + A or tap.
-- Pages (`QoLMenu.PAGES`, 13 since part 41): 1 SETTINGS (`main`: WINDOW SIZE 1X/2X/4X/8X/FULL with 10-s KEEP/UNDO `confirm` page, FRAME
+- Pages (`QoLMenu.PAGES`, 13 since part 41): 1 SETTINGS (`main`: WINDOW SIZE 1X/2X/3X/4X/FULL (part 48: sizes that do not fit dimmed, `QoLController.scale_fits`) with 10-s KEEP/UNDO `confirm` page (the previous size in `QoLSettings.window_keep` until answered), FRAME
   RATE 60/120/240/MAX, FPS COUNTER, MUSIC, SOUND FX, JUKEBOX) · 2 SETTINGS 2 (`main2`: CONTROLS, VOLUME, AUTO PAUSE,
   DETAILED SHADOWS, ZOOM, HI-SCORES RESET → `lbconfirm` page) · 3 SETTINGS 3 (`main3`: AUTO SKIP, DAMAGE NUMBERS, INPUT
-  DISPLAY, part 45: HITBOXES) · 4 BIG CHANGES (`mpset`: MULTIPLAYER, PERFORMANCE) · 5-10 cheats (`QoLMenu.CHEAT_PAGES`: FIGHTING (part 39: +
+  DISPLAY, part 45: HITBOXES) · 4 BIG CHANGES (`mpset`: MULTIPLAYER, NEW GAMEMODES; PERFORMANCE removed in part 48) · 5-10 cheats (`QoLMenu.CHEAT_PAGES`: FIGHTING (part 39: +
   ULTRA INSTINCT, moved to POWERS in part 41), KI & ASSISTS (part 40: + RICOCHET KI), CHARACTERS (part 39: + RANDOMIZER), STAGE & MUSIC, 9 POWERS
   (part 41: ULTRA INSTINCT, VAMPIRE, TIME SKIP; part 42: + Z-VANISH, BODY CHANGE; page 10 in part 41), 10 CHALLENGES
   (part 36: GREEN DEMON; part 38: + BOMB RAIN; part 39: + FLIGHTLESS, SMASH KNOCKBACK; part 40: + HOT POTATO; part 41: +
@@ -84,11 +84,22 @@ RAM addresses / decoded facts: `decomp/DATA_NOTES.md` (index: `decomp/DATA_NOTES
   PLTT_BASE / texcoords match — port effects give each untextured quad its own PLTT_BASE key.
 - Frame pipelining (part 26): GameDS `_pipe_*`, `DSMachine.step_begin()` / `step_end()`; `pipeline=auto` only when
   frames come late (slow CPUs / Proton); never in captures. Details docs/TOOLING.md.
-- PERFORMANCE MODE (part 32; BIG CHANGES): `QoLSettings.performance_mode` → `QoLController.apply_performance()` →
+- PERFORMANCE MODE (part 32; part 48: no longer a setting, only the debug flag `perfmode=1`): `QoLController.apply_performance()` →
   `GameDS.set_perf_mode` (GameDS `## PERFORMANCE MODE` comment): pipelining forced, `DSDisplay.refresh_read()` /
   `refresh_apply()` split so uploads / mesh overlap the next game frame, no in-between frames. Never touches the
   emulated machine. Always-on exact speed-ups in scripts/core + render (deferred per-line register capture, io_write GX
   short path, scanline loop, native VRAM view copies) — docs/TOOLING.md "part 32".
+
+- Part 48: effect drawing (QoLGame `_fx_box`, `_spr_emit`, `_dn_emit`, qol_hitboxes.gd `_poly`, bombs) appends one packed
+  display-list entry per quad / sprite / number to `gx_cmds` (`[-1, 0, n, PackedInt32Array]`, read by ds_gx.gd /
+  ds_gx_native.cpp like the game's DMA'd lists); `fxprof` times each emitter. Hot idle overrides are gated per frame in
+  QoLGame `_gates()` (settings / sessions / debug flags) and `_vbl_gate()` (loader flags).
+
+## Player files (part 48)
+`PortFiles` (scripts/core/port_files.gd): `load_cfg` / `save_cfg` / `save_bytes` / `write_atomic` (.tmp + rename) /
+`keep_bak`; used by GameDS (save), QoLSettings (settings.cfg, written only when changed), QoLAllStarRecords (records
+files) and QoLTournamentPage (tournament_records.cfg). Fallback `user://fallback_NAME` only when the exe folder can't be
+written (the exported exe); a damaged file -> NAME.bak + defaults. Self-test: `tools/portfiles_test.gd`.
 
 ## Cheats (pages 5-10; QoLGame overrides, P1 only in single player, both sides in MP)
 | Cheat | Where / how |
