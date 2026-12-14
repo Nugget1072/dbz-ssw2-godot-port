@@ -1133,12 +1133,32 @@ func f_02006e50(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int =
 ## FUN_0200077E: VBlankIntrWait (BIOS). Skipped during the panel redraw (the uploads read scratch copies).
 func f_0200077e(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0, a5: int = 0, a6: int = 0, a7: int = 0, a8: int = 0, a9: int = 0, a10: int = 0, a11: int = 0) -> int:
 	if _shuf_panel or _stg_busy:                       # (STAGE SHUFFLE: the stage loader's waits)
+		_zm_gate()
 		return a0
 	if _lb_at != -1:
 		_lb_debug_tick()                               # LEADERBOARD (part 23): debug flag lbreset=F only
 	if _setest:
 		_se_test()                                     # part 39 debug `setest`: every battle sound in turn
-	return super.f_0200077e(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
+	var r := super.f_0200077e(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
+	_zm_gate()                                         # (a new game frame starts here)
+	return r
+
+
+## part 46: the gate of f_02019328 (CAMERA ZOOM): its override only calls super while the factor is 1.0
+var _zm_live: bool = true
+
+
+func _zm_gate() -> void:
+	var live := _zm_k() != 1.0
+	if live != _zm_live:
+		_zm_live = live
+		_hook_set("f_02019328", live)
+
+
+func _hooks_init() -> void:
+	_hook_set("f_020a71c8", _w3_in)
+	_zm_live = true
+	_zm_gate()
 
 
 ## [total free bytes, largest free block] of the main heap (NNS expanded heap: free list head at +0x24, block
@@ -3582,19 +3602,26 @@ func _w3_prep(idx: Dictionary) -> void:
 		_rk_cols.clear()
 	if cheats.damage_numbers and step:
 		_dn_step()
-	_w3_in = not _rk_cols.is_empty()
+	_w3_set(not _rk_cols.is_empty())
+
+
+## _w3_in, and the gate of its hook f_020a71c8 (part 46: the C++ side skips the override while it is false)
+func _w3_set(v: bool) -> void:
+	if v != _w3_in:
+		_w3_in = v
+		_hook_set("f_020a71c8", v)
 
 
 ## the game's drawer has finished (start of _fx_draw)
 func _w3_after() -> void:
-	_w3_in = false
+	_w3_set(false)
 	if _rk_tinted:
 		io_write(0x4000480, 4, 0x7FFF)
 		_rk_tinted = false
 
 
 func _w3_clear() -> void:
-	_w3_in = false
+	_w3_set(false)
 	_dn_p.clear()
 	_rk_cols.clear()
 

@@ -29,6 +29,7 @@ struct Ctx {
 	int64_t *cpu = nullptr;            // DSCoreBase._cpu: [0] CPSR I/F bits, [1] in IRQ (shared)
 	godot::Array *gx = nullptr;        // DSCoreBase.gx_cmds (the 3D command log; the same Array)
 	bool io_hooked = true;             // DSCoreBase._io_hooked (debug I/O hook: every write through GDScript)
+	bool os_native = false;            // OS_RescheduleThread / the IRQ-exit reschedule in C++ (DSMachine.native_os)
 	bool fs_native = false;            // FSi_FindPath in C++ (DSFSNative), DSCoreBase.fs_native
 	bool dl_native = false;            // DSGameFast.f_01ff8308 in C++ (ds_game_cpp.cpp display_list)
 	bool mem_native = false;           // DSCoreBase._fast_call's main-RAM cases in C++

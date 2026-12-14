@@ -933,6 +933,15 @@ func _ncb_fast(sp: int, addr: int, a0: int, a1: int, a2: int) -> Variant:
 	return _fast_call(addr, a0, a1, a2)
 
 
+## a DS thread switch decided by the C++ OS_RescheduleThread (DSMachine._switch)
+var on_switch: Callable
+
+
+func _ncb_switch(sp: int, cur: int, nxt: int) -> void:
+	_sp = sp
+	on_switch.call(cur, nxt)
+
+
 ## an immediate DMA the C++ side does not move itself (I/O source or destination, e.g. card data)
 func _ncb_dma(sp: int, ch: int) -> void:
 	_sp = sp

@@ -420,6 +420,12 @@ class DSThread:
 	var started: bool = false
 
 var _threads: Dictionary = {}            ## OSThread address -> DSThread
+var _swlog: int = int(Game.flag("swlog", "0"))   ## debug: swlog=N prints the first N DS thread switches
+var _swlat: bool = Game.args.has("swlat")   ## debug: swlat measures the DS thread hand-overs
+var _sw_t: int = 0
+var _sw_lat: int = 0
+var _sw_n: int = 0
+var _sw_held := PackedInt64Array()
 var switches: int = 0                    ## DS thread switches so far (part 26 perflog: each is a Godot thread hand-over)
 
 
@@ -450,6 +456,16 @@ func _os_reschedule(_a = 0, _b = 0, _c = 0, _d = 0, _e = 0, _f = 0, _g = 0, _h =
 	return 1
 
 
+## part 46 (phase 2.2): OS_RescheduleThread and the IRQ-exit reschedule in C++ (game_ds after cpp_start; off with
+## cppos=0); the switch itself stays here
+func native_os() -> void:
+	if core._cpp == null or Game.flag("cppos", "1") == "0" or core.hle.get(OS_RESCHEDULE) != _os_reschedule \
+			or core.on_irq_exit != _irq_exit:
+		return
+	core.on_switch = _switch
+	core._cpp.set_os_native(true)
+
+
 ## IRQ handler tail (OS_IrqHandler): pending reschedule request
 func _irq_exit() -> void:
 	if core.in_irq or core.r16(OS_INFO) == 0:
@@ -460,6 +476,9 @@ func _irq_exit() -> void:
 
 func _switch(cur: int, nxt: int) -> void:
 	switches += 1
+	if _swlog > 0:
+		_swlog -= 1
+		print("SWITCH %08x -> %08x prio %d -> %d " % [cur, nxt, core.r32(cur + 0x70), core.r32(nxt + 0x70)], get_stack().slice(1, 8).map(func(d): return "%s:%d" % [d["function"], d["line"]]))
 	var a := _thr(cur)
 	a.started = true
 	a.sp = core._sp
@@ -472,13 +491,25 @@ func _switch(cur: int, nxt: int) -> void:
 	else:
 		core._sp = b.sp
 		core.cpsr_if = b.cpsr
+		_sw_t = Time.get_ticks_usec() if _swlat else 0
 		b.sem.post()
 	if core.prof_on:
 		var pt: int = core._prof_enter()
 		a.sem.wait()
 		core._prof_leave(DSCoreBase.PROF_SWITCH, pt)
 	else:
+		var tw := Time.get_ticks_usec() if _swlat else 0
 		a.sem.wait()                      # until some thread switches back to us (never, if terminated)
+		if _swlat:
+			var now := Time.get_ticks_usec()
+			_sw_lat += now - _sw_t
+			_sw_held.append(now - tw)
+			_sw_n += 1
+			if _sw_n % 1000 == 0:
+				_sw_held.sort()
+				print("SWLAT %d switches: wake latency %.1f us avg; waits p50 %d p90 %d us" % [_sw_n, _sw_lat / 1000.0, _sw_held[500], _sw_held[900]])
+				_sw_lat = 0
+				_sw_held.clear()
 
 
 ## first run of a thread created by OS_CreateThread: context pc+4 at +0x40, r0 at +4, stack bottom at +0x84

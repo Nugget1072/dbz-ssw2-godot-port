@@ -99,6 +99,7 @@ func _ready() -> void:
 	core.arm7.log_snd = Game.args.has("sndlog")
 	machine.boot(rom)
 	core.cpp_start()                                   # part 46: the C++ build of the translated game (cpp=0: GDScript)
+	machine.native_os()
 	if Game.args.has("capinterp"):
 		display.smooth = true
 	_pipe_setup()   # (before the QoL layer: PERFORMANCE MODE from the settings needs to know)

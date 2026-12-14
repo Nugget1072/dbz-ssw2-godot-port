@@ -35,6 +35,7 @@ func _cpp_start() -> bool:
 	var hooks := PackedInt64Array()
 	for nm in HOOKED:
 		hooks.append(addr_idx[nm.substr(2).hex_to_int()])
+		_hook_idx[nm] = hooks[-1]
 	var hl := PackedInt64Array(hle.keys())
 	if not n.start(self, [M], hooks, hl, _fast_on):
 		return false
@@ -46,7 +47,24 @@ func _cpp_start() -> bool:
 	timers.native = n
 	hw.attach_native(n)   # part 46 (phase 2.1a): palette / OAM / VRAM bus, immediate DMA, VRAM-destination MI functions
 	print("CPP: translated game running as C++ (%d functions, %d overridden in GDScript)" % [fa.size(), hooks.size()])
+	_hooks_init()
 	return true
+
+
+var _hook_idx := {}   ## HOOKED name -> C++ function index
+
+
+## part 46 (QoL hook gating): an override that would only call super is skipped by the C++ side while switched off
+## (hook_gate=0: every override always runs, as before)
+func _hook_set(nm: String, on: bool) -> void:
+	if _cpp and _hook_gate and _hook_idx.has(nm):
+		_cpp.set_hook(_hook_idx[nm], on)
+var _hook_gate: bool = Game.flag("hook_gate", "1") != "0"
+
+
+## the initial gates (QoLGame)
+func _hooks_init() -> void:
+	pass
 
 
 func _io_hook_changed() -> void:

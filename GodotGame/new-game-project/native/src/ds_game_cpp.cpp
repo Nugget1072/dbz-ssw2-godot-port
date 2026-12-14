@@ -33,7 +33,7 @@ std::vector<StringName> g_names;
 struct SN {
 	StringName io_read{ "_ncb_io_read" }, io_write{ "_ncb_io_write" }, st{ "_ncb_st" }, set_i{ "_ncb_set_i" },
 			hle{ "_ncb_hle" }, deliver{ "_ncb_deliver" }, hle_icall{ "_ncb_hle_icall" }, missing{ "_ncb_missing" }, fast{ "_ncb_fast" }, f{ "_ncb_f" },
-			irq_exit{ "_ncb_irq_exit" }, dma{ "_ncb_dma" };
+			irq_exit{ "_ncb_irq_exit" }, dma{ "_ncb_dma" }, sw{ "_ncb_switch" };
 };
 SN *g_sn = nullptr;
 int64_t g_cnt[10] = {0};                          // callbacks per kind (stats): io_read io_write st set_i hle hle_icall missing fast f
@@ -221,7 +221,8 @@ struct Card {
 	int dma_depth = 0;                // DMAs running in C++ (DSHardware._dma_depth counts those in GDScript)
 };
 Card g_card;
-int64_t g_fs[2] = { 0, 0 };          // FSi_FindPath in C++: [native, translated] (DSCoreBase.fs_fast)
+int64_t g_fs[2] = { 0, 0 };
+std::vector<uint8_t> g_hook0;      // the GDScript overrides given to start() (set_hook may only switch these)          // FSi_FindPath in C++: [native, translated] (DSCoreBase.fs_fast)
 
 inline int64_t usec() {
 	return std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
@@ -258,6 +259,7 @@ void dma_control(Ctx &c, int ch);
 void card_start(Ctx &c);
 int64_t card_read_word(Ctx &c, bool in_dma);
 static void vramcnt_write(Ctx &c, int64_t o, int64_t size);
+static int64_t os_reschedule(Ctx &c);
 int64_t tmr_read(Ctx &c, int64_t o, int64_t size);
 void tmr_write(Ctx &c, int64_t o, int64_t size, int64_t v);
 static inline int64_t io_get(Ctx &c, int64_t o, int64_t size) {
@@ -494,6 +496,9 @@ int64_t hle(Ctx &c, int64_t addr, int64_t a0, int64_t a1, int64_t a2, int64_t a3
 		}
 		case 0x020B5C28LL: { int64_t q, r; udiv64(a0, a1, q, r); return q; }                 // _rt_u64_div
 		case 0x020B5C34LL: { int64_t q, r; udiv64(a0, a1, q, r); return a1 != 0 ? r : a0; }   // _rt_u64_mod
+		case 0x020A9F40LL:                   // OS_RescheduleThread (DSMachine._os_reschedule)
+			if (c.os_native) return os_reschedule(c);
+			break;
 		case 0x020B1A2CLL:                   // DSCoreBase._card_set_task: the CARD worker's job runs right here
 			if (g_card.on) {
 				const int64_t CC = 0x020E5240LL, B = 0x02000000LL;
@@ -1084,9 +1089,39 @@ static int64_t fast_card_read(Ctx &c, int64_t sl) {
 	}
 }
 
+// DSMachine._os_reschedule (OS_RescheduleThread 0x020A9F40), the same steps; only the switch itself (a Godot thread
+// hand-over) runs in GDScript (DSMachine._switch through DSCoreBase.on_switch)
+static int64_t os_reschedule(Ctx &c) {
+	const int64_t B = 0x02000000LL;
+	const int64_t dis = rd_u32(c, OS_INFO - 4 - B);
+	if (dis != 0) return dis;
+	if (rd_u16(c, OS_INFO + 4 - B) != 0 || c.cpu[1] != 0) {
+		wr16(c, OS_INFO - B, 1);
+		return 1;
+	}
+	const int64_t cur = rd_u32(c, OS_INFO + 8 - B);
+	const int64_t nxt = icall(c, 0x020AA02CLL, 0, 0, 0, 0, 0, 0, 0, 0);
+	if (nxt == cur || nxt == 0) return nxt;
+	const int64_t cbs[2] = { rd_u32(c, OS_INFO - 0x10 - B), rd_u32(c, OS_INFO + 0x10 - B) };
+	for (int64_t cb : cbs)
+		if (cb != 0) icall(c, cb, cur, nxt, 0, 0, 0, 0, 0, 0);
+	wr32(c, OS_INFO + 8 - B, nxt);
+	const int64_t sp = c.sp;
+	c.calls_gd++;
+	CbTime ct(7LL << 28);
+	c.core->call(g_sn->sw, sp, cur, nxt);
+	c.sp = sp;
+	return 1;
+}
+
 // DSMachine._irq_exit (DSCoreBase.on_irq_exit): only when it would reschedule does GDScript run it
 static void irq_exit(Ctx &c) {
 	if (c.cpu[1] != 0 || m16(c, OS_INFO) == 0) return;
+	if (c.os_native) {
+		wr16(c, OS_INFO - 0x02000000LL, 0);
+		os_reschedule(c);
+		return;
+	}
 	const int64_t sp = c.sp;
 	c.calls_gd++;
 	CbTime ct(5LL << 28);
@@ -1333,6 +1368,8 @@ void DSGameCpp::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("hw_pages", "flat"), &DSGameCpp::hw_pages);
 	ClassDB::bind_method(D_METHOD("card_attach", "rom"), &DSGameCpp::card_attach);
 	ClassDB::bind_method(D_METHOD("fs_counts"), &DSGameCpp::fs_counts);
+	ClassDB::bind_method(D_METHOD("set_hook", "i", "on"), &DSGameCpp::set_hook);
+	ClassDB::bind_method(D_METHOD("set_os_native", "on"), &DSGameCpp::set_os_native);
 	ClassDB::bind_method(D_METHOD("card_start_gd", "sp"), &DSGameCpp::card_start_gd);
 	ClassDB::bind_method(D_METHOD("card_word", "sp", "in_dma"), &DSGameCpp::card_word);
 	ClassDB::bind_method(D_METHOD("card_take", "sp", "in_dma"), &DSGameCpp::card_take);
@@ -1359,6 +1396,7 @@ bool DSGameCpp::start(const Variant &core, const Array &mref, const PackedInt64A
 	c.hook.assign(dsg::NFUNC, 0);
 	for (int64_t i = 0; i < hooks.size(); i++)
 		if (hooks[i] >= 0 && hooks[i] < dsg::NFUNC) c.hook[hooks[i]] = 1;
+	g_hook0 = c.hook;
 	g_hle.clear();
 	for (int64_t i = 0; i < hle.size(); i++) g_hle.insert(hle[i] & 0xFFFFFFFELL);
 	g_index.clear();
@@ -1374,6 +1412,14 @@ void DSGameCpp::set_watch(bool on) { g_ctx.watch_on = on; }
 
 // part 46: C++ versions of GDScript fast paths: the display-list DMA (DSGameFast.f_01ff8308, `fastdma`) and the
 // main-RAM MI functions of DSCoreBase._fast_call (DSMemNative)
+// part 46: a GDScript override whose feature is idle is skipped (the translated body runs directly); QoLGame switches
+// it back on when the feature needs it (the override would only call super)
+void DSGameCpp::set_os_native(bool on) { g_ctx.os_native = on; }
+
+void DSGameCpp::set_hook(int64_t i, bool on) {
+	if (i >= 0 && i < (int64_t)g_hook0.size() && g_hook0[(size_t)i] && i < (int64_t)g_ctx.hook.size()) g_ctx.hook[(size_t)i] = on ? 1 : 0;
+}
+
 PackedInt64Array DSGameCpp::fs_counts() { return PackedInt64Array({ g_fs[0], g_fs[1] }); }
 
 void DSGameCpp::set_native_paths(bool display_list, bool mem, bool fs) {
@@ -1467,7 +1513,7 @@ String DSGameCpp::stats(bool on) {
 		}
 		std::sort(tv.begin(), tv.end(), [](auto &a, auto &b) { return a.first > b.first; });
 		s += vformat(" | GDScript time (us per 600 frames, exclusive), total %d:", per_us > 0 ? (int64_t)(tot / per_us) : -1);
-		static const char *kinds[7] = { "f", "rd", "wr", "hle", "fast", "irqexit", "dma" };
+		static const char *kinds[8] = { "f", "rd", "wr", "hle", "fast", "irqexit", "dma", "switch" };
 		for (size_t i = 0; i < tv.size() && i < 24; i++) {
 			const int64_t key = tv[i].second;
 			const int kind = (int)(key >> 28);
