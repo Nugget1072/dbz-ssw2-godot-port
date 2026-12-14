@@ -187,6 +187,7 @@ DECODE = {"decode_u8": ("u8", 1), "decode_s8": ("s8", 1), "decode_u16": ("u16", 
 ENCODE = {"encode_u8": 1, "encode_s8": 1, "encode_u16": 2, "encode_s16": 2, "encode_u32": 4, "encode_s32": 4,
           "encode_s64": 8, "encode_u64": 8}
 RT_CALLS = {"_ld": 3, "_st": 3, "io_read": 2, "io_write": 3, "_div": 2, "clampi": 3, "mini": 2, "maxi": 2, "_set_i": 2,
+            "_ucmp64": 2, "_lsr64": 2, "_ldr32": 1, "_udiv64q": 2, "_umod64r": 2, "_mod": 2,
             "coprocessor_moveto": None, "absi": 1}
 
 
@@ -287,8 +288,14 @@ class Fn:
             return "rt::ld(c, %s, %s, %s)" % (self.i(a[0]), self.i(a[1]), self.i(a[2]))
         if n == "io_read":
             return "rt::io_read(c, %s, %s)" % (self.i(a[0]), self.i(a[1]))
+        if n == "_ldr32":   # part 47 (audit C-02): DSCoreBase._ldr32
+            return "rt::ldr32(c, %s)" % self.i(a[0])
         if n == "_div":
             return "rt::div(%s, %s)" % (self.i(a[0]), self.i(a[1]))
+        if n == "_mod":     # part 47: DSCoreBase._mod = a - _div(a, b) * b (a when b == 0)
+            return "rt::mod(%s, %s)" % (self.i(a[0]), self.i(a[1]))
+        if n in ("_ucmp64", "_lsr64", "_udiv64q", "_umod64r"):   # part 47 (audit C-07)
+            return "rt::%s(%s, %s)" % (n[1:], self.i(a[0]), self.i(a[1]))
         if n in ("clampi", "mini", "maxi", "absi", "CONCAT11", "CONCAT22", "CONCAT31", "CONCAT44", "CARRY4", "SCARRY4",
                  "SBORROW4", "LZCOUNT"):
             return "rt::%s(%s)" % (n, self.args(a))

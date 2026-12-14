@@ -1,6 +1,6 @@
 # HANDOFF — state of the port
 
-_Last updated: 2026-12-14 (part 46 — performance audit: the game runs as C++, start-up 1.8 s; part 45 — HITBOXES setting; part 44 — release clean-up, README / release notes, showcase clips; part 43 — gamemodes BOSS RUSH and TOURNAMENT; part 42 — POWERS before CHALLENGES, slower Dragon Balls, cheats NONDIRECTIONAL, Z-VANISH, BODY CHANGE, cheat-mix bug hunt in local MP + LAN; part 41 — cheats VAMPIRE, TIME SKIP, DRAGON BALL HUNT, new cheat page POWERS, marker / bomb sizes fixed; part 40 — RANDOMIZER ultimates fixed, FLIGHTLESS jump, SMASH KNOCKBACK off camera, cheats HOT POTATO + RICOCHET KI; part 39 ULTRA INSTINCT etc.; part 38 ENDLESS; parts 36-37 were the first Claude Code
+_Last updated: 2026-12-14 (part 47 — audit leftovers: translator fixes + unit tests, LAN robustness, clean exit, renderer; part 46 — performance audit: the game runs as C++, start-up 1.8 s; part 45 — HITBOXES setting; part 44 — release clean-up, README / release notes, showcase clips; part 43 — gamemodes BOSS RUSH and TOURNAMENT; part 42 — POWERS before CHALLENGES, slower Dragon Balls, cheats NONDIRECTIONAL, Z-VANISH, BODY CHANGE, cheat-mix bug hunt in local MP + LAN; part 41 — cheats VAMPIRE, TIME SKIP, DRAGON BALL HUNT, new cheat page POWERS, marker / bomb sizes fixed; part 40 — RANDOMIZER ultimates fixed, FLIGHTLESS jump, SMASH KNOCKBACK off camera, cheats HOT POTATO + RICOCHET KI; part 39 ULTRA INSTINCT etc.; part 38 ENDLESS; parts 36-37 were the first Claude Code
 sessions on the user's PC; part 35 was the last Cowork part: `docs/CLAUDE_CODE.md`)._ Start with `CLAUDE.md` (rules, map, commands).
 Per-part history: `docs/HISTORY.md`.
 
@@ -65,9 +65,10 @@ functions (off = `super`), `QoLController` + `QoLMenu` etc. (`docs/QOL_ARCHITECT
 - Seen, not fixed: a huge Z-Battle course score with many cheats (game formula; cheat scores are never ranked).
 
 ## Next steps (in order)
-0. Part 46 (performance audit) is done: user test of the new build (fights, scene changes, start-up, Steam Deck under
-   Proton with `perflog`); rebuild the Linux .so on Linux (`native/build.sh`: it is still the part-45 one, so Linux runs
-   the GDScript build). Open audit items: section "Part 46" below.
+0. Parts 46-47 (performance audit + its leftovers) are done: user test of the new build (fights, scene changes,
+   start-up, closing the game, a LAN session, Steam Deck under Proton with `perflog`). Only for a native Linux build or
+   Linux speed tests: rebuild the Linux .so on Linux (`native/build.sh`: still the part-45 one, so Linux runs the
+   GDScript build).
 1. User feedback on the part-32 build: PERFORMANCE MODE on the Deck (ask for `perflog.txt` from a battle); LAN on two
    real PCs / Wi-Fi / Deck (`-- lanpace pingdbg` for the pause lag). Still unconfirmed from earlier builds: weird
    effects through the presenter on their GPU, FPS at MAX, zoom in real play, a real gamepad in CONTROLS, shuffle hitch,
@@ -379,8 +380,49 @@ auto-analysis, ARM7 start list; decomp/notes/transpiler.md "Reproducible from a 
 regenerated files were adopted (ARM7: 5 Thumb BIOS wrappers + 0x027E3674's frame now right, both never executed).
 Real-time note: the editor build showed one 316 ms and some 48-58 ms frame intervals in menus with the game and main
 threads at <= 16 ms (time outside the port: engine / OS); the exported exe did not show them in two runs.
-Open (audit items not done): Linux .so rebuild (needs Linux / WSL; WSL is not installed); translator unit tests
-(audit 6.3: C-01..C-07 are latent, not seen live); B-02 shutdown path, B-04 LAN input map growth, B-05 self-test, R-02..R-06 renderer items, P-05
-(moot: the C++ build runs 0x020ABFF0 compiled), P-13; real-time windowed checks on the E-cores (game speed / shown fps)
-and a real Steam Deck run by the user.
+Open after part 46: see part 47 (the audit leftovers); still open: the Linux .so rebuild (only needed for a native
+Linux build or Linux speed tests: no Linux release exists, the Deck runs the Windows exe under Proton) and a real
+Steam Deck run by the user.
+
+## Part 47: audit leftovers (B-02, B-04, B-05, R-02..R-06, P-13, C-01..C-07 + translator unit tests) (2026-12-14) — DONE
+Nothing game-observable changed: hashcheck 2,125/2,125 (C++ and `cpp=0`) and offcheck PASS after the translator
+regeneration and every runtime / renderer change; difflong PASS; cmp_gx identical. Details TESTING 38, DATA_NOTES
+"Part 47 findings", decomp/notes/transpiler.md "Part 47".
+- Translator (audit 6.3): unit tests `decomp/tools/transpile/tests/test_translator.py` (36 cases, Ghidra-style C ->
+  GDScript run in Godot; the part-46 translator fails 18); C-01 / C-03..C-07 fixed in ghidra2gd.py (+ runtime helpers
+  in DSCoreBase / ds_game_rt.h, gd2cpp mappings); ARM9 + ARM7 regenerated and adopted (2,479 / 1,217 lines, ~3,100 of
+  them unsigned-parameter masks). C-02 traced with `unaligned_trace.py`: three LDRs of the fighter hit code read a
+  halfword-aligned record (the audit's "10 near f_02028fb0"); the ARM9 rotates (0x010000C6 vs a plain 0x000000C6),
+  the game's arithmetic cancels the difference for the data seen; the translator now reads them like the ARM9
+  (ROT_LDR / `_ldr32`).
+- B-02 shutdown: the hang watchdog is joined at exit; ended DS threads are retired (a new OSThread at the same address
+  gets a new Godot thread); the unused clear quad (the RID "leaked at exit") removed. The intermittent crash at exit
+  (~1 run in 8, exit code 139, both builds, also the committed part-46 code; never under lldb) is gone: on Windows
+  `Game._exit_tree` ends the process after GameDS saved and stopped the machine (`hardexit=0` = old behaviour);
+  `application/run/flush_stdout_on_print` on. 24/24 clean exits.
+- B-04 LAN: every session message field is type-checked (`QoLLan._msg_ok`; dropped otherwise), the input store keeps
+  only frames within 600 of the contiguous point; `tools/lan_fuzz.tscn` PASS. Found on the way: part 46 never ran the
+  LAN pair on the C++ build and it hung there (the host's scripted path reached the battle before the guest
+  existed; `lanbattle`'s STAGE_RESULT was sent 2 s of wall-clock time after the join): `lan_pair.ps1` now waits for
+  the host's port and passes `lanhold` (no game frame before the session exists), STAGE_RESULT goes out 120 game
+  frames after the join. Both builds: lan_cmp exit 0, battle over at L1539. Real-time LAN play was not affected.
+  Also found: member initialisers of GameDS cannot read flags (CLAUDE.md gotcha); `lanhold` now read in `_ready`.
+- B-05: `DSCoreBase.native_selftest()` (fill8 + poke_ref through a shared array) gates every native path; on failure
+  the game says so and runs as GDScript (`selftest=fail` to test).
+- Renderer: R-02 one ArrayMesh reused for the 3D layer; R-03 per-line OBJ mask (`DSMemNative.oam_lines`, 16 bytes per
+  line, widened over the smooth-motion range): the 2D shader tests only the sprites on its line instead of all 128
+  per pixel (smooth-motion captures identical with / without, `objlines=0`); R-04 the 3D SubViewport renders on
+  demand (a new polygon list, another in-between blend; always with TOUCH FUZZY / BEVEL EMBOSS; `vpdemand=0`); the
+  256x384 screen viewport stays UPDATE_ALWAYS (QoL menus / cursor / FPS counter drawn into it change on their own);
+  R-05 geometry outputs copied with memcpy.
+  R-04 measured windowed, V-Sync off, uncapped (fight path, 21 windows): 1,445 vs 1,305 pictures/s, GPU 0.081 vs
+  0.095 ms per picture (on demand vs `vpdemand=0`).
+- R-06 measured (new debug flag `pacehist`: intervals between displayed NEW game frames, every 10 s), windowed on the
+  144 Hz panel: default (60 cap + V-Sync) median 16.7 ms, a held frame (33-37 ms) 1-3 times per 10 s; presenting
+  every refresh (`maxfps=0`, V-Sync on) gives the 2-or-3-refresh rhythm (14.4 / 21.7 ms) but held frames just as often
+  (0-4 per 10 s, some 40 ms) for 2.4x the pictures drawn. Default kept (60 on 144 Hz without VRR is uneven either way).
+- P-13: the ~30 per-frame flag lookups cost 1.6 us a frame (measured: 0.01 % of a frame), left as they are;
+  physics servers set to Godot's Dummy ones (project.godot: Jolt was configured, nothing uses physics; `_physics_process`
+  still ticks: Pilot PASS). The `Pilot` autoload stays (inert without `pilot=`).
+Next: user test of the new build (normal play, a LAN session, closing the game); nothing else open from the audit.
 

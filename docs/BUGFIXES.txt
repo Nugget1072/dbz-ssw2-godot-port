@@ -1,6 +1,24 @@
 DBZ SUPERSONIC WARRIORS 2 PORT - BUGS FIXED
 ===========================================
 
+PART 47
+
+AE. Rare crash while closing the game
+   In test runs about one start in eight ended with a crash after the game had already saved and shut down (Godot's
+   own clean-up with the game's threads still parked). The port now ends the program itself once everything is
+   saved. 24 test runs in a row closed cleanly.
+
+AF. LAN: damaged or malicious network messages are ignored
+   A message from the other machine with unexpected contents could raise a script error, and input packets with
+   far-away frame numbers made the input store grow without limit. Every field is now checked before use and only
+   frames near the current one are stored (fuzz test: 20,000 random packets, no error).
+
+AG. Exactness fixes in the translated code (nothing visible)
+   Seven kinds of rare arithmetic mistakes in the machine translation (shift counts from a register, unsigned
+   comparisons used as numbers, divisions mixing signed and unsigned values, 64-bit values, a few others) and three
+   memory reads at odd addresses now behave exactly like the DS's CPU. None of them was reached in the tested
+   gameplay with a value where the result differed; they are fixed so that they never can be.
+
 PART 35
 
 AC. All-Star: life bars looked empty after a heart, a revive or a new enemy

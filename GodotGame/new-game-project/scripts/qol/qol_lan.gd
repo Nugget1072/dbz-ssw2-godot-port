@@ -84,7 +84,8 @@ var _t_send := 0
 var _last_rx := 0
 var _rtts: Array = []                    ## [t_ms, rtt] of the last pings (delay choice)
 var _rtt_ema := -1.0
-var _join_t := 0                         ## host: when the guest joined (debug_battle sends STAGE_RESULT 2 s later)
+var _join_t := 0                         ## host: when the guest joined
+var _join_f := 0                         ## host: the game frame then (debug_battle sends STAGE_RESULT 120 frames later)
 var _info_sent := false
 var _rom_md5 := ""
 var _build := ""
@@ -97,6 +98,7 @@ var _cur_L := 0
 var _loc := {}                           ## L -> PackedByteArray record (this machine)
 var _loc_new := 0
 var _rem := {}                           ## L -> record (the other machine)
+const REM_WINDOW := 600                  ## part 47 (B-04): records further ahead of the contiguous point are dropped
 var _rem_bid := -1
 var _rem_contig := 0
 var _rem_acked := 0                      ## newest of our frames the other machine has (its ack)
@@ -300,7 +302,9 @@ func poll() -> void:
 		if now - _last_rx > LOST_MS:
 			_peer_gone("lost", "TIMEOUT")
 			return
-		if role == "host" and debug_battle and not _info_sent and now - _join_t > 2000:
+		# part 47: 120 GAME frames after the join (was 2 s of wall-clock time: the C++ build runs a test path's ~3400
+		# frames in about 2 s, so the battle could start before its STAGE_RESULT existed - the LAN test pair hung)
+		if role == "host" and debug_battle and not _info_sent and qol != null and qol.game.frames - _join_f >= 120:
 			_info_sent = true
 			send_stage_result(_debug_info())
 	if net.peer != null and state >= LOBBY:
@@ -721,7 +725,7 @@ func _on_net(ev: Dictionary) -> void:
 			var data: PackedByteArray = ev["data"]
 			if ch == QoLLanNet.CH_SESSION:
 				var v = bytes_to_var(data) if data.size() > 0 else null
-				if v is Dictionary and v.has("t"):
+				if v is Dictionary and v.has("t") and _msg_ok(v):
 					_on_msg(p, v)
 				return
 			if p != net.peer or data.is_empty():
@@ -729,6 +733,73 @@ func _on_net(ev: Dictionary) -> void:
 			_last_rx = Time.get_ticks_msec()
 			if ch == QoLLanNet.CH_INPUT and data[0] == PKT_INPUT:
 				_on_input(data)
+
+
+## part 47 (audit B-04): the shape of every field this code reads from a session message (anything else: the message
+## is dropped). A malformed or hostile packet then cannot raise a script error in the handlers (int() / bool() of an
+## Array or a Dictionary) or hand the game loader team lists that are not lists of numbers.
+const _MSG_NUM := ["sid", "flow", "round", "seed", "delay", "stage", "p", "battle", "frame", "crc", "proto", "session",
+	"icon", "chosen", "winner"]
+const _MSG_STR := ["t", "reason", "build", "name", "rom", "magic"]
+
+
+static func _msg_ok(m: Dictionary) -> bool:
+	for k in m:
+		if typeof(k) != TYPE_STRING:
+			return false
+		var v = m[k]
+		if k in _MSG_NUM:
+			if typeof(v) != TYPE_INT and not (typeof(v) == TYPE_FLOAT and is_finite(v)):
+				return false
+		elif k in _MSG_STR:
+			if typeof(v) != TYPE_STRING or (v as String).length() > 256:
+				return false
+		elif k in ["team", "boss", "teams", "icons"]:
+			if not _ids_ok(v, 2 if k == "teams" or k == "boss" else 1):
+				return false
+		elif k == "save":
+			if typeof(v) != TYPE_PACKED_BYTE_ARRAY or (v as PackedByteArray).size() != SAVE_COPY_LEN:
+				return false
+		elif k == "snapshot":
+			if not _snap_ok(v):
+				return false
+		elif k == "debug":
+			if typeof(v) != TYPE_BOOL:
+				return false
+	return true
+
+
+## a list of character ids / flags (depth 1) or a list of such lists (depth 2: "teams", "boss" of STAGE_RESULT)
+static func _ids_ok(v, depth: int) -> bool:
+	if typeof(v) != TYPE_ARRAY or (v as Array).size() > 8:
+		return false
+	for e in v:
+		if typeof(e) == TYPE_ARRAY:
+			if depth < 2 or not _ids_ok(e, 1):
+				return false
+		elif typeof(e) == TYPE_INT:
+			if e < -1 or e > 0xFFFF:
+				return false
+		elif typeof(e) != TYPE_BOOL:
+			return false
+	return true
+
+
+## WELCOME's settings snapshot: {"v": int, "cheats": {name: bool}, "music_seed": int, "weird": {name: bool}}
+static func _snap_ok(v) -> bool:
+	if typeof(v) != TYPE_DICTIONARY:
+		return false
+	for k in v:
+		var e = v[k]
+		if k in ["cheats", "weird"]:
+			if typeof(e) != TYPE_DICTIONARY or (e as Dictionary).size() > 256:
+				return false
+			for n in e:
+				if typeof(n) != TYPE_STRING or not (typeof(e[n]) in [TYPE_BOOL, TYPE_INT]):
+					return false
+		elif typeof(e) != TYPE_INT:
+			return false
+	return true
 
 
 func _on_msg(p: ENetPacketPeer, m: Dictionary) -> void:
@@ -838,6 +909,7 @@ func _on_hello(p: ENetPacketPeer, m: Dictionary) -> void:
 	state = LOBBY
 	_last_rx = Time.get_ticks_msec()
 	_join_t = _last_rx
+	_join_f = qol.game.frames if qol != null and qol.game != null else 0
 	_info_sent = false
 	_proposed = false
 	_rtts.clear()
@@ -1188,7 +1260,9 @@ func _on_input(b: PackedByteArray) -> void:
 			_rem_contig = 0
 	for i in n:
 		var f := first + i
-		if not _rem.has(f):
+		# part 47 (audit B-04): only frames inside the input window (input delay <= 30, resends of what is not acked yet)
+		# are kept: a peer cannot grow _rem with far-away frame numbers
+		if f > _rem_contig and f <= _rem_contig + REM_WINDOW and not _rem.has(f):
 			_rem[f] = b.slice(8 + i * REC_LEN, 8 + (i + 1) * REC_LEN)
 	var o := 8 + n * REC_LEN
 	var mine := bid == battle_no and (lockstep or in_battle or _linger_until > 0)
@@ -1204,7 +1278,7 @@ func _on_input(b: PackedByteArray) -> void:
 				_loc.erase(k)
 		_rem_cur = b.decode_u32(o + 4)
 		var cf := b.decode_u32(o + 8)
-		if cf > 0:
+		if cf > 0 and absi(cf - _rem_contig) <= REM_WINDOW:   # (part 47: _rcrc is pruned 300 frames behind)
 			_rcrc[cf] = b.decode_u32(o + 12)
 			_check_crc(cf)
 

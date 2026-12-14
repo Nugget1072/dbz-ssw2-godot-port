@@ -80,6 +80,11 @@ func refresh() -> void:
 var _rd: Array = []                   ## refresh_read() -> refresh_apply(): per engine [name, w, h, sig or null, bytes or null]...
 var _rd_swap := false
 var _rd_oam: Array = [null, null]
+var _oam_prev_up: Array = [null, null]   ## the bytes in each engine's oam_prev texture (smooth motion)
+## part 47 (audit R-03): per-line OBJ masks for the 2D shader (it then tests only the sprites on its line instead of
+## all 128 per pixel); needs the native library; `objlines=0` = off (the shader tests every sprite, as before)
+var _objlines_on: bool = DSCoreBase.native_selftest() and Game.flag("objlines", "1") != "0"
+var _all_lines := PackedByteArray()
 var _rd_regs: Array = [null, null]
 var read_pending := false             ## refresh_read() ran, refresh_apply() not yet
 
@@ -149,10 +154,24 @@ func refresh_apply() -> void:
 			if _last_oam[e] != null:
 				m.set_shader_parameter("oam_prev", _tex(e, "oam_prev", 1024, 1, _last_oam[e]))
 				m.set_shader_parameter("regs_prev", _tex(e, "regs_prev", 128, 192, _last_regs[e]))
+				_oam_prev_up[e] = _last_oam[e]
 			_last_oam[e] = oam
 			_last_regs[e] = regs.duplicate()
 		else:
 			_last_oam[e] = null
+			_oam_prev_up[e] = null
+		if _objlines_on:
+			var lines: PackedByteArray
+			if smooth and _oam_prev_up[e] == null:   # oam_prev not uploaded yet: whatever it holds, test every sprite
+				if _all_lines.is_empty():
+					_all_lines.resize(16 * 192)
+					_all_lines.fill(0xFF)
+				lines = _all_lines
+			else:
+				lines = ClassDB.class_call_static("DSMemNative", "oam_lines", oam,
+					_oam_prev_up[e] if smooth else PackedByteArray())
+			m.set_shader_parameter("objlines", _tex(e, "objlines", 16, 192, lines))
+		m.set_shader_parameter("has_objlines", _objlines_on)
 		m.set_shader_parameter("has3d", a and layer3d != null)
 		if a and layer3d != null:
 			m.set_shader_parameter("layer3d", layer3d)

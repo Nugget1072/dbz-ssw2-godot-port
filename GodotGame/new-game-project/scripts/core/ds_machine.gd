@@ -147,7 +147,10 @@ func _watchdog() -> void:
 	var seq := -1
 	var busy := 0
 	while not _wd_quit and not _wd_hung:
-		OS.delay_msec(250)
+		for i in 10:                    # 250 ms; stop() joins this thread within 25 ms (part 47, audit B-02)
+			OS.delay_msec(25)
+			if _wd_quit:
+				return
 		var now := Time.get_ticks_msec()
 		if _waiting and _wait_seq == seq:
 			busy += mini(now - t, 300)
@@ -167,12 +170,18 @@ func _watchdog() -> void:
 
 
 ## The translated code cannot be interrupted; the game thread stays parked in its wait and dies with the
-## process.
+## process. Part 47 (audit B-02): what Godot lists as "leaked at exit" are the objects on the parked threads' stacks
+## (the machine, the core, their semaphores and Threads); the watchdog thread is joined here.
 func stop() -> void:
 	_quit = true
 	core._cpu[6] = 1                 # (the C++ scanline loop's copy)
 	running = false
 	_wd_quit = true
+	if _wd != null and _wd.is_started():
+		_wd.wait_to_finish()
+		_wd = null
+	if retired_threads > 0:
+		print("DSMachine: %d DS thread(s) ended during the run (their Godot threads stay parked)" % retired_threads)
 
 
 # ------------------------------------------------------------------------------------------------ game thread
@@ -420,6 +429,12 @@ class DSThread:
 	var started: bool = false
 
 var _threads: Dictionary = {}            ## OSThread address -> DSThread
+## part 47 (audit B-02): DS threads that ended (OSThread state +0x64 == 2: OS_ExitThread, or destroyed by another
+## thread). Their Godot thread stays parked in _switch for good (translated code cannot be unwound); the entry leaves
+## _threads so that an OSThread created again at the same address gets a new Godot thread instead of waking the old
+## one inside its exit path. Kept here so the Thread objects outlive their parked threads.
+var _retired: Array = []
+var retired_threads: int = 0
 var _swlog: int = int(Game.flag("swlog", "0"))   ## debug: swlog=N prints the first N DS thread switches
 var _swlat: bool = Game.args.has("swlat")   ## debug: swlat measures the DS thread hand-overs
 var _sw_t: int = 0
@@ -479,10 +494,15 @@ func _switch(cur: int, nxt: int) -> void:
 	if _swlog > 0:
 		_swlog -= 1
 		print("SWITCH %08x -> %08x prio %d -> %d " % [cur, nxt, core.r32(cur + 0x70), core.r32(nxt + 0x70)], get_stack().slice(1, 8).map(func(d): return "%s:%d" % [d["function"], d["line"]]))
+	_retire_ended(cur, nxt)
 	var a := _thr(cur)
 	a.started = true
 	a.sp = core._sp
 	a.cpsr = core.cpsr_if
+	if core.r32(cur + 0x64) == 2:          # the current thread is ending (OS_ExitThread): never switched back to
+		_threads.erase(cur)
+		_retired.append(a)
+		retired_threads += 1
 	var b := _thr(nxt)
 	if not b.started:
 		b.started = true
@@ -510,6 +530,16 @@ func _switch(cur: int, nxt: int) -> void:
 				print("SWLAT %d switches: wake latency %.1f us avg; waits p50 %d p90 %d us" % [_sw_n, _sw_lat / 1000.0, _sw_held[500], _sw_held[900]])
 				_sw_lat = 0
 				_sw_held.clear()
+
+
+## part 47 (audit B-02): a parked thread that another thread destroyed (state 2) is retired at the next switch. Reads
+## only (a handful of known threads, a few switches per frame).
+func _retire_ended(cur: int, nxt: int) -> void:
+	for p: int in _threads.keys():
+		if p != cur and p != nxt and core.r32(p + 0x64) == 2:
+			_retired.append(_threads[p])
+			_threads.erase(p)
+			retired_threads += 1
 
 
 ## first run of a thread created by OS_CreateThread: context pc+4 at +0x40, r0 at +4, stack bottom at +0x84

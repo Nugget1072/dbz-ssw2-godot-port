@@ -248,7 +248,7 @@ func vram_write_bytes(dst: int, src_bytes: PackedByteArray) -> void:
 
 
 ## copy n bytes src[soff..] -> dst[doff..] (8 bytes per step; GDScript has no native range copy into an array)
-var _native: bool = ClassDB.class_exists("DSMemNative")   ## native/ds_mem_native.cpp bulk copies
+var _native: bool = DSCoreBase.native_selftest()   ## native/ds_mem_native.cpp bulk copies (part 47: self-tested)
 
 
 static func blit(dst: PackedByteArray, doff: int, src: PackedByteArray, soff: int, n: int) -> void:

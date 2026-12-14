@@ -23,6 +23,10 @@ global uniform float ds_interp_2d;   // global (project.godot [shader_globals]):
 uniform int layer_keep = 0x1F00;   // QoL: DISPCNT layer bits (BG0-3, OBJ) allowed on screen (behind the settings menu)
 uniform sampler2D regs_prev : filter_nearest;
 uniform sampler2D oam_prev : filter_nearest;
+// part 47 (audit R-03): R8 16x192, bit i of byte i/8 on line y = OBJ i can touch line y (DSMemNative.oam_lines, a
+// superset of what the loop below draws: only skips work). Without it (GDScript-only fallback) every OBJ is tested.
+uniform sampler2D objlines : filter_nearest;
+uniform bool has_objlines = false;
 // QoL WEIRD SETTINGS (part 21, picture effects only). DSDisplay compiles variants of this shader with FX_BEVEL /
 // FX_FUZZY defined (DSDisplay._engine_shader) only while a setting is in use; without them this is the plain shader.
 // FX_BEVEL: alpha = the top layer's code (rank 1..20 by priority / layer order, +32 = the 3D layer, 0 = backdrop) for
@@ -199,7 +203,13 @@ struct Obj { int col; int prio; bool ok; bool semi; bool win; };
 
 Obj sprites(int x, int y, int dispcnt) {
 	Obj r; r.ok = false; r.win = false; r.semi = false; r.col = 0; r.prio = 4;
-	for (int i = 0; i < 128; i++) {
+	// OAM entries in order, 8 at a time: a byte of the line mask with no bit set skips 8 entries (part 47, R-03)
+	for (int k = 0; k < 16; k++) {
+	int lm = has_objlines ? int(texelFetch(objlines, ivec2(k, y), 0).r * 255.0 + 0.5) : 255;
+	if (lm == 0) continue;
+	for (int j = 0; j < 8; j++) {   // (body kept at its old indentation)
+		if (((lm >> j) & 1) == 0) continue;
+		int i = k * 8 + j;
 		int a0 = r16(oam, i * 8), a1 = r16(oam, i * 8 + 2), a2 = r16(oam, i * 8 + 4);
 		bool affine = (a0 & 0x100) != 0;
 		if (!affine && (a0 & 0x200) != 0) continue;   // disabled
@@ -274,6 +284,7 @@ Obj sprites(int x, int y, int dispcnt) {
 		if (!r.ok) {
 			r.ok = true; r.col = col; r.prio = (a2 >> 10) & 3; r.semi = mode == 1;
 		}
+	}
 	}
 	return r;
 }

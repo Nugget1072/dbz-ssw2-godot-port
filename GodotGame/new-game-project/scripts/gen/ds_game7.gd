@@ -29,6 +29,10 @@ func f7_027e0000(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027e0070(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -45,6 +49,10 @@ func f7_027e0070(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e00a4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	f7_037fdf5c()
@@ -59,6 +67,10 @@ func f7_027e00a4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e0104(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	f7_037fdf5c()
@@ -73,6 +85,7 @@ func f7_027e0104(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e0164(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (param_1 < ((8) & 0xFFFFFFFF)):
 		return ((0) & 0xFFFFFFFF)
@@ -129,6 +142,7 @@ func f7_027e0200(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027e022c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = (((((((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (2))) & 0xFFFFFFFF)
 	if (((param_1) & (2)) == ((0) & 0xFFFFFFFF)):
@@ -137,6 +151,10 @@ func f7_027e022c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027e0248(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var puVar3: int = 0
@@ -185,6 +203,8 @@ func f7_027e0248(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e03cc(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var bVar2: int = 0
 	var bVar3: int = 0
@@ -215,6 +235,7 @@ func f7_027e03cc(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027e047c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	iVar1 = _ld(_ld(((((((0x27F87DC) + (0x518)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false), 4, true)
 	if ((((_ld(param_1, 1, true) == _ld(((((((iVar1) + (0xDC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, true)) and (_ld((param_1 + (1)), 1, true) == _ld(((((((iVar1) + (0xDD)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, true))) and (_ld((param_1 + (2)), 1, true) == _ld(((((((iVar1) + (0xDE)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, true))) and (((_ld((param_1 + (3)), 1, true) == _ld(((((((iVar1) + (0xDF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, true)) and (_ld((param_1 + (4)), 1, true) == _ld(((((((iVar1) + (0xE0)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, true))) and (_ld((param_1 + (5)), 1, true) == _ld(((((((iVar1) + (0xE1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, true)))):
@@ -224,7 +245,9 @@ func f7_027e047c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_027e04f8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var extraout_r1: int = 0
 	var uVar2: int = 0
@@ -249,6 +272,10 @@ func f7_027e04f8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e0560(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var extraout_r1: int = 0
@@ -281,6 +308,8 @@ func f7_027e05e0(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027e05ec(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var extraout_r1: int = 0
 	var extraout_r1_00: int = 0
@@ -332,6 +361,10 @@ func f7_027e05ec(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027e07a4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -346,6 +379,9 @@ func f7_027e07a4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e07d8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var psVar2: int = 0
 	var puVar3: int = 0
@@ -397,7 +433,7 @@ func f7_027e07d8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 			if (_t2 != 0):
 				uVar8 = (((((iVar1) + (1)) & 0xFFFFFFFF)) & (0xFFFF))
 				f7_037fdf5c()
-				uVar7 = (((((~(((((1) << (clampi((((((iVar1) + (1)) & 0xFFFFFFFF)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
+				uVar7 = (((((~(((((1) << (mini(((((((iVar1) + (1)) & 0xFFFFFFFF)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 				_st((psVar9 + (0xBF) * 2), 2, (((((_ld((psVar9 + (0xBF) * 2), 2, true)) & (((uVar7) & 0xFFFF)))) + 0x8000 & 0xFFFF) - 0x8000))
 				_st((psVar9 + (0x43) * 2), 2, (((((_ld((psVar9 + (0x43) * 2), 2, true)) & (((uVar7) & 0xFFFF)))) + 0x8000 & 0xFFFF) - 0x8000))
 				uVar6 = ((0) & 0xFFFFFFFF)
@@ -429,7 +465,7 @@ func f7_027e07d8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 			f7_03807c34((((puVar3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), extraout_r1, uVar6, uVar7)
 			psVar2 = _ld(((psVar9) + (6) * 2), 4, false)
 			if (psVar2 == ((1) & 0xFFFFFFFF)):
-				_t5 = f7_027e685c(((((((1) << (clampi(((uVar8) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFFF)), extraout_r1_00, uVar6, uVar7)
+				_t5 = f7_027e685c(((((((1) << (mini((((uVar8) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFFF)), extraout_r1_00, uVar6, uVar7)
 				psVar2 = _t5
 	else:
 		f7_037fdf5c()
@@ -474,6 +510,9 @@ func f7_027e07d8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e0a30(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var piVar3: int = 0
@@ -528,12 +567,12 @@ func f7_027e0a30(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 			uVar9 = (((uVar10) - (1)) & 0xFFFFFFFF)
 			f7_037fe344(((((((param_1) + (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), (((((((((uVar9) * (6)) & 0xFFFFFFFF)) + (iVar2)) & 0xFFFFFFFF)) + (0x124)) & 0xFFFFFFFF), 6)
 			f7_037fdf5c()
-			_st(((((((iVar2) + (0x17E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((iVar2) + (0x17E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) | (((((((1) << (clampi(((uVar10) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & 0xFFFF))
-			_st(((((((iVar2) + (0x86)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((iVar2) + (0x86)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & ((((~(((((((1) << (clampi(((uVar10) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
+			_st(((((((iVar2) + (0x17E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((iVar2) + (0x17E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) | (((((((1) << (mini((((uVar10) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & 0xFFFF))
+			_st(((((((iVar2) + (0x86)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((iVar2) + (0x86)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & ((((~(((((((1) << (mini((((uVar10) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
 			uVar11 = f7_037fd264()
 			iVar6 = ((((((iVar2) + ((((uVar10) * (8)) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 			_st(((((((iVar6) + (0x730)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, (((((uVar11) | (1))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
-			_st(((((((iVar6) + (0x734)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, (((((uVar11) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
+			_st(((((((iVar6) + (0x734)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, (((((uVar11) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
 			f7_037fdf70()
 			uVar8 = ((0x10) & 0xFFFFFFFF)
 			uVar7 = f7_037fe204(1, (((((((iVar2) + (0x1F4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + ((((uVar10) * (0x10)) & 0xFFFFFFFF))) & 0xFFFFFFFF), 0x10)
@@ -552,6 +591,10 @@ func f7_027e0a30(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e0bb4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -565,6 +608,10 @@ func f7_027e0bb4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e0be8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -579,6 +626,9 @@ func f7_027e0be8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e0c1c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var sVar1: int = 0
 	var iVar2: int = 0
 	var puVar3: int = 0
@@ -629,6 +679,9 @@ func f7_027e0c1c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e0d30(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -670,6 +723,9 @@ func f7_027e0d30(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e0e1c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var sVar2: int = 0
 	var iVar3: int = 0
@@ -721,7 +777,7 @@ func f7_027e0e1c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				_t2 = 1 if (iVar3 != 0) else 0
 				if not _t2:
 					param_3 = _ld(((((((param_1) + (0x3E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
-					_t2 = 1 if (((param_3) & (((((1) << (clampi(((_ld(((((((iVar10) + (0x184)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) == ((0) & 0xFFFFFFFF)) else 0
+					_t2 = 1 if (((param_3) & (((((1) << (mini((((_ld(((((((iVar10) + (0x184)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) == ((0) & 0xFFFFFFFF)) else 0
 				_t1 = 1 if (_t2 != 0) else 0
 			if (_t1 != 0):
 				iVar4 = 0
@@ -746,7 +802,7 @@ func f7_027e0e1c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				if (iVar3 == 0):
 					param_3 = _ld(((((((param_1) + (0x3E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
 					uVar8 = ((1) & 0xFFFFFFFF)
-					if (((param_3) & (((((1) << (clampi(((_ld(((((((iVar10) + (0x184)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) == ((0) & 0xFFFFFFFF)):
+					if (((param_3) & (((((1) << (mini((((_ld(((((((iVar10) + (0x184)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) == ((0) & 0xFFFFFFFF)):
 						_st((puVar5 + (1) * 2), 2, ((0) & 0xFFFF))
 					else:
 						_st((puVar5 + (1) * 2), 2, ((0xF) & 0xFFFF))
@@ -879,7 +935,7 @@ func f7_027e1194(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 		uVar11 = bVar13
 		_st(((((((iVar3) + (0x84)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((1) & 0xFFFF))
 		_st(((((((iVar3) + (0x56)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, _ld((puVar12 + (5) * 2), 2, false))
-		bVar13 = (((1 if (((_ld((puVar12 + (0x17) * 2), 2, false)) & (((((1) << (clampi(((_ld(((((((iVar3) + (0x184)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) != 0) else 0)) & 0xFF)
+		bVar13 = (((1 if (((_ld((puVar12 + (0x17) * 2), 2, false)) & (((((1) << (mini((((_ld(((((((iVar3) + (0x184)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) != ((0) & 0xFFFFFFFF)) else 0)) & 0xFF)
 		_st(((((((iVar3) + (0x90)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, bVar13)
 		lVar15 = f7_038072ec(((((((((((((((_ld((puVar12 + (5) * 2), 2, false)) - (_ld((puVar12 + (6) * 2), 2, false))) & 0xFFFFFFFF)) & (0xFFFF))) + (0x80)) & 0xFFFFFFFF)) * (0x10)) & 0xFFFFFFFF)) * (0x82EA)) & 0xFFFFFFFF), 0x40)
 		lVar15 = f7_038072ec((((lVar15) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), 0x400)
@@ -889,7 +945,7 @@ func f7_027e1194(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 		uVar9 = (((1 if (((uVar2) & (0x2800)) == 0x2800) else 0)) & 0xFFFFFFFF)
 		if (uVar9 != ((0) & 0xFFFFFFFF)):
 			_st(((((((iVar3) + (0x8A)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((0) & 0xFFFF))
-		_st(((((((iVar3) + (0x8E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((1 if (uVar9 != 0) else 0)) & 0xFFFF))
+		_st(((((((iVar3) + (0x8E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((1 if (uVar9 != ((0) & 0xFFFFFFFF)) else 0)) & 0xFFFF))
 		_st(((((((iVar3) + (0x8C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((1 if (((uVar2) & (0x6000)) == 0x6000) else 0)) & 0xFFFF))
 		uVar6 = f7_037fdf70()
 		if (uVar11 != ((0) & 0xFFFFFFFF)):
@@ -945,7 +1001,7 @@ func f7_027e1194(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 			uVar16 = f7_037fd264()
 			iVar5 = (((((uVar16) | (1))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 			_st(((((((iVar3) + (0x730)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, iVar5)
-			_st(((((((iVar3) + (0x734)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, (((((uVar16) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
+			_st(((((((iVar3) + (0x734)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, (((((uVar16) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
 	return iVar5
 	return 0
 
@@ -979,6 +1035,9 @@ func f7_027e1474(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_027e1504(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var puVar3: int = 0
@@ -1027,7 +1086,7 @@ func f7_027e1504(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 			f7_027e1474(param_1, _ld(puVar13, 2, false))
 			uVar16 = f7_037fd264()
 			puVar11 = ((1) & 0xFFFFFFFF)
-			iVar2 = (((((uVar16) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+			iVar2 = (((((uVar16) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 			uVar10 = ((((uVar16) | (1))) & 0xFFFFFFFF)
 			puVar12 = ((puVar13) + (5) * 2)
 			local_38 = 0
@@ -1060,7 +1119,7 @@ func f7_027e1504(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 									iVar8 = local_38
 									if (puVar3 != ((0) & 0xFFFFFFFF)):
 										_st(puVar3, 4, ((0x25) & 0xFFFFFFFF))
-										_st((puVar3 + (1) * 4), 4, ((((((1) << (clampi(((_ld((puVar12 + (2) * 2), 2, false)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF))
+										_st((puVar3 + (1) * 4), 4, ((((((1) << (mini((((_ld((puVar12 + (2) * 2), 2, false)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF))
 										_st((puVar3 + (2) * 4), 4, 0x8001)
 										iVar8 = (((f7_027e05e0()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 										puVar11 = local_30
@@ -1077,7 +1136,7 @@ func f7_027e1504(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 					else:
 						_st(puVar12, 2, ((((((_ld(puVar12, 2, false)) - (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))
 						puVar11 = _ld(((((((iVar14) + (0x86)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
-						_st(((((((iVar14) + (0x86)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((iVar14) + (0x86)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) | (((((((1) << (clampi(((_ld((puVar12 + (2) * 2), 2, false)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & 0xFFFF))
+						_st(((((((iVar14) + (0x86)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((iVar14) + (0x86)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) | (((((((1) << (mini((((_ld((puVar12 + (2) * 2), 2, false)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & 0xFFFF))
 						iVar8 = ((((((iVar14) + ((((_ld((puVar12 + (2) * 2), 2, false)) * (8)) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 						_st(((((((iVar8) + (0x730)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, uVar10)
 						_st(((((((iVar8) + (0x734)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, iVar2)
@@ -1164,6 +1223,10 @@ func f7_027e1504(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e1914(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -1183,6 +1246,9 @@ func f7_027e1914(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e1964(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -1247,6 +1313,10 @@ func f7_027e1964(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e1aa8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -1282,6 +1352,9 @@ func f7_027e1afc(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_027e1b38(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -1554,8 +1627,10 @@ func f7_027e1d5c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027e1e64(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	param_3 = ((param_3) & 0xFFFF)
+	param_4 = param_4 & 0xFFFFFFFF
 	param_5 = ((param_5) & 0xFFFF)
 	var puVar1: int = 0
 	_st(param_1, 2, ((0) & 0xFFFF))
@@ -1578,74 +1653,87 @@ func f7_027e1e64(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e1ed8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _icall(0x27E1E14, param_1, 0x308, 2)
 	return uVar1
 	return 0
 
 func f7_027e1eec(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _icall(0x27E1E14, param_1, 0x307, 0x5C)
 	return uVar1
 	return 0
 
 func f7_027e1f04(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _icall(0x27E1E14, param_1, 0x306, 9)
 	return uVar1
 	return 0
 
 func f7_027e1f1c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _icall(0x27E1E14, param_1, 0x305, 1)
 	return uVar1
 	return 0
 
 func f7_027e1f34(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _icall(0x27E1E14, param_1, 0x304, 1)
 	return uVar1
 	return 0
 
 func f7_027e1f48(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _icall(0x27E1E14, param_1, 0x303, 1)
 	return uVar1
 	return 0
 
 func f7_027e1f60(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _icall(0x27E1E14, param_1, 0x302, 1)
 	return uVar1
 	return 0
 
 func f7_027e1f78(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _icall(0x27E1E14, param_1, 0x301, 1)
 	return uVar1
 	return 0
 
 func f7_027e1f90(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _icall(0x27E1E14, param_1, 0x284, 2)
 	return uVar1
 	return 0
 
 func f7_027e1fa4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _icall(0x27E1E14, param_1, 0x283, 3)
 	return uVar1
 	return 0
 
 func f7_027e1fbc(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _icall(0x27E1E14, param_1, 0x281, 4)
 	return uVar1
 	return 0
 
 func f7_027e1fd4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var lVar2: int = 0
 	f7_027e05e0()
@@ -1668,6 +1756,7 @@ func f7_027e1fd4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e2068(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var uVar1: int = 0
 	var puVar2: int = 0
@@ -1689,6 +1778,7 @@ func f7_027e2068(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027e20c8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var uVar1: int = 0
 	var puVar2: int = 0
@@ -1710,6 +1800,7 @@ func f7_027e20c8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027e2128(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var uVar1: int = 0
 	var puVar2: int = 0
@@ -1731,6 +1822,7 @@ func f7_027e2128(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027e2188(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var uVar1: int = 0
 	var puVar2: int = 0
@@ -1752,8 +1844,10 @@ func f7_027e2188(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027e21e8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	param_3 = ((param_3) & 0xFFFF)
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	_st(param_1, 2, ((0) & 0xFFFF))
 	_st((param_1 + (1) * 2), 2, ((0) & 0xFFFF))
@@ -1774,6 +1868,7 @@ func f7_027e21e8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e2254(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var uVar1: int = 0
 	var puVar2: int = 0
@@ -1795,6 +1890,7 @@ func f7_027e2254(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027e22b4(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var uVar1: int = 0
 	var puVar2: int = 0
@@ -1816,6 +1912,10 @@ func f7_027e22b4(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027e2314(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	_st(param_1, 2, ((0) & 0xFFFF))
 	_st((param_1 + (1) * 2), 2, ((0) & 0xFFFF))
@@ -1833,6 +1933,7 @@ func f7_027e2314(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e2370(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var uVar1: int = 0
 	var puVar2: int = 0
@@ -1854,13 +1955,16 @@ func f7_027e2370(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027e23cc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, param_6: int = 0, param_7: int = 0, param_8: int = 0, param_9: int = 0, param_10: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	param_3 = ((param_3) & 0xFFFF)
+	param_4 = param_4 & 0xFFFFFFFF
 	param_5 = ((param_5) & 0xFFFF)
 	param_6 = ((param_6) & 0xFFFF)
 	param_7 = ((param_7) & 0xFFFF)
 	param_8 = ((param_8) & 0xFFFF)
 	param_9 = ((param_9) & 0xFFFF)
+	param_10 = param_10 & 0xFFFFFFFF
 	var puVar1: int = 0
 	_st(param_1, 2, ((0) & 0xFFFF))
 	_st((param_1 + (1) * 2), 2, ((0) & 0xFFFF))
@@ -1887,8 +1991,10 @@ func f7_027e23cc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e2468(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	param_3 = ((param_3) & 0xFFFF)
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	_st(param_1, 2, ((0) & 0xFFFF))
 	_st((param_1 + (1) * 2), 2, ((0) & 0xFFFF))
@@ -1909,7 +2015,10 @@ func f7_027e2468(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e24d4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	_st(param_1, 2, ((0) & 0xFFFF))
@@ -1943,8 +2052,10 @@ func f7_027e24d4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e258c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	param_3 = ((param_3) & 0xFFFF)
+	param_4 = param_4 & 0xFFFFFFFF
 	param_5 = (((param_5) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var puVar1: int = 0
 	var uVar2: int = 0
@@ -1970,8 +2081,10 @@ func f7_027e258c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e2618(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, param_6: int = 0, param_7: int = 0, param_8: int = 0, param_9: int = 0, param_10: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_4 = param_4 & 0xFFFFFFFF
 	param_5 = ((param_5) & 0xFFFF)
 	param_6 = ((param_6) & 0xFFFF)
 	param_7 = ((param_7) & 0xFFFF)
@@ -2010,8 +2123,10 @@ func f7_027e2618(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e26ec(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_3 = ((param_3) & 0xFFFF)
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -2036,8 +2151,10 @@ func f7_027e26ec(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e276c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_3 = ((param_3) & 0xFFFF)
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	_st(param_1, 2, ((0) & 0xFFFF))
@@ -2059,8 +2176,10 @@ func f7_027e276c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e27f0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_3 = ((param_3) & 0xFFFF)
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -2085,6 +2204,7 @@ func f7_027e27f0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e2874(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var puVar1: int = 0
@@ -2111,7 +2231,10 @@ func f7_027e2874(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_027e28f8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, param_6: int = 0, param_7: int = 0, param_8: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_4 = param_4 & 0xFFFFFFFF
 	param_5 = (((param_5) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_6 = ((param_6) & 0xFFFF)
 	param_7 = (((param_7) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
@@ -2144,8 +2267,10 @@ func f7_027e28f8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e29b4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	param_3 = ((param_3) & 0xFFFF)
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	_st(param_1, 2, ((0) & 0xFFFF))
@@ -2168,6 +2293,7 @@ func f7_027e29b4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e2a18(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var uVar1: int = 0
 	var puVar2: int = 0
@@ -2190,6 +2316,9 @@ func f7_027e2a18(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_027e2a70(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -2235,6 +2364,10 @@ func f7_027e2a70(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e2b24(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -2249,6 +2382,10 @@ func f7_027e2b24(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e2b5c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var sVar2: int = 0
 	var bVar3: int = 0
@@ -2599,6 +2736,10 @@ func f7_027e2b5c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e2ef0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -2613,6 +2754,10 @@ func f7_027e2ef0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e2f2c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -2652,6 +2797,10 @@ func f7_027e2f2c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e2fd0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -2684,7 +2833,7 @@ func f7_027e300c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	f7_037fe344(_ld(((((((param_1) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false), (((_ld(puVar7, 4, false)) + (0xE4)) & 0xFFFFFFFF), 0x40)
 	uVar6 = _ld(puVar7, 4, false)
 	uVar5 = ((1) & 0xFFFFFFFF)
-	uVar1 = ((((((1) << (clampi(((_ld((((uVar6) + (0x116)) & 0xFFFFFFFF), 2, false)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
+	uVar1 = ((((((1) << (mini((((_ld((((uVar6) + (0x116)) & 0xFFFFFFFF), 2, false)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 	if (((uVar1) & (_ld((((uVar6) + (0x1F0)) & 0xFFFFFFFF), 2, false))) == ((0) & 0xFFFFFFFF)):
 		_t1 = f7_03807b8c(0, uVar1, 1, uVar6)
 		puVar3 = _t1
@@ -2708,6 +2857,10 @@ func f7_027e300c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027e30c0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -2724,6 +2877,8 @@ func f7_027e30c0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e3104(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var uVar2: int = 0
 	var iVar3: int = 0
@@ -2748,7 +2903,7 @@ func f7_027e3104(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	if (_ld(puVar10, 2, false) == 2):
 		iVar3 = _ld(((((((param_1) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true)
 		uVar5 = _ld((puVar10 + (0xF9) * 2), 2, false)
-		if (((uVar5) & (((((((1) << (clampi(((_ld((puVar10 + (0x8B) * 2), 2, false)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (1)))) == ((0) & 0xFFFFFFFF)):
+		if (((uVar5) & (((((((1) << (mini((((_ld((puVar10 + (0x8B) * 2), 2, false)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (1)))) == ((0) & 0xFFFFFFFF)):
 			_t1 = f7_03807b8c(0, 1, uVar5, puVar10)
 			puVar4 = _t1
 			_st(puVar4, 2, ((8) & 0xFFFF))
@@ -2833,6 +2988,10 @@ func f7_027e3104(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_027e33bc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -2847,6 +3006,10 @@ func f7_027e33bc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e33f8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var sVar2: int = 0
 	var uVar3: int = 0
@@ -2866,7 +3029,7 @@ func f7_027e33f8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	if (_ld(_ld(puVar8, 4, false), 2, false) == 7):
 		uVar7 = ((1) & 0xFFFFFFFF)
 		while true:
-			uVar1 = ((((((1) << (clampi(((uVar7) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
+			uVar1 = ((((((1) << (mini((((uVar7) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 			if (((_ld((((_ld(puVar8, 4, false)) + (0x17E)) & 0xFFFFFFFF), 2, false)) & (uVar1)) != ((0) & 0xFFFFFFFF)):
 				f7_037fe344(((((((((((((uVar7) - (1)) & 0xFFFFFFFF)) * (6)) & 0xFFFFFFFF)) + (_ld(puVar8, 4, false))) & 0xFFFFFFFF)) + (0x124)) & 0xFFFFFFFF), (_fp + 0), 6)
 				iVar4 = 0
@@ -2923,6 +3086,10 @@ func f7_027e33f8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e35b8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -2970,6 +3137,9 @@ func f7_027e3628(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_027e3674(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -3104,7 +3274,7 @@ func f7_027e3674(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 					f7_037fe2b0((((_fp + 1248)) + (iVar7)), 0, 0x10)
 					uVar16 = ((1) & 0xFFFFFFFF)
 					while true:
-						if (((uVar23) & (((((1) << (clampi(((uVar16) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) != ((0) & 0xFFFFFFFF)):
+						if (((uVar23) & (((((1) << (mini((((uVar16) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) != ((0) & 0xFFFFFFFF)):
 							_st(((_fp + 1248) + (((((((uVar20) + (iVar7)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))), 1, (((((uVar16) + 0x80 & 0xFF) - 0x80)) & 0xFF))
 							uVar20 = (((((uVar20) + (1)) & 0xFFFFFFFF)) & (0xFFFF))
 						uVar16 = (((((uVar16) + (1)) & 0xFFFFFFFF)) & (0xFFFF))
@@ -3187,6 +3357,9 @@ func f7_027e3674(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e3b14(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var bVar3: int = 0
@@ -3240,7 +3413,7 @@ func f7_027e3b14(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 			uVar7 = f7_03807c34((((puVar6) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), 4, uVar11, param_4)
 		else:
 			uVar10 = _ld(puVar12, 4, false)
-			uVar5 = ((((((1) << (clampi(((uVar1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
+			uVar5 = ((((((1) << (mini((((uVar1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 			if (((uVar5) & (_ld((((uVar10) + (0x1F0)) & 0xFFFFFFFF), 2, false))) == ((0) & 0xFFFFFFFF)):
 				_t3 = f7_03807b8c(0, uVar5, uVar10, param_4)
 				puVar6 = _t3
@@ -3336,6 +3509,10 @@ func f7_027e3b14(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e3ebc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -3350,6 +3527,10 @@ func f7_027e3ebc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e3ef8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -3400,6 +3581,10 @@ func f7_027e3ef8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e3fdc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -3415,6 +3600,9 @@ func f7_027e3fdc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e4018(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var bVar2: int = 0
 	var uVar3: int = 0
@@ -3459,7 +3647,7 @@ func f7_027e4018(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 		uVar9 = ((0xC0) & 0xFFFFFFFF)
 		f7_037fe344(_ld(((((((param_1) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false), ((piVar12) + (4) * 4), 0xC0)
 		if ((_ld(((piVar12) + (0x13) * 4), 2, false) < 0x10) or (((_ld((((((((((piVar12) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0x5B)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, false)) & (1)) != 0)):
-			uVar11 = ((((((1) << (clampi(((_ld((((((((((piVar12) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0x46)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
+			uVar11 = ((((((1) << (mini((((_ld((((((((((piVar12) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0x46)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 			uVar7 = ((uVar11) & (_ld(((((((_ld(piVar12, 4, true)) + (0x1F0)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)))
 			if (uVar7 != ((0) & 0xFFFFFFFF)):
 				uVar11 = (((((((uVar11) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (1))) & 0xFFFFFFFF)
@@ -3615,7 +3803,7 @@ func f7_027e4018(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 							uVar9 = ((((uVar13) | (1))) & 0xFFFFFFFF)
 							iVar4 = _ld(piVar12, 4, true)
 							_st(((((((iVar4) + (0x730)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, uVar9)
-							_st(((((((iVar4) + (0x734)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, (((((uVar13) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
+							_st(((((((iVar4) + (0x734)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, (((((uVar13) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
 						_st(((_ld(piVar12, 4, true)) & 0xFFFFFFFF), 2, ((8) & 0xFFFF))
 						f7_037fdf70()
 						iVar4 = _ld(piVar12, 4, true)
@@ -3664,6 +3852,10 @@ func f7_027e4018(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e45c8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -3684,6 +3876,10 @@ func f7_027e45c8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e4614(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -3706,6 +3902,8 @@ func f7_027e4614(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 func f7_027e4660(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var sVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -4027,7 +4225,7 @@ func f7_027e4660(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				_pc = 62 if ((((uVar5) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 0x10) else 64
 				continue
 			62:
-				uVar6 = ((((((1) << (clampi(((uVar5) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
+				uVar6 = ((((((1) << (mini((((uVar5) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 				_pc = 65 if (((((uVar6) & (_ld((((_ld(puVar15, 4, false)) + (0x17E)) & 0xFFFFFFFF), 2, false)))) & (uVar12)) != ((0) & 0xFFFFFFFF)) else 66
 				continue
 			63:
@@ -4102,7 +4300,7 @@ func f7_027e4660(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				_pc = 75
 				continue
 			82:
-				uVar14 = ((((uVar14) | (((((((1) << (clampi(((uVar5) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFFF))))) & 0xFFFFFFFF)
+				uVar14 = ((((uVar14) | (((((((1) << (mini((((uVar5) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFFF))))) & 0xFFFFFFFF)
 				_st((((_ld(puVar15, 4, false)) + (0x17E)) & 0xFFFFFFFF), 2, ((((uVar2) & ((((~(((uVar6) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
 				uVar13 = _ld(puVar15, 4, false)
 				_st((((uVar13) + (0x86)) & 0xFFFFFFFF), 2, ((((_ld((((uVar13) + (0x86)) & 0xFFFFFFFF), 2, false)) & ((((~(((uVar6) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
@@ -4163,6 +4361,9 @@ func f7_027e4660(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e4c24(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -4191,6 +4392,8 @@ func f7_027e4c24(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e4c7c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -4219,7 +4422,7 @@ func f7_027e4c7c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	_t1 = 1 if (_ld((puVar11 + (0x71) * 2), 2, false) == 2) else 0
 	if _t1:
 		param_3 = _ld((puVar11 + (0xF9) * 2), 2, false)
-		_t1 = 1 if (((param_3) & (((((((1) << (clampi(((_ld((((((((((puVar10) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0x46)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (1)))) == ((0) & 0xFFFFFFFF)) else 0
+		_t1 = 1 if (((param_3) & (((((((1) << (mini((((_ld((((((((((puVar10) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0x46)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (1)))) == ((0) & 0xFFFFFFFF)) else 0
 	if (_t1 != 0):
 		_t2 = f7_03807b8c(0, 1, param_3, puVar10)
 		puVar4 = _t2
@@ -4296,7 +4499,7 @@ func f7_027e4c7c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 			_st((puVar11 + (0x6D) * 2), 2, (((1 if (_ld(((((((param_1) + (0x28)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true) != 0) else 0)) & 0xFFFF))
 			uVar13 = f7_037fd264()
 			uVar3 = ((0) & 0xFFFFFFFF)
-			uVar5 = ((((uVar13) >> (0x20))) & 0xFFFFFFFF)
+			uVar5 = ((((uVar13) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF)
 			uVar9 = ((((uVar13) | (1))) & 0xFFFFFFFF)
 			while true:
 				puVar7 = ((puVar11) + (((((((uVar3) * (4)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * 2)
@@ -4338,6 +4541,9 @@ func f7_027e4c7c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 
 func f7_027e4ef0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -4408,6 +4614,10 @@ func f7_027e4ef0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e5004(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -4422,6 +4632,10 @@ func f7_027e5004(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e5040(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -4481,6 +4695,9 @@ func f7_027e5040(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e5144(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -4501,7 +4718,7 @@ func f7_027e5144(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	_st((puVar5 + (0x54) * 2), 2, ((0) & 0xFFFF))
 	_st(((puVar5) + (0xC) * 2), 4, ((0) & 0xFFFFFFFF))
 	_st(puVar5, 2, ((0xB) & 0xFFFF))
-	_t1 = f7_03807b8c(0xB, (((((lVar6) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), param_3, param_4)
+	_t1 = f7_03807b8c(0xB, (((((lVar6) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), param_3, param_4)
 	puVar3 = _t1
 	_st(puVar3, 2, ((0x11) & 0xFFFF))
 	_st((puVar3 + (1) * 2), 2, ((0) & 0xFFFF))
@@ -4514,6 +4731,9 @@ func f7_027e5144(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e51d8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var sVar1: int = 0
 	var iVar2: int = 0
 	var puVar3: int = 0
@@ -4565,6 +4785,10 @@ func f7_027e51d8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e52dc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -4579,6 +4803,10 @@ func f7_027e52dc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e5318(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -4620,6 +4848,10 @@ func f7_027e5318(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e53bc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -4635,6 +4867,9 @@ func f7_027e53bc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e53f8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -4732,6 +4967,9 @@ func f7_027e53f8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e54c0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -4809,6 +5047,9 @@ func f7_027e54c0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e5554(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -4827,10 +5068,10 @@ func f7_027e5554(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	_st(((((((iVar1) + (0xEC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, _ld(((((((param_1) + (0xC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false))
 	_st(((((((iVar1) + (0xF0)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((_ld(((((((param_1) + (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) + 0x8000 & 0xFFFF) - 0x8000))
 	uVar2 = _ld(((((((param_1) + (0x14)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)
-	_st(((((((iVar1) + (0xF2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((1 if (((uVar2) & (1)) != 0) else 0)) & 0xFFFF))
-	_st(((((((iVar1) + (0xF6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((1 if (((uVar2) & (2)) != 0) else 0)) & 0xFFFF))
-	_st(((((((iVar1) + (0xF8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((1 if (((uVar2) & (4)) != 0) else 0)) & 0xFFFF))
-	_st(((((((iVar1) + (0xFA)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((1 if (((uVar2) & (8)) != 0) else 0)) & 0xFFFF))
+	_st(((((((iVar1) + (0xF2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((1 if (((uVar2) & (1)) != ((0) & 0xFFFFFFFF)) else 0)) & 0xFFFF))
+	_st(((((((iVar1) + (0xF6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((1 if (((uVar2) & (2)) != ((0) & 0xFFFFFFFF)) else 0)) & 0xFFFF))
+	_st(((((((iVar1) + (0xF8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((1 if (((uVar2) & (4)) != ((0) & 0xFFFFFFFF)) else 0)) & 0xFFFF))
+	_st(((((((iVar1) + (0xFA)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((1 if (((uVar2) & (8)) != ((0) & 0xFFFFFFFF)) else 0)) & 0xFFFF))
 	f7_027e03cc((_fp + 512), ((((((iVar1) + (0xE4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF))
 	puVar6 = (_fp + 512)
 	puVar3 = f7_027e1fd4((_fp + 0), ((((((_ld(((((((iVar1) + (0xE8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) + (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFFF)), (((puVar6) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), param_4)
@@ -4851,6 +5092,10 @@ func f7_027e5554(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e5650(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -4866,6 +5111,9 @@ func f7_027e5650(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e568c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -4889,6 +5137,10 @@ func f7_027e568c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e56f0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -4901,6 +5153,10 @@ func f7_027e56f0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e571c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -4913,6 +5169,10 @@ func f7_027e571c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e5748(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -4964,7 +5224,7 @@ func f7_027e5784(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 			_st(((((((iVar1) + (0x7B4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, iVar5)
 		uVar10 = f7_037fd264()
 		uVar6 = ((0) & 0xFFFFFFFF)
-		uVar3 = ((((uVar10) >> (0x20))) & 0xFFFFFFFF)
+		uVar3 = ((((uVar10) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF)
 		uVar8 = ((((uVar10) | (1))) & 0xFFFFFFFF)
 		while true:
 			iVar5 = ((((((iVar1) + ((((uVar6) * (8)) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
@@ -4987,6 +5247,10 @@ func f7_027e5784(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027e5890(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -5002,6 +5266,9 @@ func f7_027e5890(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e58cc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -5090,6 +5357,10 @@ func f7_027e58cc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e5a94(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -5104,6 +5375,10 @@ func f7_027e5a94(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e5ad0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -5128,6 +5403,10 @@ func f7_027e5ad0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e5b24(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -5142,6 +5421,10 @@ func f7_027e5b24(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e5b60(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -5169,6 +5452,10 @@ func f7_027e5b60(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e5bd0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var iVar2: int = 0
 	var puVar3: int = 0
@@ -5277,7 +5564,7 @@ func f7_027e5d64(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 		if ((uVar6 != ((0) & 0xFFFFFFFF)) or (uVar7 != ((0) & 0xFFFFFFFF))):
 			uVar13 = f7_037fd264()
 			uVar7 = ((0) & 0xFFFFFFFF)
-			uVar8 = ((((uVar13) >> (0x20))) & 0xFFFFFFFF)
+			uVar8 = ((((uVar13) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF)
 			uVar11 = ((((uVar13) | (1))) & 0xFFFFFFFF)
 			iVar1 = _ld(piVar9, 4, true)
 			uVar6 = _ld(((((((iVar1) + (0x730)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)
@@ -5431,6 +5718,7 @@ func f7_027e6138(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027e6190(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	if (param_1 < ((0xD2) & 0xFFFFFFFF)):
 		if (param_1 < ((0xD0) & 0xFFFFFFFF)):
 			if (param_1 == ((0xC8) & 0xFFFFFFFF)):
@@ -5583,6 +5871,7 @@ func f7_027e639c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 func f7_027e6550(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -5597,6 +5886,11 @@ func f7_027e6550(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_027e65e8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
+	param_5 = param_5 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var bVar2: int = 0
 	var iVar3: int = 0
@@ -5809,7 +6103,7 @@ func f7_027e65e8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 			44:
 				uVar11 = _ld(puVar10, 2, false)
 				puVar10 = _ld(((((((iVar15) + (0x184)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
-				puVar5 = ((uVar11) & (((((1) << (clampi(((puVar10) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
+				puVar5 = ((uVar11) & (((((1) << (mini((((puVar10) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
 				_pc = 46 if (puVar5 == ((0) & 0xFFFFFFFF)) else 47
 				continue
 			45:
@@ -5861,6 +6155,10 @@ func f7_027e65e8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e685c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -5949,6 +6247,8 @@ func f7_027e685c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 func f7_027e6a40(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = ((param_2) & 0xFFFF)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -6090,7 +6390,9 @@ func f7_027e6a40(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 func f7_027e6d54(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, param_6: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = ((param_1) & 0xFFFF)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	param_4 = ((param_4) & 0xFFFF)
+	param_5 = param_5 & 0xFFFFFFFF
 	param_6 = (((param_6) + 0x8000 & 0xFFFF) - 0x8000)
 	var uVar1: int = 0
 	var uVar2: int = 0
@@ -6183,7 +6485,14 @@ func f7_027e6d54(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e6ebc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, param_6: int = 0, param_7: int = 0, param_8: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	param_4 = (((param_4) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_5 = param_5 & 0xFFFFFFFF
+	param_6 = param_6 & 0xFFFFFFFF
+	param_7 = param_7 & 0xFFFFFFFF
+	param_8 = param_8 & 0xFFFFFFFF
 	var sVar1: int = 0
 	var bVar2: int = 0
 	var bVar3: int = 0
@@ -6319,7 +6628,7 @@ func f7_027e6ebc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				continue
 			25:
 				puVar17 = ((((psVar7) + ((((((((puVar20) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * 2)) + (0x17A) * 2)
-				uVar14 = ((((((1) << (clampi(((_ld((puVar17 + (1) * 2), 2, false)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
+				uVar14 = ((((((1) << (mini((((_ld((puVar17 + (1) * 2), 2, false)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 				puVar12 = puVar20
 				_pc = 27 if (((uStack_7c) & (uVar14)) == ((0) & 0xFFFFFFFF)) else 28
 				continue
@@ -6521,6 +6830,7 @@ func f7_027e6ebc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e73e4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var iVar3: int = 0
@@ -6553,6 +6863,7 @@ func f7_027e73e4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027e74a8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var iVar3: int = 0
@@ -6652,6 +6963,9 @@ func f7_027e7660(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027e7728(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -6692,6 +7006,9 @@ func f7_027e7728(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 
 func f7_027e77fc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var puVar2: int = 0
 	var puVar3: int = 0
@@ -6729,6 +7046,9 @@ func f7_027e77fc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e7898(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -6774,6 +7094,10 @@ func f7_027e7898(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e7948(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var extraout_r1: int = 0
@@ -6820,6 +7144,9 @@ func f7_027e7948(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e7a9c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -6846,6 +7173,10 @@ func f7_027e7a9c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e7b08(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -6885,6 +7216,8 @@ func f7_027e7b78(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027e7bb0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -6957,6 +7290,10 @@ func f7_027e7bb0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027e7dd0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -7004,6 +7341,10 @@ func f7_027e7dd0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e7e80(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -7054,6 +7395,9 @@ func f7_027e7e80(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e7f38(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -7079,6 +7423,10 @@ func f7_027e7f38(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e7fa0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -7094,6 +7442,9 @@ func f7_027e7fa0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027e7fdc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -7121,6 +7472,7 @@ func f7_027e8054(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027e8068(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -7236,6 +7588,7 @@ func f7_027e82a8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027e8334(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var piVar2: int = 0
 	var piVar3: int = 0
@@ -7267,6 +7620,7 @@ func f7_027e8388(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027e83e4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var iVar2: int = 0
 	iVar2 = _ld(0x380FFF4, 4, true)
@@ -7292,6 +7646,7 @@ func f7_027e83e4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027e84c8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	_st(param_1, 4, 0xFFFFFFFF)
 	_st((param_1 + (1) * 4), 4, 0xFFFFFFFF)
@@ -7404,6 +7759,7 @@ func f7_027e86a8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027e87a8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	uVar1 = ((_ld(param_1, 2, true)) & 0xFFFF)
@@ -7458,6 +7814,8 @@ func f7_027e8838(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027e88cc(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = ((((((((_ld((((0x27F7268) + ((((((param_2) & (0xF))) * (2)) & 0xFFFFFFFF))) & 0xFFFFFFFF), 2, false)) ^ (((((0xFFF) & ((((((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (4))))) & (0xFFFF))))) & 0xFFFFFFFF)) ^ (_ld((((0x27F7268) + ((((((param_1) & (0xF))) * (2)) & 0xFFFFFFFF))) & 0xFFFFFFFF), 2, false)))) & 0xFFFFFFFF)
 	return ((((((((_ld((((0x27F7268) + ((((((uVar1) & (0xF))) * (2)) & 0xFFFFFFFF))) & 0xFFFFFFFF), 2, false)) ^ (((0xFFF) & ((((((uVar1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (4))))))) & 0xFFFFFFFF)) ^ (_ld((((0x27F7268) + (((((((((((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (4))) & (0xF))) * (2)) & 0xFFFFFFFF))) & 0xFFFFFFFF), 2, false)))) & 0xFFFFFFFF)
@@ -7487,6 +7845,7 @@ func f7_027e8994(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027e89d0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (((param_1) & (1)) == ((0) & 0xFFFFFFFF)):
 		uVar1 = ((((_ld(param_1, 2, false)) & (0xFF))) & 0xFFFFFFFF)
@@ -7496,6 +7855,7 @@ func f7_027e89d0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027e89f0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	if (((param_1) & (1)) == ((0) & 0xFFFFFFFF)):
 		_st(param_1, 2, ((((((_ld(param_1, 2, false)) & (0xFF00))) | (((param_2) & (0xFF))))) & 0xFFFF))
@@ -7573,6 +7933,7 @@ func f7_027e8b48(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 
 func f7_027e8b6c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	f7_037fd550(((((((_ld(0x380FFF4, 4, true)) + (0x608)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF))
@@ -7583,6 +7944,7 @@ func f7_027e8b6c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_027e8be0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fd550(((((((_ld(0x380FFF4, 4, true)) + (0x608)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF))
 	uVar1 = f7_037fd65c(((((((_ld(0x380FFF4, 4, true)) + (0x608)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), ((((((((param_1) * (0x82EA)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)) >> (6)), 0, param_2, 0)
@@ -7621,11 +7983,12 @@ func f7_027e8cec(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	uVar1 = ((((((((param_1) * (0x82EA)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)) >> (6))
 	lVar3 = f7_037fd264()
 	lVar3 = (lVar3) + (uVar1)
-	uVar2 = f7_037fd5e0(((((((_ld(0x380FFF4, 4, true)) + (0x5DC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), (((lVar3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), ((((lVar3) >> (0x20))) & 0xFFFFFFFF), uVar1, 0, param_2, 0)
+	uVar2 = f7_037fd5e0(((((((_ld(0x380FFF4, 4, true)) + (0x5DC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), (((lVar3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), ((((lVar3) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF), uVar1, 0, param_2, 0)
 	return uVar2
 	return 0
 
 func f7_027e8d6c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _icall(0x27EC008, param_1, 0x27E8D98)
 	return uVar1
@@ -7796,6 +8159,7 @@ func f7_027e90b8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027e9128(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	_st(0x480817E, 2, (((((param_1) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
 	_st(0x480817C, 2, (((((((param_1) >> (0x10))) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
@@ -7839,6 +8203,7 @@ func f7_027e91c4(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 
 func f7_027e9210(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -7863,10 +8228,10 @@ func f7_027e9210(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 			uVar4 = _ld((((iVar1) + ((((uVar4) * (2)) & 0xFFFFFFFF))) & 0xFFFFFFFF), 2, false)
 			_t1 = 1 if (uVar4 != ((0xFF) & 0xFFFFFFFF)) else 0
 		if (_t1 != 0):
-			_st(puVar5, 2, ((((_ld(puVar5, 2, false)) | (((((((1) << (clampi(((uVar4) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & 0xFFFF))
+			_st(puVar5, 2, ((((_ld(puVar5, 2, false)) | (((((((1) << (mini((((uVar4) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & 0xFFFF))
 			uVar3 = ((uVar3) & (0x80))
 			if (uVar3 != ((0) & 0xFFFFFFFF)):
-				uVar3 = ((((_ld(param_2, 2, false)) | (((((1) << (clampi(((uVar4) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
+				uVar3 = ((((_ld(param_2, 2, false)) | (((((1) << (mini((((uVar4) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
 				_st(param_2, 2, ((uVar3) & 0xFFFF))
 		else:
 			_st(puVar5, 2, ((((_ld(puVar5, 2, false)) | (0x8000))) & 0xFFFF))
@@ -7879,16 +8244,21 @@ func f7_027e9210(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027e92cc(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
-	return ((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x300)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
+	param_1 = param_1 & 0xFFFFFFFF
+	return ((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x300)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
 	return 0
 
 func f7_027e92ec(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	if (((_ld((param_1 + (2) * 2), 2, true) == _ld((param_2 + (2) * 2), 2, true)) and (_ld((param_1 + (1) * 2), 2, true) == _ld((param_2 + (1) * 2), 2, true))) and (_ld(param_1, 2, true) == _ld(param_2, 2, true))):
 		return ((1) & 0xFFFFFFFF)
 	return ((0) & 0xFFFFFFFF)
 	return 0
 
 func f7_027e9328(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -7994,6 +8364,10 @@ func f7_027e95f4(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027e9630(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	_st(param_1, 2, _ld(param_2, 2, false))
 	_st((param_1 + (1) * 2), 2, _ld((param_2 + (1) * 2), 2, false))
 	_st((param_1 + (2) * 2), 2, _ld((param_2 + (2) * 2), 2, false))
@@ -8007,6 +8381,8 @@ func f7_027e9630(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027e96b0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	_st(param_1, 2, _ld(param_2, 2, false))
 	_st((param_1 + (1) * 2), 2, _ld((param_2 + (1) * 2), 2, false))
 	_st((param_1 + (2) * 2), 2, _ld((param_2 + (2) * 2), 2, false))
@@ -8060,6 +8436,8 @@ func f7_027e977c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027e97c0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -8091,6 +8469,7 @@ func f7_027e97c0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027e986c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var iVar1: int = 0
 	var uVar2: int = 0
@@ -8153,7 +8532,7 @@ func f7_027e993c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 				continue
 			3:
 				uVar5 = f7_038074f8((((param_1) * (_ld(((((((iVar2) + (0x386)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false))) & 0xFFFFFFFF), 0x64)
-				uVar4 = ((((uVar5) >> (0x20))) & 0xFFFFFFFF)
+				uVar4 = ((((uVar5) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF)
 				_pc = 4 if (((0x10000) & 0xFFFFFFFF) < ((uVar5) & 0xFFFFFFFF)) else 5
 				continue
 			4:
@@ -8214,6 +8593,7 @@ func f7_027e9aac(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027e9ac0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	_st(((((((_ld(0x380FFF4, 4, true)) + (0x328)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((((param_1) >> (1))) + 0x8000 & 0xFFFF) - 0x8000))
 	_st(0x480803C, 2, (((((param_1) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
 	return ((0) & 0xFFFFFFFF)
@@ -8258,6 +8638,7 @@ func f7_027e9b60(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027e9bf4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	iVar1 = _ld(0x380FFF4, 4, true)
 	_st(((((((iVar1) + (0x378)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, _ld(param_1, 2, false))
@@ -8267,6 +8648,7 @@ func f7_027e9bf4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027e9c3c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var uVar1: int = 0
 	var sVar2: int = 0
@@ -8481,6 +8863,7 @@ func f7_027e9ed8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027ea05c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	if ((param_1 != ((0) & 0xFFFFFFFF)) and (param_1 < ((0x100) & 0xFFFFFFFF))):
 		_st(((((((_ld(0x380FFF4, 4, true)) + (0x38C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((param_1) + 0x8000 & 0xFFFF) - 0x8000))
 		_st(0x480808E, 2, (((((param_1) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
@@ -8490,6 +8873,8 @@ func f7_027ea05c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea0a8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -8501,13 +8886,15 @@ func f7_027ea0a8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 		_st(((((((_ld(0x380FFF4, 4, true)) + (0x386)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((param_1) + 0x8000 & 0xFFFF) - 0x8000))
 		_st(0x480808C, 2, (((((param_1) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
 		uVar3 = f7_027e993c(_ld(((((((_ld(piVar1, 4, true)) + (0x30C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false))
-		param_2 = ((((uVar3) >> (0x20))) & 0xFFFFFFFF)
+		param_2 = ((((uVar3) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF)
 		uVar2 = ((0) & 0xFFFFFFFF)
 	_t1 = CONCAT44(param_2, uVar2)
 	return _t1
 	return 0
 
 func f7_027ea108(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var bVar2: int = 0
 	var uVar3: int = 0
@@ -8554,6 +8941,7 @@ func f7_027ea108(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027ea224(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	f7_027e96b0(((((((_ld(0x380FFF4, 4, true)) + (0x37C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), param_1)
 	f7_027e96b0(0x4808020, param_1)
 	if (((_ld(param_1, 2, false)) & (1)) == 0):
@@ -8564,6 +8952,7 @@ func f7_027ea224(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea28c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	if (param_1 < ((2) & 0xFFFFFFFF)):
 		_st(((((((_ld(0x380FFF4, 4, true)) + (0x30E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x30E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF7F))) | ((((((((param_1) & (1))) << (7)) & 0xFFFFFFFF)) & 0xFFFF)))) & 0xFFFF))
 		if (param_1 == ((1) & 0xFFFFFFFF)):
@@ -8573,6 +8962,7 @@ func f7_027ea28c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea2e8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	if (param_1 < ((2) & 0xFFFFFFFF)):
 		_st(((((((_ld(0x380FFF4, 4, true)) + (0x30E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x30E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFFBF))) | ((((((((param_1) & (1))) << (6)) & 0xFFFFFFFF)) & 0xFFFF)))) & 0xFFFF))
 		return ((0) & 0xFFFFFFFF)
@@ -8580,6 +8970,8 @@ func f7_027ea2e8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea328(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var iVar2: int = 0
 	if ((param_1 < ((2) & 0xFFFFFFFF)) and (param_2 < ((2) & 0xFFFFFFFF))):
@@ -8599,6 +8991,7 @@ func f7_027ea328(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027ea404(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var piVar1: int = 0
 	piVar1 = 0x380FFF4
 	if (param_1 < ((2) & 0xFFFFFFFF)):
@@ -8609,6 +9002,8 @@ func f7_027ea404(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea46c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (param_1 < ((4) & 0xFFFFFFFF)):
 		if (param_2 < ((0x40) & 0xFFFFFFFF)):
@@ -8623,6 +9018,7 @@ func f7_027ea46c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027ea4b4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (param_1 < ((2) & 0xFFFFFFFF)):
 		_st(((((((_ld(0x380FFF4, 4, true)) + (0x306)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((param_1) + 0x8000 & 0xFFFF) - 0x8000))
@@ -8633,6 +9029,7 @@ func f7_027ea4b4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea4d8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	iVar2 = _ld(0x380FFF4, 4, true)
@@ -8656,6 +9053,7 @@ func f7_027ea4d8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea598(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	uVar2 = ((0) & 0xFFFFFFFF)
@@ -8671,6 +9069,7 @@ func f7_027ea598(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea5c8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var uVar1: int = 0
 	var uVar2: int = 0
@@ -8697,6 +9096,7 @@ func f7_027ea5c8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027ea688(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var piVar1: int = 0
 	piVar1 = 0x380FFF4
 	if (param_1 < ((0x100) & 0xFFFFFFFF)):
@@ -8707,6 +9107,7 @@ func f7_027ea688(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea6c0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	if (param_1 < ((2) & 0xFFFFFFFF)):
 		_st(((((((_ld(0x380FFF4, 4, true)) + (0x30E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x30E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFFFD))) | ((((((((param_1) & (1))) << (1)) & 0xFFFFFFFF)) & 0xFFFF)))) & 0xFFFF))
 		return ((0) & 0xFFFFFFFF)
@@ -8714,6 +9115,7 @@ func f7_027ea6c0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea6f8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	if (param_1 < ((2) & 0xFFFFFFFF)):
 		_st(((((((_ld(0x380FFF4, 4, true)) + (0x30E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x30E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFFFE))) | (((((param_1) & 0xFFFF)) & (1))))) & 0xFFFF))
 		return ((0) & 0xFFFFFFFF)
@@ -8730,6 +9132,7 @@ func f7_027ea730(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea794(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (param_1 < ((4) & 0xFFFFFFFF)):
 		_st(((((((_ld(0x380FFF4, 4, true)) + (0x30A)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((param_1) + 0x8000 & 0xFFFF) - 0x8000))
@@ -8740,6 +9143,7 @@ func f7_027ea794(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea7b8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	iVar1 = _ld(0x380FFF4, 4, true)
 	if (param_1 < ((4) & 0xFFFFFFFF)):
@@ -8760,6 +9164,7 @@ func f7_027ea7b8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea86c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (param_1 < ((3) & 0xFFFFFFFF)):
 		_st(((((((_ld(0x380FFF4, 4, true)) + (0x304)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((param_1) + 0x8000 & 0xFFFF) - 0x8000))
@@ -8771,6 +9176,7 @@ func f7_027ea86c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea8a8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var piVar2: int = 0
 	var uVar3: int = 0
@@ -8789,6 +9195,7 @@ func f7_027ea8a8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea930(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var piVar1: int = 0
 	piVar1 = 0x380FFF4
 	if (((param_1) & (0x7FFE)) != ((0) & 0xFFFFFFFF)):
@@ -8799,6 +9206,7 @@ func f7_027ea930(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea970(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	if (param_1 < ((0x100) & 0xFFFFFFFF)):
 		_st(((((((_ld(0x380FFF4, 4, true)) + (0x2FE)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((param_1) + 0x8000 & 0xFFFF) - 0x8000))
 		_st(0x480802C, 2, (((((param_1) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
@@ -8807,6 +9215,7 @@ func f7_027ea970(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ea9a4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (((_ld(param_1, 2, false)) & (1)) == 0):
 		f7_027e96b0(((((((_ld(0x380FFF4, 4, true)) + (0x2F8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), param_1)
@@ -8819,6 +9228,7 @@ func f7_027ea9a4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027eaa04(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var piVar1: int = 0
 	var iVar2: int = 0
@@ -9534,6 +9944,7 @@ func f7_027eb0ec(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027eb118(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (((_ld(param_1, 2, true) == 0) or (((_ld(_ld(((param_1) + (4) * 2), 4, false), 2, false)) & (1)) == 0)) or (((((((((_ld(((param_1) + (4) * 2), 4, false)) & (0x3FFF))) >> (1))) | (0x8000))) & 0xFFFFFFFF) == _ld(0x4808098, 2, false))):
 		uVar1 = ((0) & 0xFFFFFFFF)
@@ -9570,6 +9981,8 @@ func f7_027eb1e4(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027eb1f8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var psVar1: int = 0
 	var uVar2: int = 0
 	var iVar3: int = 0
@@ -9580,7 +9993,7 @@ func f7_027eb1f8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 		psVar1 = ((((((_ld(0x380FFF4, 4, true)) + (0x500)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 		_st(psVar1, 2, (((((((_ld(psVar1, 2, true)) + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 0x8000 & 0xFFFF) - 0x8000))
 	f7_037fe204(0, iVar4, 0x1A)
-	_st(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & ((((~(((((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
+	_st(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & ((((~(((((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
 	f7_027ebad8(((param_1) & (0xFFFF)), 0)
 	f7_027eba74(param_1)
 	f7_027e96b0(((((((iVar4) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), param_2)
@@ -9641,6 +10054,7 @@ func f7_027eb36c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027eb41c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var psVar2: int = 0
 	f7_027f0d64(param_1)
@@ -9652,6 +10066,10 @@ func f7_027eb41c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027eb464(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -9798,7 +10216,7 @@ func f7_027eb464(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				_pc = 23
 				continue
 			35:
-				_st(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) | (((((((1) << (clampi(((uVar7) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & 0xFFFF))
+				_st(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) | (((((((1) << (mini((((uVar7) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & 0xFFFF))
 				f7_027ebad8(((uVar7) & (0xFFFF)), 0)
 				f7_027eba74(uVar7)
 				piVar5 = f7_027efdc0(((puVar2) + (0x10) * 2), 1)
@@ -9841,12 +10259,13 @@ func f7_027eb63c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 			uVar1 = f7_027eb7e0(param_1)
 			puVar5 = (((((((iVar4) + (5)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (((((uVar1) >> (3))) & 0xFFFFFFFF))) & 0xFFFFFFFF)
 			uVar3 = f7_027e89d0(puVar5)
-			f7_027e89f0(puVar5, (((((((~(((((((1) << (clampi(((uVar1) & (7)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (((uVar3) & 0xFFFF)))) & (0xFF)))
+			f7_027e89f0(puVar5, (((((((~(((((((1) << (mini((((uVar1) & (7))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (((uVar3) & 0xFFFF)))) & (0xFF)))
 		uVar2 = f7_037fba10(uVar2)
 	return uVar2
 	return 0
 
 func f7_027eb6e8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -9855,7 +10274,7 @@ func f7_027eb6e8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	uVar1 = f7_027eb8b8(param_1)
 	uVar2 = uVar1
 	if (uVar2 == ((0x40) & 0xFFFFFFFF)):
-		uVar2 = ((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
+		uVar2 = ((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
 		if (uVar2 == ((0) & 0xFFFFFFFF)):
 			iVar4 = ((((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x3AC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) + (0x480425C)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 			uVar2 = f7_037fb9d4(0x1000000)
@@ -9866,7 +10285,7 @@ func f7_027eb6e8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 				uVar1 = f7_027eb7e0(param_1)
 				puVar5 = (((((((iVar4) + (5)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (((((uVar1) >> (3))) & 0xFFFFFFFF))) & 0xFFFFFFFF)
 				uVar3 = f7_027e89d0(puVar5)
-				f7_027e89f0(puVar5, ((((((uVar3) & 0xFFFF)) | (((((((1) << (clampi(((uVar1) & (7)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & (0xFF)))
+				f7_027e89f0(puVar5, ((((((uVar3) & 0xFFFF)) | (((((((1) << (mini((((uVar1) & (7))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & (0xFF)))
 			uVar2 = f7_037fba10(uVar2)
 	return uVar2
 	return 0
@@ -9924,11 +10343,13 @@ func f7_027eb85c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027eb878(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
-	return (((((((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x502)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (clampi(((param_1) & (0xFF)), 0, 63)))) & (1))) & 0xFFFFFFFF)
+	param_1 = param_1 & 0xFFFFFFFF
+	return (((((((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x502)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (mini((((param_1) & (0xFF))) & 0xFF, 63)))) & (1))) & 0xFFFFFFFF)
 	return 0
 
 func f7_027eb898(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
-	return (((((((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x504)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (clampi(((param_1) & (0xFF)), 0, 63)))) & (1))) & 0xFFFFFFFF)
+	param_1 = param_1 & 0xFFFFFFFF
+	return (((((((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x504)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (mini((((param_1) & (0xFF))) & 0xFF, 63)))) & (1))) & 0xFFFFFFFF)
 	return 0
 
 func f7_027eb8b8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
@@ -9953,7 +10374,7 @@ func f7_027eb8d4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	if (uVar3 != ((0) & 0xFFFFFFFF)):
 		iVar2 = f7_027eb7a8(param_1)
 		_st(((((((iVar2) + (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((0) & 0xFFFF))
-		_st(((((((iVar4) + (0x50E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((iVar4) + (0x50E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & ((((~(((((((1) << (clampi(((uVar3) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
+		_st(((((((iVar4) + (0x50E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((iVar4) + (0x50E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & ((((~(((((((1) << (mini((((uVar3) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
 		_st(((((((iVar4) + (0x50C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((((((_ld(((((((iVar4) + (0x50C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, true)) + ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 0x8000 & 0xFFFF) - 0x8000))
 		uVar3 = _ld(((((((iVar4) + (0x50C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
 		if (uVar3 == ((0) & 0xFFFFFFFF)):
@@ -10036,13 +10457,15 @@ func f7_027eba5c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027eba74(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
-	uVar1 = ((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x504)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) | (((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
+	uVar1 = ((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x504)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) | (((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
 	_st(((((((_ld(0x380FFF4, 4, true)) + (0x504)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((uVar1) + 0x8000 & 0xFFFF) - 0x8000))
 	return uVar1
 	return 0
 
 func f7_027eba98(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -10051,17 +10474,18 @@ func f7_027eba98(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	if (uVar3 == ((0x40) & 0xFFFFFFFF)):
 		iVar2 = _ld(0x380FFF4, 4, true)
 		uVar3 = ((((((iVar2) + (0x500)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
-		_st(((((((iVar2) + (0x504)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((iVar2) + (0x504)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & ((((~(((((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
+		_st(((((((iVar2) + (0x504)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((iVar2) + (0x504)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & ((((~(((((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
 	return uVar3
 	return 0
 
 func f7_027ebad8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var puVar1: int = 0
 	var puVar2: int = 0
 	var iVar3: int = 0
 	iVar3 = _ld(0x380FFF4, 4, true)
-	_st(((((((iVar3) + (0x502)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((((_ld(((((((iVar3) + (0x502)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & ((((~(((((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) | (((((((param_2) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & 0xFFFF))
+	_st(((((((iVar3) + (0x502)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((((_ld(((((((iVar3) + (0x502)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & ((((~(((((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) | (((((((param_2) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & 0xFFFF))
 	puVar1 = 0x48080AE
 	puVar2 = 0x48080AC
 	if (((_ld(((((((iVar3) + (0x502)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & ((((~(_ld(((((((iVar3) + (0x506)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) == 0):
@@ -10082,6 +10506,8 @@ func f7_027ebb34(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027ebb4c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var sVar2: int = 0
 	var uVar3: int = 0
@@ -10093,7 +10519,7 @@ func f7_027ebb4c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	if (param_2 < ((0x40) & 0xFFFFFFFF)):
 		f7_027eba74(param_1)
 		piVar1 = 0x380FFF4
-		_st(((((((_ld(0x380FFF4, 4, true)) + (0x506)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x506)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) | (((((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & 0xFFFF))
+		_st(((((((_ld(0x380FFF4, 4, true)) + (0x506)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x506)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) | (((((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF)))) & 0xFFFF))
 		_t1 = 1 if (_ld(((((((_ld(piVar1, 4, true)) + (0x324)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, true) == 1) else 0
 		if _t1:
 			sVar2 = (((f7_027eb7e0(param_1)) + 0x8000 & 0xFFFF) - 0x8000)
@@ -10101,7 +10527,7 @@ func f7_027ebb4c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 		if (_t1 != 0):
 			f7_027eb8d4(param_1)
 	else:
-		_st(((((((_ld(0x380FFF4, 4, true)) + (0x506)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x506)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & ((((~(((((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
+		_st(((((((_ld(0x380FFF4, 4, true)) + (0x506)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x506)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & ((((~(((((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
 		uVar4 = f7_027eb878(param_1)
 		if (uVar4 != ((0) & 0xFFFFFFFF)):
 			f7_027eba98(param_1)
@@ -10139,7 +10565,7 @@ func f7_027ebc84(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 		f7_027eb6e8(uVar3)
 	_st(((((((iVar1) + (0x16)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((((((_ld(((((((iVar1) + (0x16)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, true)) + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 0x8000 & 0xFFFF) - 0x8000))
 	f7_037fba10(uVar2)
-	uVar2 = ((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (((((1) << (clampi(((uVar3) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
+	uVar2 = ((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (((((1) << (mini((((uVar3) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
 	if (uVar2 == ((0) & 0xFFFFFFFF)):
 		uVar2 = _ld(((((((iVar1) + (0x1A)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
 		_st(((((((iVar1) + (0x18)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, _ld(((((((iVar1) + (0x1A)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false))
@@ -10147,6 +10573,8 @@ func f7_027ebc84(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ebd14(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	iVar1 = _ld(0x380FFF4, 4, true)
@@ -10159,6 +10587,7 @@ func f7_027ebd14(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027ebd78(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var psVar1: int = 0
 	var piVar2: int = 0
 	var iVar3: int = 0
@@ -10224,6 +10653,7 @@ func f7_027ebd78(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ebec0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var psVar1: int = 0
 	var piVar2: int = 0
 	var uVar3: int = 0
@@ -10361,6 +10791,7 @@ func f7_027ec298(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027ec300(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var piVar1: int = 0
 	piVar1 = f7_037f8908(((((((_ld(0x380FFF4, 4, true)) + (0x15C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 0x16)
 	if (piVar1 != ((0) & 0xFFFFFFFF)):
@@ -10374,6 +10805,7 @@ func f7_027ec300(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027ec37c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var piVar1: int = 0
 	piVar1 = f7_037f8908(((((((_ld(0x380FFF4, 4, true)) + (0x15C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 0x18)
@@ -10389,6 +10821,7 @@ func f7_027ec37c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027ec3f8(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var piVar1: int = 0
@@ -10424,6 +10857,7 @@ func f7_027ec3f8(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_027ec4e8(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var piVar1: int = 0
@@ -10459,6 +10893,7 @@ func f7_027ec4e8(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_027ec5e4(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var piVar1: int = 0
 	piVar1 = f7_037f8908(((((((_ld(0x380FFF4, 4, true)) + (0x15C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 0x18)
@@ -10474,6 +10909,7 @@ func f7_027ec5e4(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027ec660(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var piVar1: int = 0
 	piVar1 = f7_037f8908(((((((_ld(0x380FFF4, 4, true)) + (0x15C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 0x18)
@@ -10686,6 +11122,10 @@ func f7_027ec77c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027eca38(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var piVar3: int = 0
@@ -10713,6 +11153,10 @@ func f7_027eca38(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027ecb28(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var piVar3: int = 0
@@ -10741,6 +11185,10 @@ func f7_027ecb28(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027ecc20(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var piVar3: int = 0
@@ -10794,6 +11242,10 @@ func f7_027ecd34(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027ece30(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -10885,7 +11337,7 @@ func f7_027ece30(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				continue
 			14:
 				uVar3 = f7_027e89d0((((((((_ld(((((((iVar1) + (0x3F0)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true)) + (0x3A)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (_ld(((((((iVar1) + (0x3DE)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false))) & 0xFFFFFFFF))
-				bVar6 = (((1 if (uVar3 == 0) else 0)) & 0xFF)
+				bVar6 = (((1 if (uVar3 == ((0) & 0xFFFFFFFF)) else 0)) & 0xFF)
 				_pc = 16 if (bVar6 != 0) else 17
 				continue
 			15:
@@ -11111,6 +11563,8 @@ func f7_027ed104(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 func f7_027ed2a8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var sVar1: int = 0
 	var piVar2: int = 0
 	var iVar3: int = 0
@@ -11195,6 +11649,8 @@ func f7_027ed3b4(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 func f7_027ed47c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var extraout_r1: int = 0
@@ -11236,6 +11692,8 @@ func f7_027ed47c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 func f7_027ed55c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var piVar2: int = 0
 	var uVar3: int = 0
@@ -11277,6 +11735,8 @@ func f7_027ed55c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 func f7_027ed698(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var extraout_r1: int = 0
@@ -11497,6 +11957,7 @@ func f7_027edb14(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027edb54(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var uVar1: int = 0
 	var puVar2: int = 0
@@ -11535,7 +11996,7 @@ func f7_027edb54(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 					puVar7 = (((((((((puVar7) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 					uVar5 = (((uVar5) + (1)) & 0xFFFFFFFF)
 		lVar8 = f7_038072ec(((((_ld(((((((param_2) + (6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), 2)
-		iVar4 = (((((lVar8) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+		iVar4 = (((((lVar8) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 		_st(((((((param_2) + (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((((((((lVar8) + 0x8000 & 0xFFFF) - 0x8000)) + (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 0x8000 & 0xFFFF) - 0x8000))
 		uVar1 = ((0) & 0xFFFFFFFF)
 	else:
@@ -11860,6 +12321,8 @@ func f7_027eebe8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027ef0e0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	uVar1 = _ld((((((((((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0xE)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
@@ -11874,6 +12337,8 @@ func f7_027ef0e0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 func f7_027ef118(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var extraout_r1: int = 0
 	_st(((((((param_2) + (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((1) & 0xFFFF))
 	if (((_ld(((((((param_1) + (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (1)) != 0):
@@ -11887,7 +12352,10 @@ func f7_027ef118(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027ef164(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var extraout_r1: int = 0
 	_st(((((((param_2) + (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((1) & 0xFFFF))
 	_st(((param_1) + (3) * 4), 2, (((0xFFFF) + 0x8000 & 0xFFFF) - 0x8000))
@@ -12102,6 +12570,10 @@ func f7_027ef69c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027ef820(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var sVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -12165,6 +12637,7 @@ func f7_027ef820(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027efa04(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var iVar3: int = 0
@@ -12201,6 +12674,7 @@ func f7_027efa04(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027efb28(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	f7_027e89f0(param_1, 3)
 	f7_027e89f0((((((((((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1)
 	f7_027e89f0(((param_1) + (1) * 2), ((_ld(((((((_ld(0x380FFF4, 4, true)) + (0x392)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF)))
@@ -12208,6 +12682,7 @@ func f7_027efb28(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027efb70(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var iVar3: int = 0
@@ -12219,7 +12694,7 @@ func f7_027efb70(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	iVar5 = 2
 	uVar4 = ((0) & 0xFFFFFFFF)
 	while true:
-		uVar1 = ((((((1) << (clampi(((uVar4) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
+		uVar1 = ((((((1) << (mini((((uVar4) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 		if (((_ld(((((((iVar3) + (0x37A)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (uVar1)) != ((0) & 0xFFFFFFFF)):
 			if (((_ld(((((((iVar3) + (0x378)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (uVar1)) == ((0) & 0xFFFFFFFF)):
 				f7_027e89f0((((((((((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (iVar5)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), ((_ld((((iVar2) + ((((uVar4) * (2)) & 0xFFFFFFFF))) & 0xFFFFFFFF), 2, false)) & (0xFF)))
@@ -12234,6 +12709,7 @@ func f7_027efb70(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027efc28(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var iVar3: int = 0
@@ -12256,6 +12732,8 @@ func f7_027efc28(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027efc9c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var iVar2: int = 0
 	var _t1: int = 0
@@ -12275,6 +12753,7 @@ func f7_027efc9c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_027efd10(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe204(0, param_1, 0x2C)
 	uVar1 = f7_027e91c4()
@@ -12301,6 +12780,7 @@ func f7_027efd6c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027efdc0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var piVar1: int = 0
 	var piVar2: int = 0
@@ -12320,6 +12800,8 @@ func f7_027efdc0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027efe44(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var piVar2: int = 0
 	piVar1 = f7_037f8908(((((((_ld(0x380FFF4, 4, true)) + (0x15C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), (((param_2) + (0x13A)) & 0xFFFFFFFF))
@@ -12341,6 +12823,7 @@ func f7_027efe44(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027efef8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var piVar2: int = 0
 	var iVar3: int = 0
@@ -12369,6 +12852,7 @@ func f7_027efef8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027effc8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var sVar1: int = 0
 	var piVar2: int = 0
 	var iVar3: int = 0
@@ -12394,6 +12878,7 @@ func f7_027effc8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 func f7_027f0058(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -12450,6 +12935,7 @@ func f7_027f0058(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 func f7_027f01c4(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -12507,6 +12993,7 @@ func f7_027f01c4(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_027f033c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var piVar2: int = 0
 	var iVar3: int = 0
@@ -12532,6 +13019,7 @@ func f7_027f033c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f03f4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var piVar2: int = 0
 	var iVar3: int = 0
@@ -12556,6 +13044,7 @@ func f7_027f03f4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f04a0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFFFF)
 	var piVar1: int = 0
 	var piVar2: int = 0
@@ -12764,6 +13253,9 @@ func f7_027f0aac(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_027f0b20(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var extraout_r1: int = 0
 	f7_027f0aac(param_1)
@@ -12827,6 +13319,7 @@ func f7_027f0bd8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027f0cc0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -12855,6 +13348,7 @@ func f7_027f0cc0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f0d64(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var uVar2: int = 0
 	var piVar3: int = 0
@@ -12947,6 +13441,10 @@ func f7_027f0f74(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027f1024(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	iVar1 = _ld(0x380FFF4, 4, true)
@@ -12973,6 +13471,7 @@ func f7_027f107c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027f10f4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	iVar1 = _ld(0x380FFF4, 4, true)
 	if (((_ld(((((((_ld(((param_1) + (4) * 2), 4, true)) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF)) == 0):
@@ -12985,7 +13484,10 @@ func f7_027f10f4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f1140(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var piVar2: int = 0
 	var extraout_r1: int = 0
@@ -13025,7 +13527,10 @@ func f7_027f1140(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027f12cc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -13409,7 +13914,7 @@ func f7_027f12cc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 			103:
 				uVar1 = _ld(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
 				param_3 = uVar1
-				_st(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((uVar1) & ((((~(((((((1) << (clampi(((uVar5) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
+				_st(((((((_ld(0x380FFF4, 4, true)) + (0x508)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((uVar1) & ((((~(((((((1) << (mini((((uVar5) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
 				f7_027eb41c(uVar5)
 				_pc = 104
 				continue
@@ -13437,6 +13942,8 @@ func f7_027f12cc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 func f7_027f17ac(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var iVar3: int = 0
@@ -13537,6 +14044,9 @@ func f7_027f193c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_027f1a88(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var sVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -13724,6 +14234,8 @@ func f7_027f1cd0(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027f1d48(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var piVar2: int = 0
 	var iVar3: int = 0
@@ -13885,6 +14397,8 @@ func f7_027f1d48(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027f1f88(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -14118,6 +14632,10 @@ func f7_027f237c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027f23f0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var sVar1: int = 0
 	var sVar2: int = 0
 	var sVar3: int = 0
@@ -14528,6 +15046,7 @@ func f7_027f23f0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027f2734(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var bVar2: int = 0
 	var iVar3: int = 0
@@ -14667,6 +15186,9 @@ func f7_027f2acc(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 
 func f7_027f2ad0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -14728,6 +15250,9 @@ func f7_027f2b38(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_027f2bf4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -14799,7 +15324,7 @@ func f7_027f2bf4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				piVar1 = ((((((iVar5) * (0x10000)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 				uVar11 = ((iVar5) & 0xFFFF)
 				uVar8 = _ld(((((((param_1) + (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
-				bVar12 = (((1 if (uVar8 == 0) else 0)) & 0xFF)
+				bVar12 = (((1 if (uVar8 == ((0) & 0xFFFFFFFF)) else 0)) & 0xFF)
 				_pc = 8 if (bVar12 != 0) else 10
 				continue
 			7:
@@ -15170,6 +15695,7 @@ func f7_027f2bf4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027f3114(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -15198,7 +15724,7 @@ func f7_027f3114(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 				break
 			iVar4 = (((f7_027e92ec(psVar8, ((((((param_1) + (0x24)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 			if (iVar4 != 0):
-				uVar3 = ((((_ld(((((((iVar11) + (6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) | (((((1) << (clampi(((uVar3) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
+				uVar3 = ((((_ld(((((((iVar11) + (6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) | (((((1) << (mini((((uVar3) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
 				_st(((((((iVar11) + (6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((uVar3) + 0x8000 & 0xFFFF) - 0x8000))
 				_t1 = uVar3
 				_sp = _fp
@@ -15317,6 +15843,9 @@ func f7_027f3114(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_027f350c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var extraout_r1: int = 0
 	var uVar2: int = 0
@@ -15400,6 +15929,9 @@ func f7_027f35c8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_027f36f4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var sVar3: int = 0
@@ -15521,6 +16053,9 @@ func f7_027f3890(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_027f39b4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var sVar3: int = 0
@@ -15606,6 +16141,9 @@ func f7_027f39b4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_027f3b80(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var sVar2: int = 0
 	var iVar3: int = 0
@@ -15910,10 +16448,10 @@ func f7_027f3c70(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 				_t5 = (((in_stack_ffffff9e) & 0xFFFF) << 48 | ((_t4) & 0xFFFFFFFFFFFF))
 				uVar10 = f7_038070e4(_ld(((((((param_1) + (0x2C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 8, false), _t5)
 				lVar2 = ((uVar11) * (0x400)) * ((((uVar10) + (1)) & (0xFFFFFFFF)))
-				iVar7 = (((((((((((((((uVar10) + (1)) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * (uVar3)) & 0xFFFFFFFF)) + ((((((lVar2) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+				iVar7 = (((((((((((((((uVar10) + (1)) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * (uVar3)) & 0xFFFFFFFF)) + ((((((lVar2) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 				_st(0x48080F6, 2, (((((((((iVar7) & 0xFFFFFFFF)) >> (0x10))) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
 				_st(0x48080F4, 2, (((((iVar7) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
-				_st(0x48080F2, 2, (((((((lVar2) >> (0x10))) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
+				_st(0x48080F2, 2, (((((((lVar2) >> 16 & 0xFFFFFFFFFFFF)) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
 				_st(0x48080F0, 2, ((((((lVar2) & 0xFFFF)) | (1))) & 0xFFFF))
 				_pc = 48 if ((_ld(((((((iVar8) + (0x324)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, true) == 2) and (_ld(((((((iVar8) + (0x332)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, true) != 0)) else 49
 				continue
@@ -15998,7 +16536,7 @@ func f7_027f3c70(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 				if _t9:
 					uVar6 = (((uVar6) + ((((uVar3) * ((((-(8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) & 0xFFFFFFFF))) & 0xFFFFFFFF)
 					uVar3 = f7_027e89d0((((((((_ld((_fp + 48), 4, true)) + (5)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (((uVar6) >> (3)))) & 0xFFFFFFFF))
-					_t9 = 1 if (((((((1) << (clampi(((uVar6) & (7)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (uVar3)) != ((0) & 0xFFFFFFFF)) else 0
+					_t9 = 1 if (((((((1) << (mini((((uVar6) & (7))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (uVar3)) != ((0) & 0xFFFFFFFF)) else 0
 				_pc = 64 if (_t9 != 0) else 65
 				continue
 			64:
@@ -16076,6 +16614,9 @@ func f7_027f434c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_027f4430(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var sVar3: int = 0
@@ -16188,7 +16729,7 @@ func f7_027f4430(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				f7_027ebad8(((piVar6) & (0xFFFF)), (((((_ld(((((((param_1) + (0x14)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) << (0x13)) & 0xFFFFFFFF)) >> (0x1F)))
 				f7_027eb9f0((((piVar6) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
 				uVar2 = f7_027eb7e0((((piVar6) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
-				uVar1 = ((((((1) << (clampi(((uVar2) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
+				uVar1 = ((((((1) << (mini((((uVar2) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 				uVar9 = ((uVar1) & (0xFFFF))
 				piVar7 = ((uVar9) & (_ld(((((((iVar8) + (0x49A)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)))
 				_t5 = 1 if (piVar7 == ((0) & 0xFFFFFFFF)) else 0
@@ -16277,7 +16818,7 @@ func f7_027f4620(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 		if (_t1 != 0):
 			uVar2 = ((1) & 0xFFFFFFFF)
 		else:
-			if (((((((((1) << (clampi(((_ld(((((((iVar1) + (0x382)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFFF))) & (_ld(((((((param_1) + (0x2E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false))) == ((0) & 0xFFFFFFFF)):
+			if (((((((((1) << (mini((((_ld(((((((iVar1) + (0x382)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFFF))) & (_ld(((((((param_1) + (0x2E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false))) == ((0) & 0xFFFFFFFF)):
 				_st(((((((iVar1) + (0x4B6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((0) & 0xFFFF))
 			else:
 				_st(((((((iVar1) + (0x4B6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((0x2000) & 0xFFFF))
@@ -16305,6 +16846,10 @@ func f7_027f4620(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f47ac(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var sVar2: int = 0
 	var iVar3: int = 0
@@ -16674,6 +17219,9 @@ func f7_027f4b38(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_027f4c94(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var uVar2: int = 0
 	var piVar3: int = 0
@@ -16710,7 +17258,9 @@ func f7_027f4c94(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_027f4d88(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_03804564(_ld(((((((_ld(0x380FFF4, 4, true)) + (0x2E8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true), param_2, param_3)
 	f7_027f4e38()
@@ -16722,6 +17272,7 @@ func f7_027f4d88(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 func f7_027f4dd8(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	if (_ld(((((((_ld(0x380FFF4, 4, true)) + (0x2EC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true) != 0):
@@ -16757,6 +17308,7 @@ func f7_027f4e38(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027f4e78(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -16920,6 +17472,10 @@ func f7_027f4f88(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f5264(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -17151,6 +17707,7 @@ func f7_027f5430(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027f5470(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var puVar2: int = 0
 	while true:
@@ -17224,6 +17781,7 @@ func f7_027f558c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027f55cc(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	while true:
 		pass
 		if not (((_ld(0x40001C0, 2, false)) & (0x80)) != 0):
@@ -17254,6 +17812,7 @@ func f7_027f55cc(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f5690(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	while true:
 		pass
 		if not (((_ld(0x40001C0, 2, false)) & (0x80)) != 0):
@@ -17284,6 +17843,8 @@ func f7_027f5690(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f5754(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var puVar1: int = 0
 	var puVar2: int = 0
@@ -17346,6 +17907,8 @@ func f7_027f5754(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_027f5880(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var puVar1: int = 0
 	var puVar2: int = 0
@@ -17408,6 +17971,7 @@ func f7_027f5880(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_027f59ac(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var puVar1: int = 0
@@ -17476,6 +18040,7 @@ func f7_027f59ac(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_027f5ae8(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var puVar1: int = 0
@@ -17540,6 +18105,7 @@ func f7_027f5ae8(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_027f5c08(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	while true:
 		pass
 		if not (((_ld(0x40001C0, 2, false)) & (0x80)) != 0):
@@ -17589,6 +18155,7 @@ func f7_027f5cbc(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027f5cfc(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var iVar3: int = 0
@@ -17599,19 +18166,20 @@ func f7_027f5cfc(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 			uVar1 = ((0) & 0xFFFFFFFF)
 			iVar2 = 1
 			while true:
-				iVar3 = (((((((((iVar2) * (((((param_1) >> (clampi((((((uVar1) & (0x3F))) << (2)) & 0xFFFFFFFF), 0, 63)))) & (0xF)))) & 0xFFFFFFFF)) + (iVar3)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+				iVar3 = (((((((((iVar2) * (((((param_1) >> (mini(((((((uVar1) & (0x3F))) << (2)) & 0xFFFFFFFF)) & 0xFF, 63)))) & (0xF)))) & 0xFFFFFFFF)) + (iVar3)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 				uVar1 = (((uVar1) + (1)) & 0xFFFFFFFF)
 				iVar2 = ((((iVar2) * (0xA)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 				if not ((((uVar1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 8):
 					break
 			return iVar3
-		if (((9) & 0xFFFFFFFF) < ((((param_1) >> (clampi((((((uVar1) & (0x3F))) << (2)) & 0xFFFFFFFF), 0, 63)))) & (0xF))):
+		if (((9) & 0xFFFFFFFF) < ((((param_1) >> (mini(((((((uVar1) & (0x3F))) << (2)) & 0xFFFFFFFF)) & 0xFF, 63)))) & (0xF))):
 			break
 		uVar1 = (((uVar1) + (1)) & 0xFFFFFFFF)
 	return 0
 	return 0
 
 func f7_027f5d74(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var uVar1: int = 0
@@ -17624,7 +18192,7 @@ func f7_027f5d74(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	uVar2 = f7_038074f8(param_1, 0x64)
 	uVar3 = f7_038074f8(((((((((param_2) * (0xD)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), 5)
 	uVar1 = f7_038074f8(((((((((((param_3) + ((((uVar1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (((((((param_1) + (((param_1) >> (2)))) & 0xFFFFFFFF)) - ((((uVar2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + ((((uVar3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) & 0xFFFFFFFF), 7)
-	return (((((((uVar1) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
+	return (((((((uVar1) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 	return 0
 
 func f7_027f5df0(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
@@ -18229,6 +18797,8 @@ func f7_027f5fa0(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027f645c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	while true:
 		iVar1 = (((f7_037fe5a8(5, (((((((((((((param_1) & (0x7F))) << (8)) & 0xFFFFFFFF)) | (0x8000))) & 0xFFFFFFFF)) | (((param_2) & (0xFF))))) & 0xFFFFFFFF), 0)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
@@ -18238,6 +18808,8 @@ func f7_027f645c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027f649c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var uVar1: int = 0
 	var puVar2: int = 0
@@ -18630,6 +19202,7 @@ func f7_027f649c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_027f65d8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var psVar1: int = 0
 	var extraout_r1: int = 0
 	var uVar2: int = 0
@@ -18660,6 +19233,9 @@ func f7_027f65d8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f66cc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	param_4 = (((param_4) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var uVar1: int = 0
 	f7_027f6ecc()
@@ -18674,6 +19250,7 @@ func f7_027f66cc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_027f6730(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -19009,6 +19586,7 @@ func f7_027f6730(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6848(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var _t1: int = 0
 	var _pc: int = 0
@@ -19328,6 +19906,7 @@ func f7_027f6848(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6970(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe7bc(0x8000)
 	uVar1 = f7_027f66cc(6, 0x70, param_1, 1)
@@ -19335,6 +19914,7 @@ func f7_027f6970(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f699c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe7bc(0x8000)
 	uVar1 = f7_027f66cc(0x86, 0x70, param_1, 1)
@@ -19342,6 +19922,7 @@ func f7_027f699c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f69c8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe7bc(0x8000)
 	uVar1 = f7_027f66cc(6, 0x30, param_1, 1)
@@ -19349,6 +19930,7 @@ func f7_027f69c8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f69f4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe7bc(0x8000)
 	uVar1 = f7_027f66cc(0x86, 0x30, param_1, 1)
@@ -19356,6 +19938,7 @@ func f7_027f69f4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6a20(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe7bc(0x8000)
 	uVar1 = f7_027f66cc(6, 0x40, param_1, 1)
@@ -19363,6 +19946,7 @@ func f7_027f6a20(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6a4c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe7bc(0x8000)
 	uVar1 = f7_027f66cc(0x86, 0x40, param_1, 1)
@@ -19370,6 +19954,7 @@ func f7_027f6a4c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6a78(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe7bc(0x8000)
 	uVar1 = f7_027f66cc(6, 0, param_1, 1)
@@ -19377,6 +19962,7 @@ func f7_027f6a78(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6aa4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe7bc(0x8000)
 	uVar1 = f7_027f66cc(0x86, 0, param_1, 1)
@@ -19384,6 +19970,7 @@ func f7_027f6aa4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6ad0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var _t1: int = 0
 	var _fp: int = _sp
@@ -19399,6 +19986,7 @@ func f7_027f6ad0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6b1c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var _t1: int = 0
 	var _fp: int = _sp
@@ -19414,6 +20002,7 @@ func f7_027f6b1c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6b68(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var _t1: int = 0
 	var _fp: int = _sp
@@ -19429,6 +20018,7 @@ func f7_027f6b68(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6bb8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var _t1: int = 0
 	var _fp: int = _sp
@@ -19444,6 +20034,7 @@ func f7_027f6bb8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6c08(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var _t1: int = 0
 	var _fp: int = _sp
@@ -19459,6 +20050,7 @@ func f7_027f6c08(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6c5c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var _t1: int = 0
 	var _fp: int = _sp
@@ -19474,6 +20066,7 @@ func f7_027f6c5c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6cb0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe7bc(0x8000)
 	uVar1 = f7_027f66cc(6, 0x60, param_1, 3)
@@ -19481,6 +20074,7 @@ func f7_027f6cb0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6cdc(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe7bc(0x8000)
 	uVar1 = f7_027f66cc(0x86, 0x60, param_1, 3)
@@ -19488,6 +20082,7 @@ func f7_027f6cdc(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6d08(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe7bc(0x8000)
 	uVar1 = f7_027f66cc(0x86, 0x20, param_1, 4)
@@ -19495,6 +20090,7 @@ func f7_027f6d08(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6d34(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe7bc(0x8000)
 	uVar1 = f7_027f66cc(6, 0x20, param_1, 7)
@@ -19502,6 +20098,7 @@ func f7_027f6d34(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_027f6d60(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fe7bc(0x8000)
 	uVar1 = f7_027f66cc(0x86, 0x20, param_1, 7)
@@ -19592,6 +20189,8 @@ func f7_027f6f0c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_027f6f40(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var iVar3: int = 0
@@ -19603,7 +20202,7 @@ func f7_027f6f40(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 			iVar3 = ((((iVar3) + ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 			if not (iVar3 != 0):
 				break
-		uVar1 = ((((((((((uVar1) & (0xFFFFFFFC))) | ((((1 if (((((((((param_1) | (param_2))) & 0xFFFFFFFF)) >> (clampi(((uVar2) & (0xFF)), 0, 63)))) & (1)) != 0) else 0)) & 0xFFFFFFFF)))) & 0xFFFFFFFF)) | (2))) & 0xFFFFFFFF)
+		uVar1 = ((((((((((uVar1) & (0xFFFFFFFC))) | ((((1 if (((((((((param_1) | (param_2))) & 0xFFFFFFFF)) >> (mini((((uVar2) & (0xFF))) & 0xFF, 63)))) & (1)) != ((0) & 0xFFFFFFFF)) else 0)) & 0xFFFFFFFF)))) & 0xFFFFFFFF)) | (2))) & 0xFFFFFFFF)
 		_st(0x4000138, 2, (((((uVar1) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
 		iVar3 = 9
 		while true:
@@ -19617,6 +20216,7 @@ func f7_027f6f40(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027f6fb0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var uVar1: int = 0
 	var uVar2: int = 0
@@ -19634,7 +20234,7 @@ func f7_027f6fb0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 				iVar3 = ((((iVar3) + ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 				if not (iVar3 != 0):
 					break
-			_st(0x4000138, 2, ((((((((_ld(0x4000138, 2, false)) & (0xFFFC))) | ((((1 if (((((uVar1) >> (clampi(((uVar2) & (0xFF)), 0, 63)))) & (1)) != 0) else 0)) & 0xFFFF)))) | (2))) & 0xFFFF))
+			_st(0x4000138, 2, ((((((((_ld(0x4000138, 2, false)) & (0xFFFC))) | ((((1 if (((((uVar1) >> (mini((((uVar2) & (0xFF))) & 0xFF, 63)))) & (1)) != 0) else 0)) & 0xFFFF)))) | (2))) & 0xFFFF))
 			iVar3 = 9
 			while true:
 				iVar3 = ((((iVar3) + ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
@@ -19651,6 +20251,7 @@ func f7_027f6fb0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_027f7040(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var iVar1: int = 0
 	var iVar2: int = 0
@@ -19693,6 +20294,9 @@ func f7_037f8000(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 
 func f7_037f802c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -19712,7 +20316,7 @@ func f7_037f802c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 			uVar3 = f7_03804164(uVar5, (((param_1) + ((((uVar2) * (0x100)) & 0xFFFFFFFF))) & 0xFFFFFFFF), 0x70, param_4)
 			iVar1 = ((((((param_1) + ((((uVar2) * (0x100)) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 			if ((uVar3 == _ld(((((((iVar1) + (0x72)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) and (_ld(((((((iVar1) + (0x70)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false) < 0x80)):
-				uVar4 = ((((uVar4) | (((((1) << (clampi(((uVar2) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
+				uVar4 = ((((uVar4) | (((((1) << (mini((((uVar2) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
 			uVar2 = (((((uVar2) + (1)) & 0xFFFFFFFF)) & (0xFFFF))
 			if not (uVar2 < ((2) & 0xFFFFFFFF)):
 				break
@@ -19728,10 +20332,10 @@ func f7_037f802c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				param_4 = p1
 				_t1 = 1 if (uVar3 == _ld((((p1) + (0xFE)) & 0xFFFFFFFF), 2, false)) else 0
 			if (_t1 != 0):
-				if (((((((1) << (clampi(_ld((((p1) + (0x75)) & 0xFFFFFFFF), 1, false), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (_ld((((p1) + (0x76)) & 0xFFFFFFFF), 2, false))) != ((0) & 0xFFFFFFFF)):
+				if (((((((1) << (mini((_ld((((p1) + (0x75)) & 0xFFFFFFFF), 1, false)) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (_ld((((p1) + (0x76)) & 0xFFFFFFFF), 2, false))) != ((0) & 0xFFFFFFFF)):
 					if (((uVar2) & (_ld((((p1) + (0x76)) & 0xFFFFFFFF), 2, false))) != ((0) & 0xFFFFFFFF)):
 						_st((((p1) + (0x64)) & 0xFFFFFFFF), 2, ((((((_ld((((p1) + (0x64)) & 0xFFFFFFFF), 2, false)) & (0xFFF8))) | (((_ld((((p1) + (0x75)) & 0xFFFFFFFF), 1, false)) & (7))))) & 0xFFFF))
-					uVar4 = ((((uVar4) | (((((1) << (clampi(((uVar5) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
+					uVar4 = ((((uVar4) | (((((1) << (mini((((uVar5) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
 			uVar5 = (((((uVar5) + (1)) & 0xFFFFFFFF)) & (0xFFFF))
 			if not (uVar5 < ((2) & 0xFFFFFFFF)):
 				break
@@ -19747,6 +20351,10 @@ func f7_037f802c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037f81b8(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	p0 = p0 & 0xFFFFFFFF
+	p1 = p1 & 0xFFFFFFFF
+	p2 = p2 & 0xFFFFFFFF
+	p3 = p3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = f7_03804164(p0, p1, p2, p3)
 	return uVar1
@@ -19860,6 +20468,10 @@ func f7_037f83c0(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037f846c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var sVar1: int = 0
 	var iVar2: int = 0
 	var p0: int = 0
@@ -19898,6 +20510,10 @@ func f7_037f846c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037f8524(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	p0 = p0 & 0xFFFFFFFF
+	p1 = p1 & 0xFFFFFFFF
+	p2 = p2 & 0xFFFFFFFF
+	p3 = p3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = f7_03804132(p0, p1, p2, p3)
 	return uVar1
@@ -20026,6 +20642,7 @@ func f7_037f8728(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037f876c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var _t1: int = 0
 	if (_ld(param_1, 4, false) != ((0) & 0xFFFFFFFF)):
 		f7_037f87ac(((((((_ld(0x380FFF4, 4, true)) + (0x1D4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), _ld(param_1, 4, false))
@@ -20035,6 +20652,8 @@ func f7_037f876c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037f87ac(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	uVar1 = f7_037fb9d4(0x1000000)
@@ -20055,6 +20674,8 @@ func f7_037f87ac(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037f8824(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	if (_ld((((((((((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0xA)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false) == 0xBF1D):
@@ -20086,6 +20707,7 @@ func f7_037f8824(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037f8908(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var iVar1: int = 0
 	var iVar2: int = 0
@@ -20114,6 +20736,8 @@ func f7_037f8908(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037f89b0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var iVar2: int = 0
 	var a2: int = 0
@@ -20135,6 +20759,9 @@ func f7_037f89b0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037f8a34(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	if (_ld((((((((((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0xA)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false) == 0xBF1D):
@@ -20149,6 +20776,8 @@ func f7_037f8a34(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037f8aa8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var iVar3: int = 0
@@ -20445,6 +21074,8 @@ func f7_037f8b44(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037f8e54(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	iVar1 = _ld(0x380FFF4, 4, true)
 	if (_ld(((((((iVar1) + (0x1D0)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, true) == 0):
@@ -20534,10 +21165,10 @@ func f7_037f8ee4(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 			_t5 = CONCAT44(unaff_r4, in_stack_ffffffe8)
 			uVar11 = f7_038070e4(_t4, _t5)
 			lVar2 = ((uVar1) * (0x400)) * ((((uVar11) + (1)) & (0xFFFFFFFF)))
-			iVar7 = ((((((((((((((((((uVar11) + (1)) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * (uVar1)) & 0xFFFFFFFF)) * (0x400)) & 0xFFFFFFFF)) + ((((((lVar2) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+			iVar7 = ((((((((((((((((((uVar11) + (1)) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * (uVar1)) & 0xFFFFFFFF)) * (0x400)) & 0xFFFFFFFF)) + ((((((lVar2) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 			_st(0x48080F6, 2, (((((((((iVar7) & 0xFFFFFFFF)) >> (0x10))) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
 			_st(0x48080F4, 2, (((((iVar7) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
-			_st(0x48080F2, 2, (((((((lVar2) >> (0x10))) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
+			_st(0x48080F2, 2, (((((((lVar2) >> 16 & 0xFFFFFFFFFFFF)) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
 			_st(0x48080F0, 2, ((((((lVar2) & 0xFFFF)) | (1))) & 0xFFFF))
 			_st(0x48080E8, 2, ((1) & 0xFFFF))
 			_st(0x48080EA, 2, ((1) & 0xFFFF))
@@ -20622,6 +21253,7 @@ func f7_037f93a8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037f9460(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	iVar1 = _ld(0x380FFF4, 4, true)
@@ -21291,7 +21923,7 @@ func f7_037fa55c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 					break
 				if (0x70 < ((((_ld(0x48080F8, 2, true)) - (sVar1))) & 0xFFFF)):
 					return puVar6
-			uVar5 = ((_ld(puVar6, 2, false)) & (((((1) << (clampi(((_ld(0x4808028, 2, false)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
+			uVar5 = ((_ld(puVar6, 2, false)) & (((((1) << (mini((((_ld(0x4808028, 2, false)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
 			if (uVar5 != ((0) & 0xFFFFFFFF)):
 				return uVar5
 			_st(((((((iVar4) + (0x4A4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, _ld(0x4808098, 2, false))
@@ -21369,6 +22001,7 @@ func f7_037fa894(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037fa900(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	if (0x4805F60 <= param_1):
 		param_1 = (((param_1) - (_ld(((((((_ld(0x380FFF4, 4, true)) + (0x3B2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false))) & 0xFFFFFFFF)
 	return param_1
@@ -21524,6 +22157,10 @@ func f7_037fa9c0(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037fabc0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var piVar2: int = 0
 	var iVar3: int = 0
@@ -21887,6 +22524,10 @@ func f7_037fabc0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037faf7c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -21914,6 +22555,10 @@ func f7_037faf7c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037fb060(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -22124,7 +22769,7 @@ func f7_037fb6c0(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	if (uVar2 != ((0) & 0xFFFFFFFF)):
 		uVar1 = ((0) & 0xFFFFFFFF)
 		while true:
-			_st(0x4000214, 4, ((uVar2) & (((((1) << (clampi(((uVar1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))))
+			_st(0x4000214, 4, ((uVar2) & (((((1) << (mini((((uVar1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))))
 			if not (_ld(0x4000214, 4, false) == ((0) & 0xFFFFFFFF)):
 				break
 			pass
@@ -22165,6 +22810,7 @@ func f7_037fb99c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037fb9a0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -22178,6 +22824,7 @@ func f7_037fb9a0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037fb9d4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -22191,6 +22838,7 @@ func f7_037fb9d4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037fba10(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -22204,6 +22852,7 @@ func f7_037fba10(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037fba48(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -22218,18 +22867,22 @@ func f7_037fba48(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_037fba7c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var iVar2: int = 0
 	iVar2 = ((((param_1) * (0xC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	_st(((((((0x3807E08) + (iVar2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, param_2)
 	_st(((((((0x3807E10) + (iVar2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, param_3)
-	f7_037fba10(((((1) << (clampi((((((param_1) + (3)) & 0xFFFFFFFF)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
+	f7_037fba10(((((1) << (mini(((((((param_1) + (3)) & 0xFFFFFFFF)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
 	iVar1 = 0x3807E0C
 	_st(((((((0x3807E0C) + (iVar2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, ((1) & 0xFFFFFFFF))
 	return iVar1
 	return 0
 
 func f7_037fbac8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var puVar2: int = 0
 	var iVar3: int = 0
@@ -22271,6 +22924,7 @@ func f7_037fbb70(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037fbb90(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = f7_037fbca4(param_1)
 	return uVar1
@@ -22311,7 +22965,7 @@ func f7_037fbb9c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	else:
 		iVar2 = 0x80
 		puVar4 = 0x27FFFB8
-	_st(puVar4, 4, ((_ld(puVar4, 4, false)) & (((~(((0x80000000) >> (clampi(((uVar3) & (0xFF)), 0, 63))))) & 0xFFFFFFFF))))
+	_st(puVar4, 4, ((_ld(puVar4, 4, false)) & (((~(((0x80000000) >> (mini((((uVar3) & (0xFF))) & 0xFF, 63))))) & 0xFFFFFFFF))))
 	return ((((((iVar2) + (uVar3)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	return 0
 
@@ -22325,11 +22979,15 @@ func f7_037fbc34(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	else:
 		uVar2 = ((((((param_1) - (0xA0)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 		puVar1 = ((0x27FFFB8) + (1) * 4)
-	_st(puVar1, 4, ((((_ld(puVar1, 4, false)) | (((0x80000000) >> (clampi(((uVar2) & (0xFF)), 0, 63)))))) & 0xFFFFFFFF))
+	_st(puVar1, 4, ((((_ld(puVar1, 4, false)) | (((0x80000000) >> (mini((((uVar2) & (0xFF))) & 0xFF, 63)))))) & 0xFFFFFFFF))
 	return uVar2
 	return 0
 
 func f7_037fbc64(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = f7_037fdfc0(0x1000, param_2, param_3, param_4)
 	return uVar1
@@ -22346,24 +23004,31 @@ func f7_037fbc7c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037fbc84(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	iVar1 = f7_037fbce4(param_1, 0x27FFFE8, 0x37FBC80, 1)
 	return iVar1
 	return 0
 
 func f7_037fbca4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = f7_037fbd68(param_1, 0x27FFFE8, 0x37FBC7C, 1)
 	return uVar1
 	return 0
 
 func f7_037fbcc4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = ((f7_037fbdf4(param_1, 0x27FFFE8, 0x37FBC80, 1)) & 0xFFFFFFFF)
 	return uVar1
 	return 0
 
 func f7_037fbce4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var a1: int = 0
 	var puVar2: int = 0
@@ -22387,6 +23052,10 @@ func f7_037fbce4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037fbd68(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var a1: int = 0
 	var puVar2: int = 0
@@ -22397,10 +23066,10 @@ func f7_037fbd68(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 		uVar3 = param_4
 		if (param_4 == ((0) & 0xFFFFFFFF)):
 			lVar4 = f7_037fdf5c()
-			a1 = ((((lVar4) >> (0x20))) & 0xFFFFFFFF)
+			a1 = ((((lVar4) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF)
 		else:
 			lVar4 = f7_037fdf88()
-			a1 = ((((lVar4) >> (0x20))) & 0xFFFFFFFF)
+			a1 = ((((lVar4) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF)
 		_st(((param_2) + (1) * 4), 2, ((0) & 0xFFFF))
 		if (param_3 != ((0) & 0xFFFFFFFF)):
 			_icall(param_3, 0, a1, puVar2, uVar3)
@@ -22416,6 +23085,10 @@ func f7_037fbd68(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037fbdf4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var extraout_r1: int = 0
 	var puVar2: int = 0
@@ -22431,6 +23104,10 @@ func f7_037fbdf4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037fbe3c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var piVar3: int = 0
@@ -22486,6 +23163,7 @@ func f7_037fbef0(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037fbf28(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fdf5c()
 	uVar1 = _ld(((((((0x3807E58) + (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)
@@ -22522,6 +23200,8 @@ func f7_037fbf78(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 func f7_037fc004(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var extraout_r1: int = 0
 	var iVar2: int = 0
@@ -22568,16 +23248,20 @@ func f7_037fc194(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 
 func f7_037fc1c0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var lVar2: int = 0
 	lVar2 = f7_037fdf5c()
 	_st(((((((param_1) + (0x48)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, ((1) & 0xFFFFFFFF))
-	f7_037fc0b4(1, (((((lVar2) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), param_3, param_4)
+	f7_037fc0b4(1, (((((lVar2) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), param_3, param_4)
 	uVar1 = f7_037fdf70()
 	return uVar1
 	return 0
 
 func f7_037fc1f4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -22588,7 +23272,7 @@ func f7_037fc1f4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 		while true:
 			if not (iVar2 != 0):
 				break
-			if (((uVar3) & (((((1) << (clampi(((_ld(((((((iVar2) + (0x50)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) != ((0) & 0xFFFFFFFF)):
+			if (((uVar3) & (((((1) << (mini((((_ld(((((((iVar2) + (0x50)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) != ((0) & 0xFFFFFFFF)):
 				_st(((((((iVar2) + (0x48)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, ((1) & 0xFFFFFFFF))
 			iVar2 = _ld(((((((iVar2) + (0x4C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true)
 		_st(param_1, 2, ((0) & 0xFFFF))
@@ -22627,9 +23311,12 @@ func f7_037fc324(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037fc340(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, param_6: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	param_4 = (((param_4) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_5 = (((param_5) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_6 = param_6 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	f7_037fdf5c()
@@ -22763,6 +23450,7 @@ func f7_037fc61c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037fc650(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var uVar1: int = 0
@@ -22799,13 +23487,15 @@ func f7_037fc6e8(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0
 
 func f7_037fc714(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var extraout_r1: int = 0
 	var uVar2: int = 0
 	var lVar3: int = 0
 	uVar2 = param_3
 	lVar3 = f7_037fdf5c()
-	uVar1 = ((((lVar3) >> (0x20))) & 0xFFFFFFFF)
+	uVar1 = ((((lVar3) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF)
 	while (1 != 0):
 		if (_ld(((((((param_1) + (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true) != 0):
 			if (param_2 != ((0) & 0xFFFFFFFF)):
@@ -22821,19 +23511,22 @@ func f7_037fc714(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037fc78c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var extraout_r1: int = 0
 	var uVar2: int = 0
 	var lVar3: int = 0
 	uVar2 = param_3
 	lVar3 = f7_037fdf5c()
-	uVar1 = ((((lVar3) >> (0x20))) & 0xFFFFFFFF)
+	uVar1 = ((((lVar3) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF)
 	while (1 != 0):
 		if (_ld(((param_1) + (8) * 2), 4, true) != 0):
 			if (param_2 != ((0) & 0xFFFFFFFF)):
 				_st(param_2, 4, _ld(((((((_ld(((param_1) + (2) * 2), 4, true)) + (((((_ld(((param_1) + (6) * 2), 4, true)) * (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false))
 			lVar3 = f7_038072ec(((((_ld(((param_1) + (6) * 2), 4, true)) + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), _ld(((param_1) + (4) * 2), 4, true))
-			_st(((param_1) + (6) * 2), 4, (((((lVar3) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
+			_st(((param_1) + (6) * 2), 4, (((((lVar3) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
 			_st(((param_1) + (8) * 2), 4, ((((_ld(((param_1) + (8) * 2), 4, true)) + ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
 			f7_037fc1f4(param_1)
 			f7_037fdf70()
@@ -22847,6 +23540,9 @@ func f7_037fc78c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037fc82c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var p1: int = 0
 	var uVar1: int = 0
 	var lVar2: int = 0
@@ -22856,7 +23552,7 @@ func f7_037fc82c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 		p1 = _ld(((param_1) + (4) * 2), 4, true)
 		if ((((uVar1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < p1):
 			lVar2 = f7_038072ec((((_ld(((param_1) + (6) * 2), 4, true)) + (uVar1)) & 0xFFFFFFFF), p1)
-			_st(((((((_ld(((param_1) + (2) * 2), 4, true)) + ((((((((((lVar2) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, param_2)
+			_st(((((((_ld(((param_1) + (2) * 2), 4, true)) + ((((((((((lVar2) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, param_2)
 			_st(((param_1) + (8) * 2), 4, ((((_ld(((param_1) + (8) * 2), 4, true)) + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
 			f7_037fc1f4(((param_1) + (1) * 2))
 			f7_037fdf70()
@@ -22869,6 +23565,9 @@ func f7_037fc82c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037fc8c0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	_st(param_1, 2, ((0) & 0xFFFF))
 	_st((param_1 + (1) * 2), 2, ((0) & 0xFFFF))
 	_st(((param_1) + (2) * 2), 4, param_2)
@@ -22941,6 +23640,7 @@ func f7_037fc950(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037fc990(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var _t1: int = 0
@@ -22960,6 +23660,9 @@ func f7_037fc990(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037fca00(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var extraout_r1: int = 0
 	var iVar2: int = 0
@@ -22969,7 +23672,7 @@ func f7_037fca00(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 		match _pc:
 			0:
 				lVar3 = f7_037fdf5c()
-				uVar1 = ((((lVar3) >> (0x20))) & 0xFFFFFFFF)
+				uVar1 = ((((lVar3) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF)
 				iVar2 = _ld(((((((0x3807E58) + (8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true)
 				_pc = 1
 				continue
@@ -23013,6 +23716,7 @@ func f7_037fca00(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037fca8c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	_st(param_1, 2, ((0) & 0xFFFF))
 	_st(((param_1) + (2) * 2), 4, ((0) & 0xFFFFFFFF))
 	_st(((param_1) + (4) * 2), 4, ((0) & 0xFFFFFFFF))
@@ -23020,6 +23724,10 @@ func f7_037fca8c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037fcaa0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var extraout_r1: int = 0
 	var extraout_r1_00: int = 0
@@ -23037,12 +23745,14 @@ func f7_037fcaa0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_037fcad8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	_st(((((((((((param_1) * (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0x27FFDA0)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, param_2)
 	return ((((((((param_1) * (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0x27FF000)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	return 0
 
 func f7_037fcaec(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	_st(((((((((((param_1) * (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0x27FFDC4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, param_2)
 	return ((((((((param_1) * (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0x27FF000)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	return 0
@@ -23280,6 +23990,7 @@ func f7_037fcc94(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 func f7_037fce38(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var iVar2: int = 0
 	var puVar3: int = 0
@@ -23310,6 +24021,8 @@ func f7_037fce38(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 
 func f7_037fcee0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	param_4 = (((param_4) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var iVar1: int = 0
 	var iVar2: int = 0
@@ -23335,6 +24048,7 @@ func f7_037fcee0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_037fcf88(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	f7_037fdf5c()
@@ -23421,6 +24135,8 @@ func f7_037fd038(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037fd150(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var puVar2: int = 0
 	var puVar3: int = 0
@@ -23456,6 +24172,7 @@ func f7_037fd150(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_037fd204(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	if (((_ld((param_2 + (1) * 4), 4, true)) & 0xFFFFFFFF) != ((0) & 0xFFFFFFFF)):
 		_st(((_ld((param_2 + (1) * 4), 4, true)) & 0xFFFFFFFF), 4, _ld(param_2, 4, true))
 	if (_ld(param_2, 4, true) == 0):
@@ -23466,6 +24183,8 @@ func f7_037fd204(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037fd22c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	_st((param_2 + (1) * 4), 4, param_1)
 	_st(param_2, 4, ((0) & 0xFFFFFFFF))
 	if (param_1 != ((0) & 0xFFFFFFFF)):
@@ -23474,8 +24193,9 @@ func f7_037fd22c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037fd248(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
-	uVar1 = ((((_ld(0x3807FC4, 2, false)) | (((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
+	uVar1 = ((((_ld(0x3807FC4, 2, false)) | (((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
 	_st(0x3807FC4, 2, ((uVar1) & 0xFFFF))
 	return uVar1
 	return 0
@@ -23547,7 +24267,7 @@ func f7_037fd450(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	_st(0x380FFF8, 4, ((((_ld(0x380FFF8, 4, false)) | (0x10))) & 0xFFFFFFFF))
 	uVar7 = f7_037fd264()
 	puVar1 = 0x3807FDC
-	uVar3 = ((((uVar7) >> (0x20))) & 0xFFFFFFFF)
+	uVar3 = ((((uVar7) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF)
 	uVar2 = ((uVar7) & 0xFFFFFFFF)
 	puVar4 = _ld(0x3807FDC, 4, false)
 	if (puVar4 != ((0) & 0xFFFFFFFF)):
@@ -23589,6 +24309,8 @@ func f7_037fd65c(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0
 
 func f7_037fd6d0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var lVar1: int = 0
 	var lVar2: int = 0
 	var uVar3: int = 0
@@ -23608,7 +24330,7 @@ func f7_037fd6d0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	lVar1 = CONCAT44(param_3, param_2)
 	if ((_ld(((((((param_1) + (0x20)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true) != 0) or (_ld(((((((param_1) + (0x1C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true) != 0)):
 		uVar8 = f7_037fd264()
-		uVar5 = ((((uVar8) >> (0x20))) & 0xFFFFFFFF)
+		uVar5 = ((((uVar8) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF)
 		lVar1 = _ld(((((((param_1) + (0x24)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 8, true)
 		bVar7 = (((1 if (uVar5 <= _ld(((((((param_1) + (0x28)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) else 0)) & 0xFF)
 		if (_ld(((((((param_1) + (0x28)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false) == uVar5):
@@ -23636,7 +24358,7 @@ func f7_037fd6d0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 			else:
 				_st(((((((iVar6) + (0x18)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, param_1)
 			return piVar4
-		if ((((((((((((lVar1) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) - ((((_ld(((((((iVar6) + (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true)) + ((((1 if (((lVar1) & 0xFFFFFFFF) < _ld(((((((iVar6) + (0xC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) else 0)) & 0xFFFFFFFF))) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 0):
+		if ((((((((((((lVar1) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) - ((((_ld(((((((iVar6) + (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true)) + ((((1 if (((lVar1) & 0xFFFFFFFF) < _ld(((((((iVar6) + (0xC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) else 0)) & 0xFFFFFFFF))) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 0):
 			break
 		iVar6 = _ld(((((((iVar6) + (0x18)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true)
 	_st(((((((param_1) + (0x14)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, _ld(((((((iVar6) + (0x14)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false))
@@ -23652,6 +24374,7 @@ func f7_037fd6d0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037fd800(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	_st(param_1, 4, ((0) & 0xFFFFFFFF))
 	_st((param_1 + (2) * 4), 4, ((0) & 0xFFFFFFFF))
 	return param_1
@@ -23685,13 +24408,13 @@ func f7_037fd870(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	uVar4 = f7_037fd264()
 	_st(0x4000106, 2, ((0) & 0xFFFF))
 	uVar3 = (((_ld(((((((param_1) + (0xC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) - (((uVar4) & 0xFFFFFFFF))) & 0xFFFFFFFF)
-	iVar2 = ((((((_ld(((((((param_1) + (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true)) - (((((((((uVar4) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + ((((1 if (_ld(((((((param_1) + (0xC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false) < ((uVar4) & 0xFFFFFFFF)) else 0)) & 0xFFFFFFFF))) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	iVar2 = ((((((_ld(((((((param_1) + (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true)) - (((((((((uVar4) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + ((((1 if (_ld(((((((param_1) + (0xC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false) < ((uVar4) & 0xFFFFFFFF)) else 0)) & 0xFFFFFFFF))) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	f7_037fba7c(1, 0x37FD440, 0)
 	uVar1 = 0xFFFE
 	_t1 = 1 if ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < iVar2) else 0
 	if _t1:
 		uVar1 = ((0) & 0xFFFFFFFF)
-		_t1 = 1 if (iVar2 < ((((((1 if (uVar3 < 0x10000) else 0)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) else 0
+		_t1 = 1 if (iVar2 < ((((((1 if (uVar3 < ((0x10000) & 0xFFFFFFFF)) else 0)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) else 0
 	if (_t1 != 0):
 		uVar1 = ((((~(uVar3)) & 0xFFFFFFFF)) & (0xFFFF))
 	_st(0x4000104, 2, (((((uVar1) + 0x8000 & 0xFFFF) - 0x8000)) & 0xFFFF))
@@ -23846,13 +24569,16 @@ func f7_037fd9a8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 
 func f7_037fdb30(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var uVar2: int = 0
 	var piVar3: int = 0
 	var lVar4: int = 0
 	lVar4 = f7_037fdf5c()
 	if (param_1 == 0):
-		f7_037fdfec((((lVar4) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), (((((lVar4) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), param_3, param_4)
+		f7_037fdfec((((lVar4) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), (((((lVar4) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), param_3, param_4)
 	piVar1 = ((_ld(0x3807FF0, 4, true)) & 0xFFFFFFFF)
 	if (piVar1 == ((0) & 0xFFFFFFFF)):
 		piVar3 = ((0) & 0xFFFFFFFF)
@@ -23871,6 +24597,7 @@ func f7_037fdb30(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037fdbac(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fdf5c()
 	_st((param_1 + (9) * 4), 4, 1)
@@ -23886,6 +24613,8 @@ func f7_037fdbac(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 func f7_037fdc00(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	iVar1 = param_1
 	if (param_2 == 0):
@@ -23908,7 +24637,11 @@ func f7_037fdc2c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037fdc88(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
+	param_5 = param_5 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -23925,7 +24658,7 @@ func f7_037fdc88(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 		uVar2 = _ld(param_1, 4, false)
 		_t1 = 1 if (uVar2 != ((0) & 0xFFFFFFFF)) else 0
 	if (_t1 != 0):
-		f7_037fdfec(uVar2, (((((lVar6) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), uVar3, uVar5)
+		f7_037fdfec(uVar2, (((((lVar6) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), uVar3, uVar5)
 	uVar1 = _ld(0x4000006, 2, false)
 	uVar3 = ((f7_037fd90c(uVar1)) & 0xFFFFFFFF)
 	_st((param_1 + (7) * 4), 4, ((1) & 0xFFFFFFFF))
@@ -23943,7 +24676,11 @@ func f7_037fdc88(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037fdd20(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
+	param_5 = param_5 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -23960,7 +24697,7 @@ func f7_037fdd20(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 		uVar2 = _ld(param_1, 4, false)
 		_t1 = 1 if (uVar2 != ((0) & 0xFFFFFFFF)) else 0
 	if (_t1 != 0):
-		f7_037fdfec(uVar2, (((((lVar6) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), uVar3, uVar5)
+		f7_037fdfec(uVar2, (((((lVar6) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), uVar3, uVar5)
 	uVar1 = _ld(0x4000006, 2, false)
 	uVar3 = ((f7_037fd90c(uVar1)) & 0xFFFFFFFF)
 	_st((param_1 + (7) * 4), 4, ((0) & 0xFFFFFFFF))
@@ -23978,6 +24715,7 @@ func f7_037fdd20(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037fddb8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	_st(param_1, 4, ((0) & 0xFFFFFFFF))
 	_st((param_1 + (2) * 4), 4, ((0) & 0xFFFFFFFF))
 	_st((param_1 + (8) * 4), 4, ((0) & 0xFFFFFFFF))
@@ -24092,14 +24830,21 @@ func f7_037fdfb4(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0
 
 func f7_037fdfc0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var lVar2: int = 0
 	lVar2 = f7_038072ec(param_1, 4)
-	uVar1 = f7_03804118(((lVar2) & 0xFFFFFFFF), ((((lVar2) >> (0x20))) & 0xFFFFFFFF), param_3, param_4)
+	uVar1 = f7_03804118(((lVar2) & 0xFFFFFFFF), ((((lVar2) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF), param_3, param_4)
 	return uVar1
 	return 0
 
 func f7_037fdfe0(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	p0 = p0 & 0xFFFFFFFF
+	p1 = p1 & 0xFFFFFFFF
+	p2 = p2 & 0xFFFFFFFF
+	p3 = p3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = f7_03804118(p0, p1, p2, p3)
 	return uVar1
@@ -24133,6 +24878,10 @@ func f7_037fe054(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037fe084(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var _t1: int = 0
@@ -24225,6 +24974,8 @@ func f7_037fe21c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037fe238(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var iVar1: int = 0
 	iVar1 = (((((((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (param_3)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
@@ -24237,6 +24988,8 @@ func f7_037fe238(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037fe24c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var uVar1: int = 0
 	var iVar2: int = 0
@@ -24252,6 +25005,9 @@ func f7_037fe24c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037fe264(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var iVar2: int = 0
 	iVar1 = (((((((((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (param_3)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
@@ -24277,6 +25033,9 @@ func f7_037fe264(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037fe2b0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -24319,6 +25078,9 @@ func f7_037fe2b0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037fe344(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -24409,6 +25171,8 @@ func f7_037fe344(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037fe474(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _ld(param_2, 4, false)
 	_st(param_2, 4, param_1)
@@ -24473,7 +25237,9 @@ func f7_037fe488(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037fe5a8(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (((_ld(0x4000184, 2, false)) & (0x4000)) == 0):
 		f7_037fdf5c()
@@ -24491,19 +25257,21 @@ func f7_037fe5a8(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_037fe64c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
-	return (((1 if (((((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (_ld(((((((((((0x27FFC00) + (((((param_2) * (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0x388)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false))) != 0) else 0)) & 0xFF)
+	return (((1 if (((((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (_ld(((((((((((0x27FFC00) + (((((param_2) * (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0x388)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false))) != ((0) & 0xFFFFFFFF)) else 0)) & 0xFF)
 	return 0
 
 func f7_037fe674(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var uVar1: int = 0
 	f7_037fdf5c()
 	_st((((0x3808004) + ((((param_1) * (4)) & 0xFFFFFFFF))) & 0xFFFFFFFF), 4, param_2)
 	if (param_2 == 0):
-		_st(((((((0x27FFC00) + (0x38C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, ((_ld(((((((0x27FFC00) + (0x38C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) & ((((~(((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))))
+		_st(((((((0x27FFC00) + (0x38C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, ((_ld(((((((0x27FFC00) + (0x38C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) & ((((~(((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))))
 	else:
-		_st(((((((0x27FFC00) + (0x38C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, ((((_ld(((((((0x27FFC00) + (0x38C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) | (((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF))
+		_st(((((((0x27FFC00) + (0x38C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, ((((_ld(((((((0x27FFC00) + (0x38C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) | (((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF))
 	uVar1 = f7_037fdf70()
 	return uVar1
 	return 0
@@ -24592,7 +25360,7 @@ func f7_037fe838(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 		if (_ld(0x3808084, 4, true) == 0):
 			f7_037fd800(0x3808088)
 			lVar3 = f7_037fd264()
-			f7_037fd5e0(0x3808088, ((((lVar3) + (0x82E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), (((((lVar3) + (0x82E)) >> (0x20))) & 0xFFFFFFFF), 0x82E, 0, 0x37FE7F8, 0)
+			f7_037fd5e0(0x3808088, ((((lVar3) + (0x82E)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), (((((lVar3) + (0x82E)) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF), 0x82E, 0, 0x37FE7F8, 0)
 			uVar2 = ((1) & 0xFFFFFFFF)
 			_st(0x3808084, 4, 1)
 		else:
@@ -24618,6 +25386,10 @@ func f7_037fe910(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037fe920(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var p1: int = 0
 	var extraout_r1: int = 0
@@ -24630,12 +25402,20 @@ func f7_037fe920(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037fe968(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	p0 = p0 & 0xFFFFFFFF
+	p1 = p1 & 0xFFFFFFFF
+	p2 = p2 & 0xFFFFFFFF
+	p3 = p3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = f7_0380413e(p0, p1, p2, p3)
 	return uVar1
 	return 0
 
 func f7_037fe974(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var p1: int = 0
 	var extraout_r1: int = 0
@@ -24649,6 +25429,10 @@ func f7_037fe974(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037fe9b8(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	p0 = p0 & 0xFFFFFFFF
+	p1 = p1 & 0xFFFFFFFF
+	p2 = p2 & 0xFFFFFFFF
+	p3 = p3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = f7_03804146(p0, p1, p2, p3)
 	return uVar1
@@ -24695,6 +25479,7 @@ func f7_037fea48(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037feab4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -24704,7 +25489,7 @@ func f7_037feab4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	iVar1 = 0x38080C8
 	uVar4 = ((0) & 0xFFFFFFFF)
 	while true:
-		uVar3 = ((((((1) << (clampi(((uVar4) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (uVar2))
+		uVar3 = ((((((1) << (mini((((uVar4) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (uVar2))
 		if (uVar3 != ((0) & 0xFFFFFFFF)):
 			uVar3 = ((f7_037fea48(_ld((((iVar1) + (uVar4)) & 0xFFFFFFFF), 1, false), _ld((0x4000402 + (((((((uVar4) * (0x10)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))), 1, false))) & 0xFFFFFFFF)
 			_st((0x4000400 + (((((((uVar4) * (0x10)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))), 1, (((((uVar3) + 0x80 & 0xFF) - 0x80)) & 0xFF))
@@ -24751,6 +25536,7 @@ func f7_037feb8c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037feba8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var iVar1: int = 0
 	_st((((0x38080B8) + (param_1)) & 0xFFFFFFFF), 1, (((param_2) + 0x80 & 0xFF) - 0x80))
@@ -24758,7 +25544,7 @@ func f7_037feba8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 		param_2 = _ld(0x3807D04, 4, true)
 	iVar1 = ((((((param_1) * (0x10)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	_st((0x4000402 + (iVar1)), 1, (((((param_2) + 0x80 & 0xFF) - 0x80)) & 0xFF))
-	if ((0 < _ld(0x38080B4, 4, true)) and (((((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFF5)) != ((0) & 0xFFFFFFFF))):
+	if ((0 < _ld(0x38080B4, 4, true)) and (((((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFF5)) != ((0) & 0xFFFFFFFF))):
 		param_1 = ((f7_037fea48(_ld((((0x38080C8) + (param_1)) & 0xFFFFFFFF), 1, false), param_2)) & 0xFFFFFFFF)
 		_st((0x4000400 + (iVar1)), 1, (((((param_1) + 0x80 & 0xFF) - 0x80)) & 0xFF))
 	return param_1
@@ -24772,10 +25558,11 @@ func f7_037fec24(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037fec3c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_3 = (((param_3) + 0x8000 & 0xFFFF) - 0x8000)
 	_st((((0x38080C8) + (param_1)) & 0xFFFFFFFF), 1, (((param_2) + 0x80 & 0xFF) - 0x80))
-	if ((0 < _ld(0x38080B4, 4, true)) and (((((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFF5)) != ((0) & 0xFFFFFFFF))):
+	if ((0 < _ld(0x38080B4, 4, true)) and (((((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFF5)) != ((0) & 0xFFFFFFFF))):
 		param_2 = f7_037fea48(param_2, _ld((0x4000402 + (((((((param_1) * (0x10)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))), 1, false))
 	_st(((0x4000400) + (((((((param_1) * (0x10)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))), 2, ((((((param_2) & 0xFFFF)) | (((((param_3) << (8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFF))
 	return ((0x4000400) + (((((((param_1) * (0x10)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
@@ -24783,6 +25570,7 @@ func f7_037fec3c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 
 func f7_037fecc0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = ((_ld(((0x4000400) + (((((param_1) * (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))), 4, false)) & (0x7FFFFFFF))
 	if (((param_2) & (1)) != ((0) & 0xFFFFFFFF)):
@@ -24792,6 +25580,8 @@ func f7_037fecc0(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037fecec(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_4 = (((param_4) + 0x8000 & 0xFFFF) - 0x8000)
 	param_5 = (((param_5) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
@@ -24801,7 +25591,7 @@ func f7_037fecec(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	if ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < _ld(0x3807D04, 4, true)):
 		param_5 = _ld(0x3807D04, 4, true)
 	_st((((0x38080C8) + (param_1)) & 0xFFFFFFFF), 1, (((param_2) + 0x80 & 0xFF) - 0x80))
-	if ((0 < _ld(0x38080B4, 4, true)) and (((((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFF5)) != ((0) & 0xFFFFFFFF))):
+	if ((0 < _ld(0x38080B4, 4, true)) and (((((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFF5)) != ((0) & 0xFFFFFFFF))):
 		param_2 = ((f7_037fea48(param_2, param_5)) & 0xFFFFFFFF)
 	_st(((0x4000400) + (iVar1)), 4, ((((((((((((param_2) | (((((param_5) << (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)) | (0x60000000))) & 0xFFFFFFFF)) | (((((param_3) << (8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF))
 	_st(((0x4000408) + (iVar1)), 2, ((((((-(param_4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 0x8000 & 0xFFFF) - 0x8000))
@@ -24809,7 +25599,9 @@ func f7_037fecec(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037fed9c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, param_6: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	param_4 = (((param_4) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_5 = (((param_5) + 0x8000 & 0xFFFF) - 0x8000)
 	param_6 = (((param_6) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
@@ -24819,7 +25611,7 @@ func f7_037fed9c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	if ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < _ld(0x3807D04, 4, true)):
 		param_6 = _ld(0x3807D04, 4, true)
 	_st((((0x38080C8) + (param_1)) & 0xFFFFFFFF), 1, (((param_3) + 0x80 & 0xFF) - 0x80))
-	if ((0 < _ld(0x38080B4, 4, true)) and (((((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFF5)) != ((0) & 0xFFFFFFFF))):
+	if ((0 < _ld(0x38080B4, 4, true)) and (((((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFF5)) != ((0) & 0xFFFFFFFF))):
 		param_3 = ((f7_037fea48(param_3, param_6)) & 0xFFFFFFFF)
 	_st(((0x4000400) + (iVar1)), 4, ((((((((((((((((param_3) | (((((param_2) << (0x18)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)) | (0x60000000))) & 0xFFFFFFFF)) | (((((param_6) << (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)) | (((((param_4) << (8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF))
 	_st(((0x4000408) + (iVar1)), 2, ((((((-(param_5)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 0x8000 & 0xFFFF) - 0x8000))
@@ -24827,9 +25619,13 @@ func f7_037fed9c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037fee54(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, param_6: int = 0, param_7: int = 0, param_8: int = 0, param_9: int = 0, param_10: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_4 = (((param_4) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_5 = ((param_5) & 0xFFFF)
+	param_6 = param_6 & 0xFFFFFFFF
+	param_7 = param_7 & 0xFFFFFFFF
 	param_8 = (((param_8) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_9 = (((param_9) + 0x8000 & 0xFFFF) - 0x8000)
 	param_10 = (((param_10) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
@@ -24839,7 +25635,7 @@ func f7_037fee54(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	if ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < _ld(0x3807D04, 4, true)):
 		param_10 = _ld(0x3807D04, 4, true)
 	_st((((0x38080C8) + (param_1)) & 0xFFFFFFFF), 1, (((param_7) + 0x80 & 0xFF) - 0x80))
-	if ((0 < _ld(0x38080B4, 4, true)) and (((((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFF5)) != ((0) & 0xFFFFFFFF))):
+	if ((0 < _ld(0x38080B4, 4, true)) and (((((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFF5)) != ((0) & 0xFFFFFFFF))):
 		param_7 = ((f7_037fea48(param_7, param_10)) & 0xFFFFFFFF)
 	_st(((0x4000400) + (iVar1)), 4, ((((((((((((((((param_7) | (((((param_3) << (0x1D)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)) | (((((param_4) << (0x1B)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)) | (((((param_10) << (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)) | (((((param_8) << (8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF))
 	_st(((0x4000408) + (iVar1)), 2, ((((((-(param_9)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 0x8000 & 0xFFFF) - 0x8000))
@@ -24869,6 +25665,9 @@ func f7_037fef58(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_037fefc4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var _t1: int = 0
@@ -24894,12 +25693,20 @@ func f7_037fefc4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037ff03c(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	p0 = p0 & 0xFFFFFFFF
+	p1 = p1 & 0xFFFFFFFF
+	p2 = p2 & 0xFFFFFFFF
+	p3 = p3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = f7_0380418c(p0, p1, p2, p3)
 	return uVar1
 	return 0
 
 func f7_037ff048(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var lVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -24922,20 +25729,20 @@ func f7_037ff048(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	uVar2 = f7_03804188(uVar2, param_2, param_3, param_4)
 	lVar1 = (param_1) * ((((uVar2) + (0x10000)) & 0xFFFFFFFF))
 	uVar4 = ((lVar1) & 0xFFFFFFFF)
-	uVar3 = ((((((((((1 if (0xFFFEFFFF < uVar2) else 0)) * (param_1)) & 0xFFFFFFFF)) + (((((((uVar2) + (0x10000)) & 0xFFFFFFFF)) * ((((((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (0x1F)))) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + ((((((lVar1) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) & 0xFFFFFFFF)
+	uVar3 = ((((((((((1 if (0xFFFEFFFF < uVar2) else 0)) * (param_1)) & 0xFFFFFFFF)) + (((((((uVar2) + (0x10000)) & 0xFFFFFFFF)) * ((((((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (0x1F)))) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + ((((((lVar1) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) & 0xFFFFFFFF)
 	uVar2 = ((((((iVar5) - (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF)
 	if ((((uVar2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 1):
 		uVar2 = ((-(uVar2)) & 0xFFFFFFFF)
-		uVar6 = ((uVar3) >> (clampi(((uVar2) & (0xFF)), 0, 63)))
-		uVar7 = ((((((((((uVar4) >> (clampi(((uVar2) & (0xFF)), 0, 63)))) | ((((uVar3) << (clampi((((((iVar5) + (0x10)) & 0xFFFFFFFF)) & (0xFF)), 0, 63))) & 0xFFFFFFFF)))) & 0xFFFFFFFF)) | (((uVar3) >> (clampi((((((uVar2) - (0x20)) & 0xFFFFFFFF)) & (0xFF)), 0, 63)))))) & 0xFFFFFFFF)
+		uVar6 = ((uVar3) >> (mini((((uVar2) & (0xFF))) & 0xFF, 63)))
+		uVar7 = ((((((((((uVar4) >> (mini((((uVar2) & (0xFF))) & 0xFF, 63)))) | ((((uVar3) << (mini(((((((iVar5) + (0x10)) & 0xFFFFFFFF)) & (0xFF))) & 0xFF, 63))) & 0xFFFFFFFF)))) & 0xFFFFFFFF)) | (((uVar3) >> (mini(((((((uVar2) - (0x20)) & 0xFFFFFFFF)) & (0xFF))) & 0xFF, 63)))))) & 0xFFFFFFFF)
 	else:
 		if (0x1F < (((uVar2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)):
 			return 0xFFFF
 		uVar6 = (((((-(uVar2)) & 0xFFFFFFFF)) + (0x20)) & 0xFFFFFFFF)
-		if ((((uVar3) & ((((((((((((((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) << (clampi(((uVar6) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) | (((0xFFFFFFFF) >> (clampi((((((0x20) - (uVar6)) & 0xFFFFFFFF)) & (0xFF)), 0, 63)))))) & 0xFFFFFFFF)) | ((((((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) << (clampi(((((-(uVar2)) & 0xFFFFFFFF)) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF))) != ((0) & 0xFFFFFFFF)) or (((uVar4) & ((((((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) << (clampi(((uVar6) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) != ((0) & 0xFFFFFFFF))):
+		if ((((uVar3) & ((((((((((((((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) << (mini((((uVar6) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) | (((0xFFFFFFFF) >> (mini(((((((0x20) - (uVar6)) & 0xFFFFFFFF)) & (0xFF))) & 0xFF, 63)))))) & 0xFFFFFFFF)) | ((((((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) << (mini((((((-(uVar2)) & 0xFFFFFFFF)) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF))) != ((0) & 0xFFFFFFFF)) or (((uVar4) & ((((((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) << (mini((((uVar6) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) != ((0) & 0xFFFFFFFF))):
 			return 0xFFFF
-		uVar7 = (((uVar4) << (clampi(((uVar2) & (0xFF)), 0, 63))) & 0xFFFFFFFF)
-		uVar6 = (((((((((((uVar3) << (clampi(((uVar2) & (0xFF)), 0, 63))) & 0xFFFFFFFF)) | (((uVar4) >> (clampi(((uVar6) & (0xFF)), 0, 63)))))) & 0xFFFFFFFF)) | ((((uVar4) << (clampi((((((iVar5) - (0x30)) & 0xFFFFFFFF)) & (0xFF)), 0, 63))) & 0xFFFFFFFF)))) & 0xFFFFFFFF)
+		uVar7 = (((uVar4) << (mini((((uVar2) & (0xFF))) & 0xFF, 63))) & 0xFFFFFFFF)
+		uVar6 = (((((((((((uVar3) << (mini((((uVar2) & (0xFF))) & 0xFF, 63))) & 0xFFFFFFFF)) | (((uVar4) >> (mini((((uVar6) & (0xFF))) & 0xFF, 63)))))) & 0xFFFFFFFF)) | ((((uVar4) << (mini(((((((iVar5) - (0x30)) & 0xFFFFFFFF)) & (0xFF))) & 0xFF, 63))) & 0xFFFFFFFF)))) & 0xFFFFFFFF)
 	if ((uVar6 == ((0) & 0xFFFFFFFF)) and (uVar7 < ((0x10) & 0xFFFFFFFF))):
 		uVar7 = ((0x10) & 0xFFFFFFFF)
 	else:
@@ -24945,6 +25752,10 @@ func f7_037ff048(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_037ff170(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	p0 = p0 & 0xFFFFFFFF
+	p1 = p1 & 0xFFFFFFFF
+	p2 = p2 & 0xFFFFFFFF
+	p3 = p3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = f7_03804188(p0, p1, p2, p3)
 	return uVar1
@@ -25025,7 +25836,7 @@ func f7_037ff2ac(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	var uVar1: int = 0
 	var lVar2: int = 0
 	lVar2 = f7_037fd264()
-	uVar1 = f7_037fd5e0(0x3808110, ((((lVar2) + (0x10000)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), (((((lVar2) + (0x10000)) >> (0x20))) & 0xFFFFFFFF), 0xAA8, 0, 0x37FF1FC, 0)
+	uVar1 = f7_037fd5e0(0x3808110, ((((lVar2) + (0x10000)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), (((((lVar2) + (0x10000)) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF), 0xAA8, 0, 0x37FF1FC, 0)
 	return uVar1
 	return 0
 
@@ -25037,6 +25848,7 @@ func f7_037ff304(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037ff33c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var extraout_r1: int = 0
 	var uVar1: int = 0
 	var uVar2: int = 0
@@ -25048,6 +25860,7 @@ func f7_037ff33c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037ff384(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var _t1: int = 0
 	piVar1 = 0x38080D8
@@ -25067,6 +25880,7 @@ func f7_037ff3bc(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 func f7_037ff3d4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, param_6: int = 0, param_7: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80 & 0xFF) - 0x80)
+	param_3 = param_3 & 0xFFFFFFFF
 	param_4 = ((param_4) & 0xFFFF)
 	param_5 = (((param_5) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_6 = (((param_6) + 0x80 & 0xFF) - 0x80)
@@ -25097,7 +25911,7 @@ func f7_037ff42c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 			if (cVar1 == 1):
 				uVar2 = uVar3
 				uVar3 = (((uVar2) * (0x3C)) & 0xFFFFFFFF)
-				uVar4 = ((((((uVar4) * (0x3C)) & 0xFFFFFFFF)) + (((((((uVar2) * (0x3C)) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) & 0xFFFFFFFF)
+				uVar4 = ((((((uVar4) * (0x3C)) & 0xFFFFFFFF)) + (((((((uVar2) * (0x3C)) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) & 0xFFFFFFFF)
 			else:
 				if (cVar1 == 2):
 					uVar4 = (((((((uVar4) << (6)) & 0xFFFFFFFF)) | (((uVar3) >> (0x1A))))) & 0xFFFFFFFF)
@@ -25130,7 +25944,7 @@ func f7_037ff4c8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 			_t1 = CONCAT44(unaff_r4, in_stack_fffffff0)
 			_t2 = CONCAT44(in_lr, unaff_r5)
 			lVar3 = f7_0380713c(_t1, _t2)
-			iVar2 = (((((lVar3) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+			iVar2 = (((((lVar3) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 			uVar1 = ((lVar3) & 0xFFFFFFFF)
 			_t3 = 1 if (param_2 != 0) else 0
 			if _t3:
@@ -25151,8 +25965,8 @@ func f7_037ff538(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	var iVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
-	iVar1 = ((((((((_ld(((((((param_1) + (0x24)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF))) << (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (clampi(_ld(((((((0x3807800) + ((((((_ld(((((((param_1) + (0x24)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (8)))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, true), 0, 63)))
-	iVar2 = ((((((((_ld(((((((param_2) + (0x24)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF))) << (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (clampi(_ld(((((((0x3807800) + ((((((_ld(((((((param_2) + (0x24)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (8)))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, true), 0, 63)))
+	iVar1 = ((((((((_ld(((((((param_1) + (0x24)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF))) << (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (mini((_ld(((((((0x3807800) + ((((((_ld(((((((param_1) + (0x24)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (8)))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, true)) & 0xFF, 63)))
+	iVar2 = ((((((((_ld(((((((param_2) + (0x24)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFF))) << (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (mini((_ld(((((((0x3807800) + ((((((_ld(((((((param_2) + (0x24)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) >> (8)))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, true)) & 0xFF, 63)))
 	if (iVar1 == iVar2):
 		uVar3 = ((0) & 0xFFFFFFFF)
 	else:
@@ -25165,6 +25979,7 @@ func f7_037ff538(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_037ff598(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	_st(((((((param_1) + (0x10)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, 0xFFFE9680)
 	_st(((((((param_1) + (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, ((0) & 0xFF))
@@ -25178,6 +25993,8 @@ func f7_037ff598(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_037ff5e4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	param_4 = ((param_4) & 0xFF)
 	var uVar1: int = 0
 	_st(((((((param_1) + (0x50)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, ((0) & 0xFFFFFFFF))
@@ -25222,7 +26039,7 @@ func f7_037ff690(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 				uVar1 = (((((((((param_1) * (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (1)) & 0xFFFFFFFF)) & (0xFFFF))
 			else:
 				lVar2 = f7_038072ec(0x1E00, ((((0x7E) - (param_1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
-				param_1 = (((((lVar2) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+				param_1 = (((((lVar2) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 				uVar1 = ((((lVar2) & 0xFFFFFFFF)) & (0xFFFF))
 	_t1 = CONCAT44(param_1, uVar1)
 	return _t1
@@ -25268,6 +26085,7 @@ func f7_037ff7a4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037ff7b4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	_st(param_1, 1, ((0) & 0xFF))
 	_st((param_1 + (2)), 1, ((0) & 0xFF))
 	_st((param_1 + (3)), 1, ((1) & 0xFF))
@@ -25277,6 +26095,8 @@ func f7_037ff7b4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037ff7d8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var iVar3: int = 0
@@ -25296,6 +26116,7 @@ func f7_037ff7d8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037ff860(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (((param_1) & (1)) == ((0) & 0xFFFFFFFF)):
 		uVar1 = _ld(0x38085B8, 4, false)
@@ -25305,6 +26126,8 @@ func f7_037ff860(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037ff880(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (((param_2) & (1)) != ((0) & 0xFFFFFFFF)):
 		uVar1 = _ld(0x38085B4, 4, false)
@@ -25316,6 +26139,8 @@ func f7_037ff880(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037ff8bc(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var puVar2: int = 0
 	var a3: int = 0
@@ -25333,7 +26158,7 @@ func f7_037ff8bc(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 		_t1 = 1 if (((uVar4) & (1)) != ((0) & 0xFFFFFFFF)) else 0
 		if _t1:
 			a0 = ((((((uVar3) * (0x54)) & 0xFFFFFFFF)) + (0x38085DC)) & 0xFFFFFFFF)
-			_t1 = 1 if (((_ld(0x38085B8, 4, false)) & (((((1) << (clampi(((uVar3) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) == ((0) & 0xFFFFFFFF)) else 0
+			_t1 = 1 if (((_ld(0x38085B8, 4, false)) & (((((1) << (mini((((uVar3) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) == ((0) & 0xFFFFFFFF)) else 0
 		if (_t1 != 0):
 			a3 = _ld((((a0) + (0x48)) & 0xFFFFFFFF), 4, false)
 			if (a3 != ((0) & 0xFFFFFFFF)):
@@ -25354,6 +26179,7 @@ func f7_037ff8bc(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037ff9b4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var a3: int = 0
 	var uVar2: int = 0
@@ -25368,7 +26194,7 @@ func f7_037ff9b4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 		param_1 = ((uVar3) & (1))
 		if (param_1 != ((0) & 0xFFFFFFFF)):
 			a0 = ((((((uVar2) * (0x54)) & 0xFFFFFFFF)) + (iVar1)) & 0xFFFFFFFF)
-			param_1 = ((_ld(0x38085B8, 4, false)) & (((((1) << (clampi(((uVar2) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
+			param_1 = ((_ld(0x38085B8, 4, false)) & (((((1) << (mini((((uVar2) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
 			if (param_1 == ((0) & 0xFFFFFFFF)):
 				a3 = _ld((((a0) + (0x48)) & 0xFFFFFFFF), 4, false)
 				if (a3 != ((0) & 0xFFFFFFFF)):
@@ -25393,8 +26219,11 @@ func f7_037ffa7c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_037ffa90(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_4 = param_4 & 0xFFFFFFFF
+	param_5 = param_5 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var a0: int = 0
 	var a3: int = 0
@@ -25412,7 +26241,7 @@ func f7_037ffa90(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	uVar4 = ((0) & 0xFFFFFFFF)
 	while true:
 		a0 = uVar4
-		_t1 = 1 if (((uVar5) & (((((1) << (clampi(_ld(((((((0x3807804) + (iVar3)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, false), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) != ((0) & 0xFFFFFFFF)) else 0
+		_t1 = 1 if (((uVar5) & (((((1) << (mini((_ld(((((((0x3807804) + (iVar3)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, false)) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) != ((0) & 0xFFFFFFFF)) else 0
 		if _t1:
 			uVar2 = ((((((_ld(((((((0x3807804) + (iVar3)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, false)) * (0x54)) & 0xFFFFFFFF)) + (0x38085DC)) & 0xFFFFFFFF)
 			a0 = uVar2
@@ -25532,6 +26361,8 @@ func f7_037ffc48(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037ffcfc(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (_ld(param_1, 1, false) < 0xE):
 		uVar1 = ((0) & 0xFFFFFFFF)
@@ -25547,6 +26378,9 @@ func f7_037ffcfc(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_037ffd48(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (_ld(param_1, 1, false) < 8):
 		uVar1 = ((0) & 0xFFFFFFFF)
@@ -25564,6 +26398,9 @@ func f7_037ffd48(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 
 func f7_037ffd9c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	_st(((((((param_1) + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, ((0) & 0xFF))
@@ -25579,6 +26416,9 @@ func f7_037ffd9c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_037ffdd8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var bVar2: int = 0
 	var cVar3: int = 0
@@ -25928,7 +26768,9 @@ func f7_038003b8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_03800438(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	param_4 = (((param_4) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var uVar1: int = 0
 	var bVar2: int = 0
@@ -26076,7 +26918,7 @@ func f7_03800438(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				_pc = 33
 				continue
 			33:
-				bVar11 = (((1 if (uVar6 == 0xA0) else 0)) & 0xFF)
+				bVar11 = (((1 if (uVar6 == ((0xA0) & 0xFFFFFFFF)) else 0)) & 0xFF)
 				_pc = 34 if (bVar11 != 0) else 35
 				continue
 			34:
@@ -26087,7 +26929,7 @@ func f7_03800438(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				_pc = 35
 				continue
 			35:
-				bVar12 = (((1 if (uVar6 == 0xA1) else 0)) & 0xFF)
+				bVar12 = (((1 if (uVar6 == ((0xA1) & 0xFFFFFFFF)) else 0)) & 0xFF)
 				_pc = 36 if (bVar12 != 0) else 37
 				continue
 			36:
@@ -26538,7 +27380,7 @@ func f7_03800438(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				_pc = 137
 				continue
 			146:
-				_st(param_1, 1, ((((((_ld(param_1, 1, false)) & (0xBF))) | ((((((1 if (_ld(psVar7, 2, true) == uVar4) else 0)) << (6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFF))
+				_st(param_1, 1, ((((((_ld(param_1, 1, false)) & (0xBF))) | ((((((1 if (((_ld(psVar7, 2, true)) & 0xFFFFFFFF) == uVar4) else 0)) << (6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFF))
 				_pc = 137
 				continue
 			147:
@@ -26558,7 +27400,7 @@ func f7_03800438(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				_pc = 137
 				continue
 			151:
-				_st(param_1, 1, ((((((_ld(param_1, 1, false)) & (0xBF))) | ((((((1 if (_ld(psVar7, 2, true) != uVar4) else 0)) << (6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFF))
+				_st(param_1, 1, ((((((_ld(param_1, 1, false)) & (0xBF))) | ((((((1 if (((_ld(psVar7, 2, true)) & 0xFFFFFFFF) != uVar4) else 0)) << (6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFF))
 				_pc = 137
 				continue
 			152:
@@ -26585,14 +27427,14 @@ func f7_03800438(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				_pc = 143
 				continue
 			159:
-				_st(psVar7, 2, (((((_ld(psVar7, 2, true)) >> (clampi(((((-(uVar4)) & 0xFFFFFFFF)) & (0xFF)), 0, 63)))) + 0x8000 & 0xFFFF) - 0x8000))
+				_st(psVar7, 2, (((((_ld(psVar7, 2, true)) >> (mini((((((-(uVar4)) & 0xFFFFFFFF)) & (0xFF))) & 0xFF, 63)))) + 0x8000 & 0xFFFF) - 0x8000))
 				_pc = 160
 				continue
 			160:
 				_pc = 137
 				continue
 			161:
-				_st(psVar7, 2, (((((((_ld(psVar7, 2, true)) << (clampi(((uVar4) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 0x8000 & 0xFFFF) - 0x8000))
+				_st(psVar7, 2, (((((((_ld(psVar7, 2, true)) << (mini((((uVar4) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + 0x8000 & 0xFFFF) - 0x8000))
 				_pc = 160
 				continue
 			162:
@@ -26880,9 +27722,11 @@ func f7_03800438(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03800dec(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_4 = ((param_4) & 0xFF)
+	param_5 = param_5 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -27081,6 +27925,7 @@ func f7_0380117c(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_038011e4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var iVar2: int = 0
 	iVar2 = 0
@@ -27134,6 +27979,7 @@ func f7_03801298(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_038012c4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var iVar2: int = 0
 	var iVar3: int = 0
@@ -27215,6 +28061,7 @@ func f7_03801384(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 func f7_038013c0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var uVar2: int = 0
 	var iVar3: int = 0
@@ -27235,6 +28082,8 @@ func f7_038013c0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_03801430(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var piVar1: int = 0
 	var iVar2: int = 0
 	_st(param_1, 1, ((((_ld(param_1, 1, false)) & (0xFB))) & 0xFF))
@@ -27269,6 +28118,7 @@ func f7_03801430(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_038014e0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	_st(((((((param_1) + (0x24)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, param_2)
 	_st(((((((param_1) + (0x28)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, ((((_ld(((((((param_1) + (0x24)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true)) + (param_3)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
@@ -27276,6 +28126,7 @@ func f7_038014e0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_038014f4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	_st((param_1 + (0x24)), 1, ((0) & 0xFF))
 	_st((param_1 + (0x25)), 1, ((0) & 0xFF))
 	_st((param_1 + (0x26)), 1, ((0) & 0xFF))
@@ -27331,6 +28182,7 @@ func f7_038014f4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 func f7_038015e8(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var uVar2: int = 0
 	var sVar3: int = 0
@@ -27417,12 +28269,14 @@ func f7_03801750(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_038017a0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	if ((param_1 < _ld(0x38085C0, 4, false)) or (_ld((0x38085C0 + (1) * 4), 4, false) <= param_1)):
 		f7_038017f0(param_1)
 	return _ld((((0x38085C8) + ((((param_1) - (_ld(0x38085C0, 4, false))) & 0xFFFFFFFF))) & 0xFFFFFFFF), 1, false)
 	return 0
 
 func f7_038017f0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var puVar2: int = 0
 	puVar1 = 0x38085C0
@@ -27438,6 +28292,7 @@ func f7_038017f0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_0380182c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_4 = (((param_4) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_5 = (((param_5) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
@@ -27473,6 +28328,7 @@ func f7_0380182c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 func f7_038018d0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	param_4 = (((param_4) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var iVar1: int = 0
 	iVar1 = ((((((((param_1) * (0x24)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0x3808B1C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
@@ -27488,6 +28344,8 @@ func f7_038018d0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_0380191c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var pbVar2: int = 0
 	var iVar3: int = 0
@@ -27506,6 +28364,8 @@ func f7_0380191c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_0380197c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var iVar3: int = 0
@@ -27540,6 +28400,7 @@ func f7_0380197c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_03801a18(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = ((param_3) & 0xFFFF)
 	var pbVar1: int = 0
 	var iVar2: int = 0
@@ -27568,6 +28429,8 @@ func f7_03801a18(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 
 func f7_03801a90(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var pbVar2: int = 0
 	var pbVar3: int = 0
@@ -27602,6 +28465,7 @@ func f7_03801a90(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 
 func f7_03801b2c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -27682,6 +28546,7 @@ func f7_03801b2c(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_03801bf8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var iVar3: int = 0
@@ -27703,6 +28568,7 @@ func f7_03801bf8(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_03801c7c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var pbVar1: int = 0
 	var iVar2: int = 0
 	pbVar1 = (((0x3808B1C) + ((((param_1) * (0x24)) & 0xFFFFFFFF))) & 0xFFFFFFFF)
@@ -27711,13 +28577,16 @@ func f7_03801c7c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 		iVar2 = _ld(0x38085D8, 4, true)
 		pbVar1 = 0x38085D8
 		if (iVar2 != 0):
-			pbVar1 = ((_ld(((((((iVar2) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) & ((((~(((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
+			pbVar1 = ((_ld(((((((iVar2) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) & ((((~(((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))
 			_st(((((((iVar2) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, pbVar1)
 	return pbVar1
 	return 0
 
 func f7_03801cd8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_03801d14(param_1, param_2, param_3, param_4)
 	uVar1 = f7_03801cf4(param_1)
@@ -27733,7 +28602,10 @@ func f7_03801cf4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_03801d14(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_4 = param_4 & 0xFFFFFFFF
 	var cVar1: int = 0
 	var uVar2: int = 0
 	var piVar3: int = 0
@@ -27781,7 +28653,7 @@ func f7_03801d14(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 		iVar5 = _ld(0x38085D8, 4, true)
 		piVar3 = 0x38085D8
 		if (iVar5 != 0):
-			piVar3 = ((((_ld(((((((iVar5) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) | (((((1) << (clampi(((param_1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
+			piVar3 = ((((_ld(((((((iVar5) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) | (((((1) << (mini((((param_1) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
 			_st(((((((iVar5) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, piVar3)
 	return piVar3
 	return 0
@@ -27805,7 +28677,7 @@ func f7_03801e68(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 					f7_038012c4(pbVar5)
 				f7_03800ff8((((pbVar5) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
 			if (((((((_ld(pbVar5, 1, false)) << (0x1F)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 0):
-				uVar3 = ((((uVar3) | (((((1) << (clampi(((uVar4) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
+				uVar3 = ((((uVar3) | (((((1) << (mini((((uVar4) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
 		uVar4 = (((uVar4) + (1)) & 0xFFFFFFFF)
 		if not ((((uVar4) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 0x10):
 			break
@@ -27843,6 +28715,7 @@ func f7_03801f08(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 func f7_03801f74(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	iVar1 = _ld(((((((((((param_1) + (((((param_2) * (8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (0x18)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true)
@@ -27857,9 +28730,12 @@ func f7_03801f74(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_03801fb4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, param_6: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFF)
 	param_3 = ((param_3) & 0xFF)
+	param_4 = param_4 & 0xFFFFFFFF
 	param_5 = (((param_5) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_6 = param_6 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var iVar3: int = 0
@@ -28000,7 +28876,9 @@ func f7_038020dc(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_03802124(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var iVar2: int = 0
 	var iVar3: int = 0
@@ -28285,7 +29163,7 @@ func f7_038022a8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 		while true:
 			bVar2 = f7_037feb8c(uVar6)
 			if (bVar2 != 0):
-				uVar5 = ((((uVar5) | (((((((1) << (clampi(((uVar6) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFFF))))) & 0xFFFFFFFF)
+				uVar5 = ((((uVar5) | (((((((1) << (mini((((uVar6) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFFF))))) & 0xFFFFFFFF)
 			uVar6 = (((uVar6) + (1)) & 0xFFFFFFFF)
 			if not ((((uVar6) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 0x10):
 				break
@@ -28345,6 +29223,7 @@ func f7_038023b4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_038023f4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var lVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -28368,13 +29247,17 @@ func f7_038023f4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	else:
 		lVar7 = f7_037fd264()
 		lVar7 = (lVar7) + (lVar1)
-		f7_037fd5e0(((puVar3) + (0x14)), (((lVar7) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), ((((lVar7) >> (0x20))) & 0xFFFFFFFF), uVar5, iVar4, 0x3802384, uVar2)
+		f7_037fd5e0(((puVar3) + (0x14)), (((lVar7) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), ((((lVar7) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF), uVar5, iVar4, 0x3802384, uVar2)
 	_st(puVar3, 1, ((1) & 0xFF))
 	return ((1) & 0xFFFFFFFF)
 	return 0
 
 func f7_038024bc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, param_5: int = 0, param_6: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
+	param_5 = param_5 & 0xFFFFFFFF
 	param_6 = ((param_6) & 0xFF)
 	var puVar1: int = 0
 	var in_stack_00000005: int = 0
@@ -28407,6 +29290,7 @@ func f7_03802518(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_03802544(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	f7_037fe24c(0x38085DC, param_1, 0x1180)
@@ -28424,6 +29308,10 @@ func f7_03802544(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_038025b0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	f7_037fdf5c()
@@ -28453,7 +29341,9 @@ func f7_038025b0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03802674(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = ((param_2) & 0xFF)
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -28488,6 +29378,7 @@ func f7_03802674(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_03802768(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var uVar1: int = 0
 	var uVar2: int = 0
@@ -28505,6 +29396,7 @@ func f7_03802768(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_038027b0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_3 = (((param_3) + 0x8000 & 0xFFFF) - 0x8000)
 	var uVar1: int = 0
@@ -28523,6 +29415,7 @@ func f7_038027b0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_03802808(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x8000 & 0xFFFF) - 0x8000)
 	var iVar1: int = 0
 	var uVar2: int = 0
@@ -28546,6 +29439,8 @@ func f7_03802850(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_03802868(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_037fdf5c()
 	if (param_2 < ((0x2000000) & 0xFFFFFFFF)):
@@ -28751,6 +29646,7 @@ func f7_03802d34(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_03802d74(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	if (_ld(0x3809790, 4, true) == 0):
 		_st(0x3809790, 4, 1)
 		param_1 = f7_03802da8(param_1)
@@ -28758,6 +29654,7 @@ func f7_03802d74(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_03802da8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -28775,6 +29672,10 @@ func f7_03802da8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_03802e00(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	iVar1 = 0x38097C0
@@ -28787,6 +29688,7 @@ func f7_03802e00(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03802e48(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	_st(0x38097AC, 4, param_1)
 	return param_1
 	return 0
@@ -28817,6 +29719,10 @@ func f7_03802e58(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_03802f00(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	f7_0380356c(param_1, param_2, param_3, param_4)
 	f7_038033a0()
@@ -28827,7 +29733,10 @@ func f7_03802f00(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03802f50(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var puVar2: int = 0
 	var _t1: int = 0
@@ -28850,7 +29759,10 @@ func f7_03802f50(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03802ff0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -28881,7 +29793,10 @@ func f7_03802ff0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_038030c0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var puVar3: int = 0
@@ -28912,6 +29827,10 @@ func f7_038030c0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03803190(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	f7_0380356c(param_1, param_2, param_3, param_4)
@@ -28963,6 +29882,8 @@ func f7_038031f8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_038032f4(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var _t1: int = 0
@@ -28998,6 +29919,9 @@ func f7_038033a0(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 
 func f7_038034dc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var a0: int = 0
 	var puVar2: int = 0
@@ -29033,6 +29957,10 @@ func f7_038034dc(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_0380356c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = f7_03803584(0, 0x316, param_3, param_4)
 	return uVar1
@@ -29041,6 +29969,8 @@ func f7_0380356c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 func f7_03803584(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var puVar2: int = 0
 	var extraout_r1: int = 0
@@ -29088,6 +30018,7 @@ func f7_03803584(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03803664(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	_st(0x3809DA4, 4, param_1)
 	return param_1
 	return 0
@@ -29111,6 +30042,7 @@ func f7_03803674(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_038036e0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var iVar2: int = 0
 	var iVar3: int = 0
@@ -29157,6 +30089,10 @@ func f7_03803744(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_038037c0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var extraout_r1: int = 0
@@ -29167,7 +30103,7 @@ func f7_038037c0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	var lVar4: int = 0
 	puVar1 = 0x38097C0
 	lVar4 = f7_037fdf5c()
-	uVar2 = ((((lVar4) >> (0x20))) & 0xFFFFFFFF)
+	uVar2 = ((((lVar4) >> 32 & 0xFFFFFFFF)) & 0xFFFFFFFF)
 	while (((_ld((puVar1 + (0x32) * 4), 4, false)) & (4)) != ((0) & 0xFFFFFFFF)):
 		f7_037fc264(((puVar1) + (0x31) * 4), uVar2, param_3)
 		uVar2 = extraout_r1
@@ -29192,6 +30128,9 @@ func f7_038037c0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03803888(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var iVar2: int = 0
 	var uVar3: int = 0
@@ -29270,6 +30209,8 @@ func f7_03803960(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_03803a58(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var puVar1: int = 0
 	while true:
 		pass
@@ -29317,6 +30258,10 @@ func f7_03803af8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_03803b90(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var bVar1: int = 0
 	var a0: int = 0
 	var uVar2: int = 0
@@ -29359,7 +30304,7 @@ func f7_03803b90(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 				continue
 			6:
 				_st((a0 + (0x2F) * 4), 4, (((piVar4) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
-				f7_037fc264(((0) & 0xFFFFFFFF), (((((lVar6) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), param_3)
+				f7_037fc264(((0) & 0xFFFFFFFF), (((((lVar6) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), param_3)
 				lVar6 = (extraout_r1) << (0x20)
 				_pc = 3
 				continue
@@ -29557,7 +30502,9 @@ func f7_03803b90(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_03803d84(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var puVar2: int = 0
 	var iVar3: int = 0
@@ -29751,6 +30698,9 @@ func f7_03803d84(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_03803e64(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var p1: int = 0
 	var p2: int = 0
@@ -29764,6 +30714,10 @@ func f7_03803e64(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03803eac(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var extraout_r1: int = 0
 	var extraout_r1_00: int = 0
@@ -29811,13 +30765,17 @@ func f7_03803ecc(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 
 func f7_03803fa4(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	var bVar1: int = 0
-	bVar1 = (((1 if (((_ld(0x4000214, 4, false)) & (0x100000)) == 0) else 0)) & 0xFF)
+	bVar1 = (((1 if (((_ld(0x4000214, 4, false)) & (0x100000)) == ((0) & 0xFFFFFFFF)) else 0)) & 0xFF)
 	if (not (bVar1 != 0)):
 		_st(0x3809FE8, 4, ((1) & 0xFFFFFFFF))
 	return bVar1
 	return 0
 
 func f7_03803fd0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var iVar3: int = 0
 	var uVar4: int = 0
@@ -29828,11 +30786,15 @@ func f7_03803fd0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	iVar1 = _ld(piVar2, 4, true)
 	iVar3 = (((f7_038037c0(iVar1, param_2, param_3, param_4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	uVar4 = (((1 if (iVar3 == iVar1) else 0)) & 0xFFFFFFFF)
-	_st(0x3809FE8, 4, (((1 if (uVar4 == 0) else 0)) & 0xFFFFFFFF))
+	_st(0x3809FE8, 4, (((1 if (uVar4 == ((0) & 0xFFFFFFFF)) else 0)) & 0xFFFFFFFF))
 	return uVar4
 	return 0
 
 func f7_03804038(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	if (_ld(0x3809FE8, 4, true) == 0):
 		if (((_ld(0x27FFC1F, 1, false)) & (1)) == 0):
 			f7_03803fa4()
@@ -29842,6 +30804,10 @@ func f7_03804038(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03804088(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (((param_2) & (0x3F)) == ((1) & 0xFFFFFFFF)):
 		uVar1 = f7_03803eac(1, param_2, param_3, param_4)
@@ -29895,6 +30861,7 @@ func f7_0380418c(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0
 	return _hle(0x380418C, a0, a1, a2, a3, a4, a5, a6, a7)
 
 func f7_03804190(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = (((param_1) - (((0x55555555) & (((param_1) >> (1)))))) & 0xFFFFFFFF)
 	uVar1 = (((((uVar1) & (0x33333333))) + (((0x33333333) & (((uVar1) >> (2)))))) & 0xFFFFFFFF)
@@ -29948,6 +30915,10 @@ func f7_038042b0(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_038042d8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var iVar3: int = 0
@@ -29994,6 +30965,7 @@ func f7_038043ac(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_038043f0(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var puVar1: int = 0
 	puVar1 = 0x3809FF0
 	_st(0x3809FF0, 4, ((1) & 0xFFFFFFFF))
@@ -30016,6 +30988,8 @@ func f7_03804408(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_03804424(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var unaff_r4: int = 0
@@ -30143,6 +31117,8 @@ func f7_038044f8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_03804564(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var piVar2: int = 0
 	var uVar3: int = 0
@@ -30162,6 +31138,7 @@ func f7_03804564(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_038045c8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var iVar2: int = 0
 	var psVar3: int = 0
@@ -30218,6 +31195,7 @@ func f7_038046e8(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_03804730(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var local_10: int = 0
@@ -30234,6 +31212,9 @@ func f7_03804730(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_038047a8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var p1: int = 0
 	var iVar2: int = 0
@@ -30269,7 +31250,7 @@ func f7_038047a8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 						uVar8 = f7_038074f8((((uVar6) * (p1)) & 0xFFFFFFFF), _ld(((((((param_1) + (8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false))
 						uVar8 = f7_038074f8(((((_ld(((((((param_1) + (0xC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, true)) + ((((uVar8) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), p1)
 						iVar7 = ((((((iVar1) + ((((uVar6) * (2)) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
-						_st(((((((iVar7) + (0xCC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((((uVar8) >> (0x20))) + 0x8000 & 0xFFFF) - 0x8000))
+						_st(((((((iVar7) + (0xCC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((((uVar8) >> 32 & 0xFFFFFFFF)) + 0x8000 & 0xFFFF) - 0x8000))
 						f7_037fdc88(((((((uVar6) * (0x28)) & 0xFFFFFFFF)) + (iVar2)) & 0xFFFFFFFF), _ld(((((((iVar7) + (0xCC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, true), 0xA, uVar3, uVar6)
 						uVar6 = (((uVar6) + (1)) & 0xFFFFFFFF)
 					f7_03804424(((_ld(((((((param_1) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) & (0xFFFF)), 0)
@@ -30331,6 +31312,7 @@ func f7_038047a8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_038049dc(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var pbVar1: int = 0
 	var pbVar2: int = 0
@@ -30371,6 +31353,10 @@ func f7_038049dc(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_03804ad0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var puVar3: int = 0
@@ -30517,7 +31503,9 @@ func f7_03804c90(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_03804da0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_3 = param_3 & 0xFFFFFFFF
 	var cVar1: int = 0
 	var bVar2: int = 0
 	var uVar3: int = 0
@@ -30601,8 +31589,10 @@ func f7_03804da0(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int 
 	return 0
 
 func f7_03804ff0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	param_2 = (((param_2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	param_3 = (((param_3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var puVar2: int = 0
 	var puVar3: int = 0
@@ -30770,6 +31760,9 @@ func f7_038051e8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 
 func f7_03805344(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var puVar2: int = 0
 	var bVar3: int = 0
@@ -30835,6 +31828,7 @@ func f7_03805344(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_038054cc(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var uVar3: int = 0
@@ -30912,6 +31906,9 @@ func f7_038056a0(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_038056dc(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = _icall(0x3805708, ((param_3) & (0xFFFF)))
 	return uVar1
@@ -30986,6 +31983,9 @@ func f7_03805888(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_038058a4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var piVar1: int = 0
 	if (param_1 == 1):
 		f7_03805738(0x10)
@@ -31004,6 +32004,10 @@ func f7_038058a4(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_0380590c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var extraout_r1: int = 0
 	var extraout_r1_00: int = 0
 	var extraout_r1_01: int = 0
@@ -31066,6 +32070,10 @@ func f7_0380590c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03805a40(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var uVar2: int = 0
 	var p1: int = 0
@@ -31134,6 +32142,10 @@ func f7_03805a40(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03805c0c(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	p0 = p0 & 0xFFFFFFFF
+	p1 = p1 & 0xFFFFFFFF
+	p2 = p2 & 0xFFFFFFFF
+	p3 = p3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = f7_03804136(p0, p1, p2, p3)
 	return uVar1
@@ -31179,8 +32191,8 @@ func f7_03805c4c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 			uVar9 = f7_038074f8(_ld(0x380A568, 4, false), _ld(((((((iVar5) + (0xA)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false))
 			puVar2 = 0x380A568
 			uVar4 = ((uVar9) & 0xFFFFFFFF)
-			bVar7 = (((1 if (((_ld(((((((iVar5) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) & (((0x80000000) >> (clampi(((uVar4) & (0xFF)), 0, 63))))) == 0) else 0)) & 0xFF)
-			bVar8 = (((1 if (((_ld(((((((iVar1) + (iVar6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) & (((((((((((0) >> (clampi(((uVar4) & (0xFF)), 0, 63)))) | ((((((-(0x80000000)) & 0xFFFFFFFF)) << (clampi((((((0x20) - (uVar4)) & 0xFFFFFFFF)) & (0xFF)), 0, 63))) & 0xFFFFFFFF)))) & 0xFFFFFFFF)) | (((0x80000000) >> (clampi((((((uVar4) - (0x20)) & 0xFFFFFFFF)) & (0xFF)), 0, 63)))))) & 0xFFFFFFFF))) != 0) else 0)) & 0xFF)
+			bVar7 = (((1 if (((_ld(((((((iVar5) + (4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) & (((0x80000000) >> (mini((((uVar4) & (0xFF))) & 0xFF, 63))))) == ((0) & 0xFFFFFFFF)) else 0)) & 0xFF)
+			bVar8 = (((1 if (((_ld(((((((iVar1) + (iVar6)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)) & (((((((((((0) >> (mini((((uVar4) & (0xFF))) & 0xFF, 63)))) | ((((((-(0x80000000)) & 0xFFFFFFFF)) << (mini(((((((0x20) - (uVar4)) & 0xFFFFFFFF)) & (0xFF))) & 0xFF, 63))) & 0xFFFFFFFF)))) & 0xFFFFFFFF)) | (((0x80000000) >> (mini(((((((uVar4) - (0x20)) & 0xFFFFFFFF)) & (0xFF))) & 0xFF, 63)))))) & 0xFFFFFFFF))) != ((0) & 0xFFFFFFFF)) else 0)) & 0xFF)
 			uVar4 = (((1 if ((not (bVar7 != 0)) or (bVar8 != 0)) else 0)) & 0xFFFFFFFF)
 			if ((bVar7 != 0) and (not (bVar8 != 0))):
 				uVar4 = ((2) & 0xFFFFFFFF)
@@ -31195,6 +32207,7 @@ func f7_03805c4c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_03805d74(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var _t1: int = 0
 	var _fp: int = _sp
@@ -31224,6 +32237,10 @@ func f7_03805d74(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_03805e18(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var extraout_r1: int = 0
 	_st(0x4000304, 2, ((((_ld(0x4000304, 2, false)) & (0xFFFD))) & 0xFFFF))
@@ -31233,6 +32250,7 @@ func f7_03805e18(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03805e50(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var puVar1: int = 0
 	_st(0x380A574, 4, ((0) & 0xFFFFFFFF))
 	_st(0x380A578, 4, param_1)
@@ -31406,6 +32424,7 @@ func f7_03806048(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_038062a4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var iVar1: int = 0
 	iVar1 = 0x380B4B4
 	if (param_1 < ((0x10000) & 0xFFFFFFFF)):
@@ -31428,6 +32447,7 @@ func f7_038062a4(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_03806348(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var puVar3: int = 0
@@ -31638,6 +32658,8 @@ func f7_038069bc(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_03806a28(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var iVar2: int = 0
 	iVar1 = 0x3807C9C
@@ -31654,6 +32676,9 @@ func f7_03806a28(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 
 func f7_03806a50(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var p1: int = 0
 	var p2: int = 0
@@ -31667,6 +32692,8 @@ func f7_03806a50(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03806a98(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (_ld(param_2, 4, true) == 0):
 		f7_037fbca4(param_1)
@@ -31675,6 +32702,10 @@ func f7_03806a98(param_1: int = 0, param_2: int = 0, _x2: int = 0, _x3: int = 0,
 	return 0
 
 func f7_03806ac0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
@@ -31700,6 +32731,7 @@ func f7_03806ac0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03806b30(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	puVar1 = 0x4000204
@@ -31710,6 +32742,7 @@ func f7_03806b30(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_03806b64(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	puVar2 = 0x4000204
@@ -31775,12 +32808,20 @@ func f7_03806d10(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_03806d50(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	p0 = p0 & 0xFFFFFFFF
+	p1 = p1 & 0xFFFFFFFF
+	p2 = p2 & 0xFFFFFFFF
+	p3 = p3 & 0xFFFFFFFF
 	var uVar1: int = 0
 	uVar1 = f7_03804158(p0, p1, p2, p3)
 	return uVar1
 	return 0
 
 func f7_03806d5c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var extraout_r1: int = 0
 	var extraout_r1_00: int = 0
@@ -31896,6 +32937,10 @@ func f7_03806e90(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return 0
 
 func f7_03806f3c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	if (((param_2) & (0x3F)) == ((2) & 0xFFFFFFFF)):
 		uVar1 = f7_03806d5c(2, param_2, param_3, param_4)
@@ -31905,6 +32950,10 @@ func f7_03806f3c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03806f68(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var _t1: int = 0
 	puVar1 = 0x380B514
@@ -31918,6 +32967,10 @@ func f7_03806f68(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03806fa0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	var iVar3: int = 0
@@ -31953,6 +33006,10 @@ func f7_03806fa0(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03807088(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var piVar2: int = 0
 	var extraout_r1: int = 0
@@ -31998,6 +33055,7 @@ func f7_03807954(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_03807a60(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var p0: int = 0
 	var uVar2: int = 0
@@ -32010,18 +33068,18 @@ func f7_03807a60(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	else:
 		uVar3 = ((0) & 0xFFFFFFFF)
 		while true:
-			if not (((((uVar3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 0x10) and (((uVar1) & (((((1) << (clampi(((uVar3) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) == ((0) & 0xFFFFFFFF))):
+			if not (((((uVar3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 0x10) and (((uVar1) & (((((1) << (mini((((uVar3) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) == ((0) & 0xFFFFFFFF))):
 				break
 			pass
 			uVar3 = (((uVar3) + (1)) & 0xFFFFFFFF)
 		uVar4 = ((0xF) & 0xFFFFFFFF)
 		while true:
-			if not ((uVar4 != ((0) & 0xFFFFFFFF)) and (((uVar1) & (((((1) << (clampi(((uVar4) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) == ((0) & 0xFFFFFFFF))):
+			if not ((uVar4 != ((0) & 0xFFFFFFFF)) and (((uVar1) & (((((1) << (mini((((uVar4) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) == ((0) & 0xFFFFFFFF))):
 				break
 			pass
 			uVar4 = (((uVar4) - (1)) & 0xFFFFFFFF)
 		if (((((((uVar4) - (uVar3)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 5):
-			uVar1 = ((((((((1) << (clampi(((uVar3) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFFF))) & 0xFFFFFFFF)
+			uVar1 = ((((((((1) << (mini((((uVar3) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (0xFFFF))) & 0xFFFFFFFF)
 		else:
 			lVar5 = f7_038072ec((((uVar4) + (uVar3)) & 0xFFFFFFFF), 2)
 			uVar2 = ((lVar5) & 0xFFFFFFFF)
@@ -32030,18 +33088,22 @@ func f7_03807a60(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 				if not (p0 < ((((((uVar4) - (uVar3)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)):
 					break
 				lVar5 = f7_038072ec(p0, 2)
-				uVar2 = (((((((p0) * ((((((((((((((lVar5) >> (0x20))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (uVar2)) & 0xFFFFFFFF)
-				if (((uVar1) & (((((1) << (clampi(((uVar2) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) != ((0) & 0xFFFFFFFF)):
+				uVar2 = (((((((p0) * ((((((((((((((lVar5) >> 32 & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + (uVar2)) & 0xFFFFFFFF)
+				if (((uVar1) & (((((1) << (mini((((uVar2) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) != ((0) & 0xFFFFFFFF)):
 					break
 				p0 = ((((p0) + (1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 			if ((((((((uVar4) - (uVar2)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 5) or (((((((uVar2) - (uVar3)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 5)):
-				uVar1 = ((((((((((1) << (clampi(((uVar3) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) | (((((1) << (clampi(((uVar4) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & (0xFFFF))) & 0xFFFFFFFF)
+				uVar1 = ((((((((((1) << (mini((((uVar3) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) | (((((1) << (mini((((uVar4) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & (0xFFFF))) & 0xFFFFFFFF)
 			else:
-				uVar1 = ((((((((((((1) << (clampi(((uVar4) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) | (((((1) << (clampi(((uVar2) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) | (((((1) << (clampi(((uVar3) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & (0xFFFF))) & 0xFFFFFFFF)
+				uVar1 = ((((((((((((1) << (mini((((uVar4) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) | (((((1) << (mini((((uVar2) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) | (((((1) << (mini((((uVar3) & (0xFF))) & 0xFF, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & (0xFFFF))) & 0xFFFFFFFF)
 	return uVar1
 	return 0
 
 func f7_03807b8c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var uVar1: int = 0
 	var puVar2: int = 0
 	f7_037fca00(0x27F8CD4, param_2, param_3)
@@ -32056,6 +33118,10 @@ func f7_03807b8c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return 0
 
 func f7_03807be8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+	param_1 = param_1 & 0xFFFFFFFF
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var puVar1: int = 0
 	var uVar2: int = 0
 	var extraout_r1: int = 0
@@ -32073,6 +33139,9 @@ func f7_03807be8(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 
 func f7_03807c34(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+	param_2 = param_2 & 0xFFFFFFFF
+	param_3 = param_3 & 0xFFFFFFFF
+	param_4 = param_4 & 0xFFFFFFFF
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var p1: int = 0

@@ -498,6 +498,8 @@ int64_t f_0200819c(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_0200820c(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
 	int64_t puVar1 = 0LL;
 	int64_t uVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -521,6 +523,7 @@ int64_t f_0200820c(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_
 }
 
 int64_t f_02008264(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t puVar1 = 0LL;
 	int64_t uVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -539,6 +542,7 @@ int64_t f_02008264(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_020082ac(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t piVar1 = 0LL;
 	int64_t puVar2 = 0LL;
 	int64_t puVar3 = 0LL;
@@ -585,12 +589,13 @@ int64_t f_020082ac(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 	uVar9 = ((uVar9 ^ (0x9D2C5680LL & (rt::shl(uVar9, 7LL) & 0xFFFFFFFFLL))) & 0xFFFFFFFFLL);
 	uVar9 = ((uVar9 ^ (0xEFC60000LL & (rt::shl(uVar9, 15LL) & 0xFFFFFFFFLL))) & 0xFFFFFFFFLL);
 	rt::wr32(c, rt::sub(0x20D53F4LL, 0x2000000LL), (rt::sub((rt::add(rt::add(rt::rd_s32(c, rt::sub(0x20D53F4LL, 0x2000000LL)), 1LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL));
-	return (rt::sub((rt::add(rt::shr(rt::mul(param_1, ((uVar9 ^ rt::shr(uVar9, 18LL)) & 0xFFFFFFFFLL)), 32LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL);
+	return (rt::sub((rt::add((rt::shr(rt::mul(param_1, ((uVar9 ^ rt::shr(uVar9, 18LL)) & 0xFFFFFFFFLL)), 32LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL);
 	return 0LL;
 	return 0;
 }
 
 int64_t f_02008424(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t puVar1 = 0LL;
 	int64_t iVar2 = 0LL;
 	int64_t piVar3 = 0LL;
@@ -636,6 +641,8 @@ int64_t f_0200846c(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_020084e0(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	if ((param_2 == (0LL & 0xFFFFFFFFLL))) {
 		return param_1;
@@ -723,6 +730,7 @@ int64_t f_020084e0(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_
 }
 
 int64_t f_02008ab0(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	if ((param_1 < (245LL & 0xFFFFFFFFLL))) {
 		uVar1 = CALLF(261, f_02009db8, (param_1 & 65535LL), rt::rd_u8(c, rt::sub(0x20DE1CCLL, 0x2000000LL)), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -930,6 +938,10 @@ int64_t f_020091b8(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_02009234(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
 	int64_t iVar1 = 0LL;
 	int64_t uVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -1073,6 +1085,10 @@ int64_t f_020092b0(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_020092b4(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	uVar1 = rt::icall(c, rt::rd_u32(c, rt::sub(0x20D57D0LL, 0x2000000LL)), rt::rd_u32(c, rt::sub(0x20D57D0LL, 0x2000000LL)), param_2, param_3, param_4, 0, 0, 0, 0);
 	return uVar1;
@@ -1114,6 +1130,7 @@ int64_t f_020092d8(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_02009344(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t piVar1 = 0LL;
 	int64_t puVar2 = 0LL;
 	int64_t a1 = 0LL;
@@ -1197,8 +1214,13 @@ int64_t f_02009450(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_020094f4(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t param_5, int64_t param_6, int64_t param_7, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = (param_2 & 65535LL);
 	param_3 = (param_3 & 65535LL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
+	param_5 = (param_5 & 0xFFFFFFFFLL);
+	param_6 = (param_6 & 0xFFFFFFFFLL);
+	param_7 = (param_7 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	int64_t piVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -1383,6 +1405,9 @@ int64_t f_02009840(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 
 int64_t f_02009844(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t param_5, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
 	param_1 = (param_1 & 255LL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
 	param_5 = (param_5 & 65535LL);
 	if (((((param_2 <= rt::rd_u16(c, rt::sub(0x20DE208LL, 0x2000000LL))) && (rt::rd_u16(c, rt::sub(0x20DE208LL, 0x2000000LL)) <= param_3)) && (param_4 <= rt::ld(c, rt::add(0x20DE208LL, rt::mul(1LL, 2LL)), 2LL, 0LL))) && ((rt::ld(c, rt::add(0x20DE208LL, rt::mul(1LL, 2LL)), 2LL, 0LL) <= param_5) && ((rt::rd_u8(c, rt::sub(0x20DE1F4LL, 0x2000000LL)) & param_1) != 0LL)))) {
 		return (1LL & 0xFFFFFFFFLL);
@@ -1399,6 +1424,7 @@ int64_t f_020098b0(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_020098c0(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	int64_t puVar2 = 0LL;
 	puVar2 = 0x20DE208LL;
@@ -1531,6 +1557,9 @@ int64_t f_02009aa0(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_02009b28(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
 	int64_t puVar1 = 0LL;
 	int64_t iVar2 = 0LL;
 	int64_t puVar3 = 0LL;
@@ -1675,6 +1704,8 @@ int64_t f_02009b28(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_02009db8(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
 	if ((rt::rd_s8(c, rt::sub(0x20DE210LL, 0x2000000LL)) != rt::sub((rt::add(rt::neg(1LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL))) {
 		return (0LL & 0xFFFFFFFFLL);
 	}
@@ -1690,6 +1721,7 @@ int64_t f_02009db8(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_
 }
 
 int64_t f_02009e08(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	int64_t iVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -1731,6 +1763,7 @@ int64_t f_02009e08(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_02009ef0(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = rt::sub((rt::add(param_2, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	param_3 = (param_3 & 255LL);
 	int64_t puVar1 = 0LL;
@@ -1821,6 +1854,8 @@ int64_t f_02009ef0(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_0200a118(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
 	param_3 = (param_3 & 255LL);
 	int64_t puVar1 = 0LL;
 	int64_t iVar2 = 0LL;
@@ -2028,6 +2063,8 @@ int64_t f_0200a118(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_0200a648(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
 	int64_t bVar1 = 0LL;
 	int64_t uVar2 = 0LL;
 	int64_t iVar3 = 0LL;
@@ -2107,6 +2144,10 @@ int64_t f_0200a648(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_
 }
 
 int64_t f_0200a788(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
 	int64_t pbVar1 = 0LL;
 	int64_t piVar2 = 0LL;
 	int64_t puVar3 = 0LL;
@@ -2301,6 +2342,7 @@ int64_t f_0200ab18(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_0200ab48(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	int64_t uVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -2389,7 +2431,7 @@ int64_t f_0200ab48(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 				rt::io_write(c, 0x40004A8LL, 4LL, ((((((((((((((rt::shr(uVar17, 3LL) | rt::sub((rt::add(rt::shl(iVar10, 26LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL) | 0x40000000LL) & 0xFFFFFFFFLL) | rt::sub((rt::add(rt::shl(iVar11, 20LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL) | rt::sub((rt::add(rt::shl(iVar15, 23LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL) | rt::sub((rt::add(rt::shl(iVar14, 16LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL) | rt::sub((rt::add(rt::shl(iVar13, 18LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL) | rt::sub((rt::add(rt::shl(iVar12, 29LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL));
 				iVar10 = rt::sub((rt::add(CALLF(304, f_0200c4a8, iVar16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 				uVar17 = (CALLF(303, f_0200c42c, iVar16, rt::rd_u8(c, rt::sub(rt::add(param_1, rt::mul(1LL, 4LL)), 0x2000000LL)), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) & 0xFFFFFFFFLL);
-				rt::io_write(c, 0x40004ACLL, 4LL, rt::shr(uVar17, rt::clampi((rt::sub((rt::add(rt::sub(4LL, ((iVar10 == 2LL) ? 1LL : 0LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 255LL), 0LL, 63LL)));
+				rt::io_write(c, 0x40004ACLL, 4LL, rt::shr(uVar17, rt::mini(((rt::sub((rt::add(rt::sub(4LL, ((iVar10 == 2LL) ? 1LL : 0LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 255LL) & 255LL), 63LL)));
 				piVar5 = 0x20DE224LL;
 				_pc = ((((iVar16 == 3LL) || (iVar16 == 4LL)) || (rt::rd_u8(c, rt::sub((rt::sub((rt::add(rt::add(rt::sub((rt::add(param_1, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL), 5LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)) < 31LL)) ? 13LL : 15LL);
 				continue;
@@ -2504,6 +2546,7 @@ int64_t f_0200ab48(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_0200aebc(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	int64_t uVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -2592,7 +2635,7 @@ int64_t f_0200aebc(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 				rt::io_write(c, 0x40004A8LL, 4LL, ((((((((((((((rt::shr(uVar17, 3LL) | rt::sub((rt::add(rt::shl(iVar10, 26LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL) | 0x40000000LL) & 0xFFFFFFFFLL) | rt::sub((rt::add(rt::shl(iVar11, 20LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL) | rt::sub((rt::add(rt::shl(iVar15, 23LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL) | rt::sub((rt::add(rt::shl(iVar14, 16LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL) | rt::sub((rt::add(rt::shl(iVar13, 18LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL) | rt::sub((rt::add(rt::shl(iVar12, 29LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL));
 				iVar10 = rt::sub((rt::add(CALLF(304, f_0200c4a8, iVar16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 				uVar17 = (CALLF(303, f_0200c42c, iVar16, rt::rd_u8(c, rt::sub(rt::add(param_1, rt::mul(1LL, 4LL)), 0x2000000LL)), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) & 0xFFFFFFFFLL);
-				rt::io_write(c, 0x40004ACLL, 4LL, rt::shr(uVar17, rt::clampi((rt::sub((rt::add(rt::sub(4LL, ((iVar10 == 2LL) ? 1LL : 0LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 255LL), 0LL, 63LL)));
+				rt::io_write(c, 0x40004ACLL, 4LL, rt::shr(uVar17, rt::mini(((rt::sub((rt::add(rt::sub(4LL, ((iVar10 == 2LL) ? 1LL : 0LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 255LL) & 255LL), 63LL)));
 				piVar5 = 0x20DE224LL;
 				_pc = ((((iVar16 == 3LL) || (iVar16 == 4LL)) || (rt::rd_u8(c, rt::sub((rt::sub((rt::add(rt::add(rt::sub((rt::add(param_1, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL), 5LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)) < 31LL)) ? 13LL : 15LL);
 				continue;
@@ -2778,6 +2821,7 @@ int64_t f_0200b420(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_0200b438(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	rt::wr32(c, rt::sub((rt::sub((rt::add(rt::add(rt::rd_s32(c, rt::sub(0x20DE224LL, 0x2000000LL)), 0x1300CLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL), (param_1 & 0xFFFFFFFFLL));
 	return param_1;
 	return 0LL;
@@ -2785,6 +2829,7 @@ int64_t f_0200b438(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_0200b450(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	rt::wr32(c, rt::sub((rt::sub((rt::add(rt::add(rt::rd_s32(c, rt::sub(0x20DE224LL, 0x2000000LL)), 0x13008LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL), (param_1 & 0xFFFFFFFFLL));
 	return param_1;
 	return 0LL;
@@ -2792,6 +2837,7 @@ int64_t f_0200b450(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_0200b468(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	rt::wr32(c, rt::sub((rt::sub((rt::add(rt::add(rt::rd_s32(c, rt::sub(0x20DE224LL, 0x2000000LL)), 0x13004LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL), (param_1 & 0xFFFFFFFFLL));
 	return param_1;
 	return 0LL;
@@ -2799,6 +2845,7 @@ int64_t f_0200b468(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_0200b480(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	rt::wr32(c, rt::sub((rt::sub((rt::add(rt::add(rt::rd_s32(c, rt::sub(0x20DE224LL, 0x2000000LL)), 0x13000LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL), (param_1 & 0xFFFFFFFFLL));
 	return param_1;
 	return 0LL;
@@ -2828,6 +2875,7 @@ int64_t f_0200b498(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_0200b4f4(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t param_5, int64_t param_6, int64_t param_7, int64_t param_8, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = (param_2 & 255LL);
 	param_3 = (param_3 & 65535LL);
 	param_4 = (param_4 & 65535LL);
@@ -3001,6 +3049,8 @@ int64_t f_0200b7cc(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_0200b8bc(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	int64_t uVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -3042,6 +3092,8 @@ int64_t f_0200b8bc(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_
 }
 
 int64_t f_0200b954(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t param_5, int64_t param_6, int64_t param_7, int64_t param_8, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
 	param_3 = rt::sub((rt::add(param_3, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	param_4 = rt::sub((rt::add(param_4, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	param_5 = rt::sub((rt::add(param_5, 32768LL) & 65535LL), 32768LL);
@@ -3710,6 +3762,7 @@ int64_t f_0200b954(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_0200c044(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = (param_2 & 255LL);
 	int64_t iVar1 = 0LL;
 	int64_t bVar2 = 0LL;
@@ -3749,6 +3802,8 @@ int64_t f_0200c044(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_
 }
 
 int64_t f_0200c0b4(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
 	param_3 = (param_3 & 255LL);
 	int64_t iVar1 = 0LL;
 	int64_t bVar2 = 0LL;
@@ -3770,6 +3825,7 @@ int64_t f_0200c0b4(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_0200c0e8(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t bVar1 = 0LL;
 	int64_t iVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -3930,6 +3986,8 @@ int64_t f_0200c314(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 
 int64_t f_0200c35c(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
 	param_1 = rt::sub((rt::add(param_1, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
 	param_4 = rt::sub((rt::add(param_4, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	int64_t uVar1 = 0LL;
 	int64_t uVar2 = 0LL;
@@ -3945,6 +4003,8 @@ int64_t f_0200c35c(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 
 int64_t f_0200c3c4(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
 	param_1 = rt::sub((rt::add(param_1, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
 	param_4 = rt::sub((rt::add(param_4, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	int64_t uVar1 = 0LL;
 	int64_t uVar2 = 0LL;
@@ -3987,6 +4047,7 @@ int64_t f_0200c4a8(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_0200c4b8(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t piVar1 = 0LL;
 	int64_t piVar2 = 0LL;
 	int64_t piVar3 = 0LL;
@@ -4041,6 +4102,7 @@ int64_t f_0200c4b8(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_0200c68c(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = rt::sub((rt::add(param_2, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	param_3 = rt::sub((rt::add(param_3, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	param_4 = rt::sub((rt::add(param_4, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
@@ -4057,7 +4119,7 @@ int64_t f_0200c68c(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 		uVar4 = (0LL & 0xFFFFFFFFLL);
 	}
 	else {
-		uVar4 = (rt::shr(rt::sub((rt::add((rt::mul(rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20CF9E0LL, rt::sub((rt::add(rt::mul(param_3, 2LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)), rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20CF9E0LL, rt::sub((rt::add(rt::mul(param_4, 2LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL))) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL), rt::clampi((rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20CF9C8LL, rt::sub((rt::add(rt::mul(param_2, 2LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)) & 255LL), 0LL, 63LL)) & 0xFFFFFFFFLL);
+		uVar4 = (rt::shr(rt::sub((rt::add((rt::mul(rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20CF9E0LL, rt::sub((rt::add(rt::mul(param_3, 2LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)), rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20CF9E0LL, rt::sub((rt::add(rt::mul(param_4, 2LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL))) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL), rt::mini(((rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20CF9C8LL, rt::sub((rt::add(rt::mul(param_2, 2LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)) & 255LL) & 255LL), 63LL)) & 0xFFFFFFFFLL);
 	}
 	if ((uVar4 == (0LL & 0xFFFFFFFFLL))) {
 		(void)CALLF(2989, f_020ab3e8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -4110,6 +4172,7 @@ int64_t f_0200c68c(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_0200c820(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = rt::sub((rt::add(param_2, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	param_3 = rt::sub((rt::add(param_3, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	param_4 = rt::sub((rt::add(param_4, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
@@ -4126,7 +4189,7 @@ int64_t f_0200c820(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 		uVar4 = (0LL & 0xFFFFFFFFLL);
 	}
 	else {
-		uVar4 = (rt::shr(rt::sub((rt::add((rt::mul(rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20CF9E0LL, rt::sub((rt::add(rt::mul(param_3, 2LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)), rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20CF9E0LL, rt::sub((rt::add(rt::mul(param_4, 2LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL))) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL), rt::clampi((rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20CF9C8LL, rt::sub((rt::add(rt::mul(param_2, 2LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)) & 255LL), 0LL, 63LL)) & 0xFFFFFFFFLL);
+		uVar4 = (rt::shr(rt::sub((rt::add((rt::mul(rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20CF9E0LL, rt::sub((rt::add(rt::mul(param_3, 2LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)), rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20CF9E0LL, rt::sub((rt::add(rt::mul(param_4, 2LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL))) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL), rt::mini(((rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20CF9C8LL, rt::sub((rt::add(rt::mul(param_2, 2LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)) & 255LL) & 255LL), 63LL)) & 0xFFFFFFFFLL);
 	}
 	if ((uVar4 == (0LL & 0xFFFFFFFFLL))) {
 		(void)CALLF(2989, f_020ab3e8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -4202,6 +4265,7 @@ int64_t f_0200c9c0(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 int64_t f_0200ca08(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
 	param_1 = rt::sub((rt::add(param_1, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	param_2 = rt::sub((rt::add(param_2, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
 	int64_t iVar1 = 0LL;
 	int64_t iVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -6503,6 +6567,9 @@ int64_t f_0200e344(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 
 int64_t f_0200e570(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
 	param_1 = rt::sub((rt::add(param_1, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	int64_t uVar2 = 0LL;
 	int64_t pbVar3 = 0LL;
@@ -7511,6 +7578,7 @@ int64_t f_0200e570(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_0200f9dc(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = rt::sub((rt::add(param_2, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	int64_t uVar1 = 0LL;
 	if ((param_2 == 0LL)) {
@@ -7586,6 +7654,7 @@ int64_t f_0200fa64(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_0200fb04(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t pcVar1 = 0LL;
 	int64_t piVar2 = 0LL;
 	int64_t puVar3 = 0LL;
@@ -7691,6 +7760,10 @@ int64_t f_0200fcf8(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_0200fd68(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
 	int64_t iVar1 = 0LL;
 	int64_t in_lr = 0LL;
 	int64_t uVar2 = 0LL;
@@ -7716,6 +7789,10 @@ int64_t f_0200fd68(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_0200fde4(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	int64_t unaff_r4 = 0LL;
 	int64_t in_lr = 0LL;
@@ -7738,6 +7815,7 @@ int64_t f_0200fde4(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_0200fe48(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t iVar1 = 0LL;
 	if (((rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20DE2A0LL, 160LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)) & 1LL) == 0LL)) {
 		(void)CALLF(2708, f_020a4568, 0x20DE33CLL, param_1, 0LL, 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -7753,6 +7831,7 @@ int64_t f_0200fe48(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_0200fe98(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t bVar1 = 0LL;
 	int64_t _t1 = 0LL;
 	_t1 = (((rt::rd_u16(c, rt::sub((rt::sub((rt::add(rt::add(0x20DE2A0LL, 160LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)) & 1LL) != 0LL) ? 1LL : 0LL);
@@ -7785,6 +7864,8 @@ int64_t f_0200fee0(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_0200ff2c(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	int64_t iVar2 = 0LL;
 	int64_t bVar3 = 0LL;
@@ -7812,6 +7893,9 @@ int64_t f_0200ff50(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_0200ff68(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	uVar1 = CALLF(2671, f_020a2b64, 0x20DE334LL, param_3, 0xFFFFFFFFLL, 0xFFFFFFFFLL, param_1, param_2, 0, 0, 0, 0, 0, 0);
 	return uVar1;
@@ -7820,6 +7904,8 @@ int64_t f_0200ff68(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_0200ff9c(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	uVar1 = CALLF(2672, f_020a2c20, 0x20DE334LL, param_1, param_2, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 	return uVar1;
@@ -7828,6 +7914,7 @@ int64_t f_0200ff9c(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_
 }
 
 int64_t f_0200ffbc(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t bVar1 = 0LL;
 	bVar1 = CALLF(2666, f_020a28e0, param_1, rt::rd_u32(c, rt::sub((rt::sub((rt::add(rt::add(0x20DE2A0LL, 140LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 	return bVar1;
@@ -7836,6 +7923,7 @@ int64_t f_0200ffbc(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_0200ffec(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t bVar1 = 0LL;
 	bVar1 = CALLF(2667, f_020a2918, param_1, rt::rd_u32(c, rt::sub((rt::sub((rt::add(rt::add(0x20DE2A0LL, 140LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 	return bVar1;
@@ -7870,6 +7958,9 @@ int64_t f_02010044(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_0201005c(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
 	int64_t puVar1 = 0LL;
 	(void)CALLF(2558, f_0209fdf0, param_1, param_2, param_3, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 	if ((rt::ld(c, rt::add(0x20DE2A0LL, rt::mul(37LL, 4LL)), 4LL, 0LL) != (0LL & 0xFFFFFFFFLL))) {
@@ -7899,6 +7990,7 @@ int64_t f_0201005c(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_02010124(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = rt::sub((rt::add(param_2, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	param_3 = (param_3 & 65535LL);
 	int64_t puVar1 = 0LL;
@@ -7957,6 +8049,7 @@ int64_t f_02010268(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_02010278(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	rt::wr32(c, rt::sub(0x20DE35CLL, 0x2000000LL), (param_1 & 0xFFFFFFFFLL));
 	return param_1;
 	return 0LL;
@@ -7964,6 +8057,7 @@ int64_t f_02010278(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_02010288(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	rt::wr32(c, rt::sub(0x20DE358LL, 0x2000000LL), (param_1 & 0xFFFFFFFFLL));
 	return param_1;
 	return 0LL;
@@ -8025,6 +8119,7 @@ int64_t f_02010308(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_02010318(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	rt::wr32(c, rt::sub(0x20DE360LL, 0x2000000LL), (param_1 & 0xFFFFFFFFLL));
 	return param_1;
 	return 0LL;
@@ -8181,7 +8276,10 @@ int64_t f_020105c0(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_02010644(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = rt::sub((rt::add(param_2, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
 	int64_t puVar1 = 0LL;
 	int64_t iVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -8224,7 +8322,10 @@ int64_t f_02010644(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_020106b8(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = rt::sub((rt::add(param_2, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
 	int64_t puVar1 = 0LL;
 	int64_t iVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -8363,8 +8464,10 @@ int64_t f_02010900(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_02010950(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
 	param_3 = rt::sub((rt::add(param_3, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
-	return rt::shr(rt::sub((rt::add((rt::shl((rt::mul(rt::ld(c, (rt::add(0x20CFA0CLL, (rt::mul((param_1 & 7LL), 2LL) & 0xFFFFFFFFLL)) & 0xFFFFFFFFLL), 2LL, 0LL), rt::ld(c, (rt::add(0x20CFA0CLL, (rt::mul((param_2 & 7LL), 2LL) & 0xFFFFFFFFLL)) & 0xFFFFFFFFLL), 2LL, 0LL)) & 0xFFFFFFFFLL), rt::clampi(rt::ld(c, (rt::sub((rt::add(rt::add(0x20CFA04LL, param_3), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 1LL, 1LL), 0LL, 63LL)) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL), 2LL);
+	return rt::shr(rt::sub((rt::add((rt::shl((rt::mul(rt::ld(c, (rt::add(0x20CFA0CLL, (rt::mul((param_1 & 7LL), 2LL) & 0xFFFFFFFFLL)) & 0xFFFFFFFFLL), 2LL, 0LL), rt::ld(c, (rt::add(0x20CFA0CLL, (rt::mul((param_2 & 7LL), 2LL) & 0xFFFFFFFFLL)) & 0xFFFFFFFFLL), 2LL, 0LL)) & 0xFFFFFFFFLL), rt::mini((rt::ld(c, (rt::sub((rt::add(rt::add(0x20CFA04LL, param_3), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 1LL, 1LL) & 255LL), 63LL)) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL), 2LL);
 	return 0LL;
 	return 0;
 }
@@ -8439,6 +8542,9 @@ int64_t f_02010ad8(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_
 }
 
 int64_t f_02010ae0(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
 	int64_t piVar1 = 0LL;
 	piVar1 = 0x20DE380LL;
 	if ((rt::ld(c, (rt::sub((rt::add(rt::add(rt::rd_s32(c, rt::sub(0x20DE380LL, 0x2000000LL)), 1965LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 1LL, 0LL) < 32LL)) {
@@ -8456,6 +8562,8 @@ int64_t f_02010ae0(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_02010b6c(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
 	int64_t piVar1 = 0LL;
 	int64_t uVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -8482,6 +8590,7 @@ int64_t f_02010b6c(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_
 }
 
 int64_t f_02010c2c(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t bVar1 = 0LL;
 	int64_t piVar2 = 0LL;
 	int64_t uVar3 = 0LL;
@@ -8589,7 +8698,9 @@ int64_t f_02010d28(Ctx &c, int64_t param_1, int64_t param_2, int64_t _x2, int64_
 }
 
 int64_t f_02010e54(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = rt::sub((rt::add(param_2, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
 	param_4 = rt::sub((rt::add(param_4, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	int64_t iVar1 = 0LL;
 	int64_t piVar2 = 0LL;
@@ -8631,7 +8742,9 @@ int64_t f_02010e54(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_02010fb4(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = rt::sub((rt::add(param_2, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
 	int64_t iVar1 = 0LL;
 	int64_t piVar2 = 0LL;
 	if (((rt::ld(c, (rt::sub((rt::add(rt::add(rt::rd_s32(c, rt::sub(0x20DE380LL, 0x2000000LL)), 1964LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 1LL, 0LL) < 32LL) && (param_1 != (0LL & 0xFFFFFFFFLL)))) {
@@ -8672,6 +8785,7 @@ int64_t f_02010fb4(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_02011128(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t param_5, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = rt::sub((rt::add(param_2, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	param_3 = rt::sub((rt::add(param_3, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	param_4 = rt::sub((rt::add(param_4, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
@@ -8853,7 +8967,7 @@ int64_t f_02011384(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 				else {
 					rt::io_write(c, 0x40004A8LL, 4LL, ((((((((((rt::shr(rt::rd_u32(c, rt::sub((rt::rd_s32(c, rt::sub(piVar12, 0x2000000LL)) & 0xFFFFFFFFLL), 0x2000000LL)), 3LL) | rt::sub((rt::add(rt::shl(rt::rd_s32(c, rt::sub(rt::add(piVar12, rt::mul(3LL, 4LL)), 0x2000000LL)), 26LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL) | 0x40000000LL) & 0xFFFFFFFFLL) | (rt::shl(rt::rd_u8(c, rt::sub(rt::add(piVar12, rt::mul(4LL, 4LL)), 0x2000000LL)), 20LL) & 0xFFFFFFFFLL)) & 0xFFFFFFFFLL) | (rt::shl(rt::rd_u8(c, rt::sub((rt::sub((rt::add(rt::add(rt::sub((rt::add(piVar12, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL), 17LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)), 23LL) & 0xFFFFFFFFLL)) & 0xFFFFFFFFLL) | 0x20070000LL) & 0xFFFFFFFFLL));
 				}
-				rt::io_write(c, 0x40004ACLL, 4LL, (rt::shr(rt::rd_u16(c, rt::sub(rt::add(piVar12, rt::mul(2LL, 4LL)), 0x2000000LL)), rt::clampi((rt::sub((rt::add(rt::sub(4LL, ((rt::rd_s32(c, rt::sub(rt::add(piVar12, rt::mul(3LL, 4LL)), 0x2000000LL)) == 2LL) ? 1LL : 0LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 255LL), 0LL, 63LL)) & 0xFFFFFFFFLL));
+				rt::io_write(c, 0x40004ACLL, 4LL, (rt::shr(rt::rd_u16(c, rt::sub(rt::add(piVar12, rt::mul(2LL, 4LL)), 0x2000000LL)), rt::mini(((rt::sub((rt::add(rt::sub(4LL, ((rt::rd_s32(c, rt::sub(rt::add(piVar12, rt::mul(3LL, 4LL)), 0x2000000LL)) == 2LL) ? 1LL : 0LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 255LL) & 255LL), 63LL)) & 0xFFFFFFFFLL));
 				iVar9 = rt::shr(rt::sub((rt::add(rt::rd_u8(c, rt::sub((rt::sub((rt::add(rt::add(rt::sub((rt::add(piVar12, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL), 59LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL), 3LL);
 				rt::io_write(c, 0x40004A4LL, 4LL, ((((32896LL | rt::sub((rt::add(rt::mul(rt::sub((rt::add(rt::sub(32LL, iVar9), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL), 0x1000000LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL) | rt::sub((rt::add(rt::shl(iVar9, 16LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL)) & 0xFFFFFFFFLL));
 				rt::io_write(c, 0x4000500LL, 4LL, (1LL & 0xFFFFFFFFLL));
@@ -9231,7 +9345,10 @@ int64_t f_02011f98(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_02011fe4(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t param_5, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
 	param_3 = rt::sub((rt::add(param_3, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
 	param_5 = (param_5 & 65535LL);
 	int64_t iVar1 = 0LL;
 	int64_t uVar2 = 0LL;
@@ -9250,6 +9367,7 @@ int64_t f_02011fe4(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_0201205c(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	if ((param_1 != (0LL & 0xFFFFFFFFLL))) {
 		uVar1 = CALLF(368, f_02010c2c, param_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -9261,6 +9379,7 @@ int64_t f_0201205c(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_02012084(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t param_5, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = rt::sub((rt::add(param_2, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	param_3 = rt::sub((rt::add(param_3, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
 	param_4 = rt::sub((rt::add(param_4, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
@@ -9294,6 +9413,7 @@ int64_t f_02012084(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_020120f4(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	if ((param_1 != (0LL & 0xFFFFFFFFLL))) {
 		(void)CALLF(3011, f_020abb90, 0LL, param_1, 64LL, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 		rt::st(c, rt::add(param_1, rt::mul(12LL, 4LL)), 2LL, (256LL & 65535LL));
@@ -9310,6 +9430,7 @@ int64_t f_020120f4(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_02012154(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	rt::wr32(c, rt::sub((rt::sub((rt::add(rt::add(rt::rd_s32(c, rt::sub(0x20DE384LL, 0x2000000LL)), 388LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL), (param_1 & 0xFFFFFFFFLL));
 	return param_1;
 	return 0LL;
@@ -9633,6 +9754,7 @@ int64_t f_02012964(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_0201297c(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t iVar1 = 0LL;
 	iVar1 = rt::rd_s32(c, rt::sub(0x20DE3A0LL, 0x2000000LL));
 	rt::wr32(c, rt::sub((rt::sub((rt::add(rt::add(iVar1, 0x1BE5CLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL), ((rt::rd_u32(c, rt::sub((rt::sub((rt::add(rt::add(iVar1, 0x1BE5CLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)) & ((~param_1) & 0xFFFFFFFFLL)) & 0xFFFFFFFFLL));
@@ -9642,6 +9764,7 @@ int64_t f_0201297c(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x
 }
 
 int64_t f_020129a0(Ctx &c, int64_t param_1, int64_t _x1, int64_t _x2, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	uVar1 = ((rt::rd_u32(c, rt::sub((rt::sub((rt::add(rt::add(rt::rd_s32(c, rt::sub(0x20DE3A0LL, 0x2000000LL)), 0x1BE5CLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL)) | param_1) & 0xFFFFFFFFLL);
 	rt::wr32(c, rt::sub((rt::sub((rt::add(rt::add(rt::rd_s32(c, rt::sub(0x20DE3A0LL, 0x2000000LL)), 0x1BE5CLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 0x2000000LL), (uVar1 & 0xFFFFFFFFLL));
@@ -9899,6 +10022,10 @@ int64_t f_02013030(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_02013064(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
 	int64_t sVar1 = 0LL;
 	int64_t bVar2 = 0LL;
 	int64_t cVar3 = 0LL;
@@ -11615,6 +11742,10 @@ int64_t f_02013064(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 }
 
 int64_t f_02013c34(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
 	int64_t uVar1 = 0LL;
 	int64_t iVar2 = 0LL;
 	(void)rt::icall(c, rt::ld(c, (rt::sub((rt::add(rt::add(rt::rd_s32(c, rt::sub(0x20DE3A0LL, 0x2000000LL)), 0x1BCB4LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 4LL, 0LL), rt::ld(c, (rt::sub((rt::add(rt::add(rt::rd_s32(c, rt::sub(0x20DE3A0LL, 0x2000000LL)), 0x1BCB4LL), 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL) & 0xFFFFFFFFLL), 4LL, 0LL), param_2, param_3, param_4, 0, 0, 0, 0);
@@ -11756,6 +11887,8 @@ int64_t f_02013d60(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 
 int64_t f_020140c8(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t _x3, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
 	param_1 = rt::sub((rt::add(param_1, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
+	param_2 = (param_2 & 0xFFFFFFFFLL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
 	int64_t piVar1 = 0LL;
 	int64_t uVar2 = 0LL;
 	int64_t sVar3 = 0LL;
@@ -12069,7 +12202,7 @@ int64_t f_020140c8(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, in
 				break;
 			}
 			case 47LL: {
-				(void)CALLF(2746, f_020a532c, 1LL, (rt::shr(uVar6, 32LL) & 65535LL), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				(void)CALLF(2746, f_020a532c, 1LL, ((rt::shr(uVar6, 32LL) & 0xFFFFFFFFLL) & 65535LL), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				(void)CALLF(394, f_02012614, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				(void)CALLF(127, f_020029b0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				_pc = ((iVar4 != 2LL) ? 49LL : 50LL);
@@ -12116,7 +12249,10 @@ int64_t f_02014380(Ctx &c, int64_t _x0, int64_t _x1, int64_t _x2, int64_t _x3, i
 }
 
 int64_t f_02014434(Ctx &c, int64_t param_1, int64_t param_2, int64_t param_3, int64_t param_4, int64_t _x4, int64_t _x5, int64_t _x6, int64_t _x7, int64_t _x8, int64_t _x9, int64_t _x10, int64_t _x11) {
+	param_1 = (param_1 & 0xFFFFFFFFLL);
 	param_2 = rt::sub((rt::add(param_2, 0x80000000LL) & 0xFFFFFFFFLL), 0x80000000LL);
+	param_3 = (param_3 & 0xFFFFFFFFLL);
+	param_4 = (param_4 & 0xFFFFFFFFLL);
 	int64_t iVar1 = 0LL;
 	int64_t uVar2 = 0LL;
 	int64_t puVar3 = 0LL;

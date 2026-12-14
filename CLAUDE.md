@@ -109,6 +109,14 @@ C++) · `scripts/core/ds_game_fast.gd` (DSGameFast: fast paths, `cpp_start`) · 
 - Keep at most 2 game instances running at once (memory); kill only the processes you started.
 - Running `ssw2.py` inside a PowerShell `Start-Job`: QUOTE comma lists (`"cheats=a,b"`); unquoted, everything after the
   first comma is lost (part 41: looked like non-determinism; parallel runs are deterministic).
+- Member initialisers of the main scene's nodes (GameDS) run before `Game` parsed the command line: `Game.args` /
+  `Game.flag()` there always see nothing. Read flags in `_ready` (part 47: `lanhold` was ignored that way).
+- On Windows `Game._exit_tree` (the last script callback) ends the process after GameDS saved and stopped the machine
+  (Godot's own teardown with the game threads parked crashed ~1 run in 8, part 47). Anything that must reach disk at
+  exit: write + flush it in an `_exit_tree` of the main scene's nodes (they run before Game's) or flush as you go.
+- Translator changes: run `py decomp\tools\transpile\tests\test_translator.py` first; regenerate from the work dirs
+  that reproduce the shipped files (`local/regen2/work`, ARM7 `local/regen7/work` as the current folder;
+  `decomp/notes/transpiler.md` part 47), then gd2cpp, DLL, hashcheck (C++ and `cpp=0`), difflong.
 - A QoLGame override of a scene function (`f_02013064` etc.) that skips the game must return non-zero: 0 ends
   NitroMain's scene loop = soft reset to the title (part 43). `ssw2.py run --inputs ""` breaks the inputs parse: give
   a dummy input (`"100:Right:1"`).

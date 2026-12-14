@@ -1,5 +1,7 @@
 // See ds_gx_native.h. Every function corresponds to the GDScript function of the same name in
 // scripts/render/ds_gx.gd; keep the two in step (tools/bench_gx.gd checks they agree bit for bit).
+#include <cstring>
+#include <utility>
 #include "ds_gx_native.h"
 
 #include <godot_cpp/core/class_db.hpp>
@@ -977,44 +979,22 @@ Array DSGXNative::prepare() const {
 }
 
 // ------------------------------------------------------------------------------------------------ outputs
+// part 47 (audit R-05): one memcpy per array instead of a set() call per element (same values: the element types are
+// the packed arrays' own: Vector4 / Color / Vector2 / int32)
 
-PackedVector4Array DSGXNative::get_out_pos() const {
-	PackedVector4Array a;
-	a.resize(out_pos.size());
-	for (size_t i = 0; i < out_pos.size(); i++) a.set(i, out_pos[i]);
+template <class P, class T>
+static P to_packed(const std::vector<T> &v) {
+	static_assert(sizeof(T) == sizeof(decltype(*std::declval<P &>().ptrw())), "element size");
+	P a;
+	a.resize((int64_t)v.size());
+	if (!v.empty()) memcpy(a.ptrw(), v.data(), v.size() * sizeof(T));
 	return a;
 }
-PackedColorArray DSGXNative::get_out_col() const {
-	PackedColorArray a;
-	a.resize(out_col.size());
-	for (size_t i = 0; i < out_col.size(); i++) a.set(i, out_col[i]);
-	return a;
-}
-PackedVector2Array DSGXNative::get_out_uv() const {
-	PackedVector2Array a;
-	a.resize(out_uv.size());
-	for (size_t i = 0; i < out_uv.size(); i++) a.set(i, out_uv[i]);
-	return a;
-}
-static PackedInt32Array to_i32(const std::vector<int32_t> &v) {
-	PackedInt32Array a;
-	a.resize(v.size());
-	for (size_t i = 0; i < v.size(); i++) a.set(i, v[i]);
-	return a;
-}
-PackedInt32Array DSGXNative::get_out_attr() const { return to_i32(out_attr); }
-PackedInt32Array DSGXNative::get_out_tex() const { return to_i32(out_tex); }
-PackedInt32Array DSGXNative::get_out_pal() const { return to_i32(out_pal); }
-PackedVector4Array DSGXNative::get_out_prev() const {
-	PackedVector4Array a;
-	a.resize(out_prev.size());
-	for (size_t i = 0; i < out_prev.size(); i++) a.set(i, out_prev[i]);
-	return a;
-}
-
-PackedVector4Array DSGXNative::get_out_uvbox() const {
-	PackedVector4Array a;
-	a.resize(out_uvbox.size());
-	for (size_t i = 0; i < out_uvbox.size(); i++) a.set(i, out_uvbox[i]);
-	return a;
-}
+PackedVector4Array DSGXNative::get_out_pos() const { return to_packed<PackedVector4Array>(out_pos); }
+PackedColorArray DSGXNative::get_out_col() const { return to_packed<PackedColorArray>(out_col); }
+PackedVector2Array DSGXNative::get_out_uv() const { return to_packed<PackedVector2Array>(out_uv); }
+PackedInt32Array DSGXNative::get_out_attr() const { return to_packed<PackedInt32Array>(out_attr); }
+PackedInt32Array DSGXNative::get_out_tex() const { return to_packed<PackedInt32Array>(out_tex); }
+PackedInt32Array DSGXNative::get_out_pal() const { return to_packed<PackedInt32Array>(out_pal); }
+PackedVector4Array DSGXNative::get_out_prev() const { return to_packed<PackedVector4Array>(out_prev); }
+PackedVector4Array DSGXNative::get_out_uvbox() const { return to_packed<PackedVector4Array>(out_uvbox); }

@@ -58,6 +58,14 @@ inline int64_t div(int64_t a, int64_t b) {
 	const int64_t q = absi(a) / absi(b);   // GDScript int division: truncation (same values)
 	return ((a < 0) != (b < 0)) ? neg(q) : q;
 }
+// DSCoreBase._mod (part 47: the translator may emit it)
+inline int64_t mod(int64_t a, int64_t b) { return b == 0 ? a : sub(a, mul(div(a, b), b)); }
+
+// part 47 (audit C-07): unsigned 64-bit helpers (DSCoreBase._ucmp64 / _lsr64 / _udiv64q / _umod64r)
+inline int64_t ucmp64(int64_t a, int64_t b) { return (uint64_t)a == (uint64_t)b ? 0 : ((uint64_t)a < (uint64_t)b ? -1 : 1); }
+inline int64_t lsr64(int64_t a, int64_t n) { return (int64_t)((uint64_t)a >> (n & 63)); }
+inline int64_t udiv64q(int64_t a, int64_t b) { return b == 0 ? 0 : (int64_t)((uint64_t)a / (uint64_t)b); }
+inline int64_t umod64r(int64_t a, int64_t b) { return b == 0 ? a : (int64_t)((uint64_t)a % (uint64_t)b); }
 
 inline int64_t CONCAT11(int64_t a, int64_t b) { return shl(a & 0xFF, 8) | (b & 0xFF); }
 inline int64_t CONCAT22(int64_t a, int64_t b) { return shl(a & 0xFFFF, 16) | (b & 0xFFFF); }
@@ -124,6 +132,12 @@ inline int64_t ld(Ctx &c, int64_t a, int64_t size, int64_t sgn) {
 		case 4: return sgn ? rd_s32(c, o) : rd_u32(c, o);
 	}
 	return rd_s64(c, o);
+}
+// DSCoreBase._ldr32 (part 47, audit C-02): an ARM946E-S LDR at any address = the aligned word rotated right
+inline int64_t ldr32(Ctx &c, int64_t a) {
+	const int r = (int)(a & 3);
+	const uint32_t w = (uint32_t)ld(c, a & 0xFFFFFFFCLL, 4, 0);
+	return r == 0 ? (int64_t)w : (int64_t)((w >> (8 * r)) | (w << (32 - 8 * r)));
 }
 
 // DSCoreBase._st

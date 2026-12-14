@@ -52,7 +52,7 @@ var mute_mask: int = 0:
 ## The native mixer (native/src/ds_sound_native.cpp, identical output) when the library is present;
 ## `sndnative=0` forces this GDScript one (the debug flags sndstat/sndcnt read the GDScript channel state).
 ## (Reads the command line itself: DSSound also runs without the Game autoload, in tools/lockstep.gd.)
-var native = ClassDB.instantiate("DSSoundNative") if ClassDB.class_exists("DSSoundNative") and not _gd_mixer() else null
+var native = ClassDB.instantiate("DSSoundNative") if ClassDB.class_exists("DSSoundNative") and not _gd_mixer() and DSCoreBase.native_selftest() else null
 
 
 static func _gd_mixer() -> bool:

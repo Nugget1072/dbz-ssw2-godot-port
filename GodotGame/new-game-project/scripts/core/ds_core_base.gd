@@ -64,13 +64,37 @@ var bios_wrappers: Dictionary = {}   ## wrapper address -> swi number
 ## decomp/tools/ghidra2gd.py, for main-RAM addresses (offset = address - 0x02000000 in M). Same bytes as the
 ## original code; anything else (VRAM, no native library) returns null and the translated code runs.
 var _fast_on: bool = true
-var _native: bool = ClassDB.class_exists("DSMemNative")
+var _native: bool = native_selftest()
 ## OS_SpinWait (0x020AB3DC) burns `cycles` ARM9 cycles; the machine lets that much emulated time pass (the SDK
 ## waits this way for the ARM7, e.g. for free sound command buffers - without time passing, the ARM7 never
 ## answered and the wait spun for seconds). Set by DSMachine.
 var on_spin_wait: Callable
 var fs_native := true     ## FSi_FindPath fast path on (lockstep fsnative=0 compares with the original)
 var fs_fast := [0, 0]   ## path lookups done natively / by the translated original (preconditions unmet)
+
+
+## Part 47 (audit B-05): the native library writes into emulated memory through a PackedByteArray held in an Array
+## (`[M]`): it relies on Godot 4 sharing a packed array between Variants (documented: "packed arrays are always passed
+## by reference"). Checked once at start-up (a native write, read back here): if a future engine copies instead, every
+## native path is switched off (the translated GDScript runs, or an exported build says its library cannot start)
+## and the reason is logged, instead of the game silently missing its own memory writes.
+static var _selftest: int = -1
+
+
+static func native_selftest() -> bool:
+	if _selftest < 0:
+		_selftest = 0
+		if ClassDB.class_exists("DSMemNative"):
+			var probe := PackedByteArray()
+			probe.resize(16)
+			var h := [probe.duplicate() if OS.get_cmdline_user_args().has("selftest=fail") else probe]   # debug: a copying engine
+			var ok: bool = ClassDB.class_call_static("DSMemNative", "fill8", h, 2, 0xA5, 12)
+			ok = ok and ClassDB.class_call_static("DSMemNative", "poke_ref", h, 0, 15, 0x3C) == 1
+			if ok and probe[1] == 0 and probe[2] == 0xA5 and probe[13] == 0xA5 and probe[14] == 0 and probe[15] == 0x3C:
+				_selftest = 1
+			else:
+				push_error("native library self-test failed: its writes do not reach the game's memory (engine change?); running without native paths")
+	return _selftest == 1
 
 
 func _fast_call(addr: int, a0: int, a1: int, a2: int) -> Variant:
@@ -662,6 +686,40 @@ static func _mod(a: int, b: int) -> int:
 	if b == 0:
 		return a
 	return a - _div(a, b) * b
+
+
+## part 47 (audit C-07): unsigned 64-bit values above 2^63 are negative GDScript ints. The translator emits these for
+## unsigned 64-bit comparisons (_ucmp64: -1 / 0 / 1), right shifts by a register (_lsr64) and division (_udiv64q /
+## _umod64r, on the runtime helpers' _udiv64); native/src/ds_game_rt.h has the same for the C++ build. (No such operation is in the game's code today:
+## the translator unit tests use them, decomp/tools/transpile/tests.)
+## part 47 (audit C-02): an ARM946E-S LDR at any address: the aligned word rotated right by 8 * (a & 3) (the
+## translator's ROT_LDR sites; a plain read would take the top half from the next halfword). rt::ldr32 in C++.
+func _ldr32(a: int) -> int:
+	var r := a & 3
+	var w := _ld((a & 0xFFFFFFFC), 4, false)
+	if r == 0:
+		return w
+	return ((w >> (8 * r)) | (w << (32 - 8 * r))) & 0xFFFFFFFF
+
+
+static func _ucmp64(a: int, b: int) -> int:
+	if a == b:
+		return 0
+	return -1 if (a ^ _I64MIN) < (b ^ _I64MIN) else 1
+const _I64MIN := -9223372036854775807 - 1
+
+
+static func _lsr64(a: int, n: int) -> int:
+	n &= 63
+	return a if n == 0 else (a >> n) & ((1 << (64 - n)) - 1)
+
+
+static func _udiv64q(a: int, b: int) -> int:   # (quotient 0 for a zero divisor, like rt::udiv64q)
+	return 0 if b == 0 else _udiv64(a, b)[0]
+
+
+static func _umod64r(a: int, b: int) -> int:
+	return a if b == 0 else _udiv64(a, b)[1]
 
 
 func CONCAT11(a: int, b: int) -> int: return ((a & 0xFF) << 8) | (b & 0xFF)

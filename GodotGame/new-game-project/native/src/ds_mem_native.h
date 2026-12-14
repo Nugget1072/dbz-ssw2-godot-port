@@ -38,6 +38,10 @@ public:
 	static bool blit(const Array &h, int64_t idx, int64_t doff, const PackedByteArray &src, int64_t soff, int64_t n);
 	// MI_UncompressLZ8 into a new buffer (destinations outside main RAM); empty when the source is out of range
 	static Array uncompress_lz8_buf(const Array &h, int64_t soff);   // [bytes, source end] or []
+	// part 47 (audit R-03), renderer only: which OBJs can touch each scanline, 16 bytes per line x 192 (bit i of byte
+	// i/8 = OAM entry i), the same tests as shaders/ds_engine2d.gdshader sprites(); `prev` (the oam_prev texture's
+	// bytes, empty = no smooth motion) widens a line range over every in-between position lerp_pos can give
+	static PackedByteArray oam_lines(const PackedByteArray &oam, const PackedByteArray &prev);
 };
 
 } // namespace godot

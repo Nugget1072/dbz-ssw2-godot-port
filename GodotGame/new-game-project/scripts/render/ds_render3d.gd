@@ -12,14 +12,12 @@ var mat_trans := ShaderMaterial.new()
 var mat_trans_dw := ShaderMaterial.new()
 var tex_vram: ImageTexture
 var tex_pal: ImageTexture
-var clear_quad := MeshInstance3D.new()
-var clear_mat := ShaderMaterial.new()
 
 
 func _init() -> void:
 	size = Vector2i(256, 192)
 	transparent_bg = true
-	render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	render_target_update_mode = SubViewport.UPDATE_ONCE if _demand else SubViewport.UPDATE_ALWAYS
 	msaa_3d = Viewport.MSAA_DISABLED
 	var code: String = (load("res://shaders/ds_poly.gdshader") as Shader).code
 	var sh_o := Shader.new()
@@ -166,6 +164,20 @@ func set_interp(a: float) -> void:
 		return
 	_interp = v
 	RenderingServer.global_shader_parameter_set("ds_interp_3d", v)   # every polygon material at once (part 20)
+	_vp_update()
+
+
+## Part 47 (audit R-04): the 3D viewport renders when its picture can have changed - a new polygon list / textures /
+## registers (_build), another in-between position (set_interp) - instead of on every display refresh (on a 144 Hz
+## screen 84 of 144 renders a second drew the same picture again). With a picture effect that animates per refresh
+## (TOUCH FUZZY waves, the BEVEL EMBOSS id render) it renders every refresh as before. `vpdemand=0`: always.
+var _demand: bool = Game.flag("vpdemand", "1") != "0"
+var _always: bool = false
+
+
+func _vp_update() -> void:
+	if _demand and not _always:
+		render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func render(core) -> int:
@@ -292,7 +304,8 @@ func _build() -> int:
 	var cc: int = _rd_regs[0]
 	clear_alpha = (cc >> 16) & 31
 	var disp3dcnt: int = _rd_regs[1]
-	var am := ArrayMesh.new()
+	var am := _am                       # part 47 (audit R-02): one mesh, its surfaces replaced (was a new ArrayMesh a frame)
+	am.clear_surfaces()
 	_fresh = _seen_swaps != _built_swaps
 	_built_swaps = _seen_swaps
 	_mats = [mat_opaque]
@@ -315,14 +328,20 @@ func _build() -> int:
 				k += 1
 			am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, sf[0], [], {}, _FMT)
 			am.surface_set_material(am.get_surface_count() - 1, m)
-	mesh_inst.mesh = am
+	if mesh_inst.mesh != am:
+		mesh_inst.mesh = am
+	_vp_update()
 	if idvp != null:   # BEVEL EMBOSS: the same polygons into the object-id render
-		id_inst.mesh = am
+		if id_inst.mesh != am:
+			id_inst.mesh = am
 		if not _surfaces.is_empty():
 			_set_params(id_mat, disp3dcnt, _toon0)
 		if _dbg_fx and Engine.get_process_frames() % 60 == 0:
 			_fx_debug()
 	return _ntris
+
+
+var _am := ArrayMesh.new()
 
 
 const _FMT := (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) \
@@ -448,6 +467,8 @@ func _defined(defs: String) -> String:
 
 ## fuzzy: stage geometry waves (FX_FUZZY variant of every polygon material); ids: keep the object-id render
 func set_fx(fuzzy: bool, ids: bool) -> void:
+	_always = fuzzy or ids
+	render_target_update_mode = SubViewport.UPDATE_ALWAYS if _always or not _demand else SubViewport.UPDATE_ONCE
 	var defs := "#define FX_ANY\n#define FX_FUZZY\n" if fuzzy else ""
 	if defs != _fx_key:
 		_fx_key = defs

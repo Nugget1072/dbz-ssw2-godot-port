@@ -26,6 +26,13 @@ var smooth: bool = false:            ## QoL frame rates above 60: draw in-betwee
 
 
 func _ready() -> void:
+	# part 47: `lanhold` is read here, not in a member initialiser: GameDS.tscn given as the main scene is created
+	# before Game parsed the command line. (_free_run below has the same history: its member initialiser always gave
+	# true, so capture / pilot / turbo runs have always free-run with the pacing accumulator - with --fixed-fps that is
+	# one game frame per Godot frame anyway. Reading the flags here instead made the LAN test pair hang, so the
+	# behaviour every test and baseline was made with stays: DATA_NOTES "Part 47 findings".)
+	_lan_hold = Game.args.has("lanhold")
+	_phist = Game.args.has("pacehist")
 	_sh_init()                                         # part 46: ramhash=N (state hash)
 	var core: DSGame = DSGameFast.new() if Game.args.has("noqol") else QoLGame.new()   # QoLGame: DSGameFast + cheat hooks
 	core.fs_native = Game.flag("fsnative", "1") != "0"   # debug: fsnative=0 = translated FSi_FindPath
@@ -182,7 +189,7 @@ var _t_draw: int = 0
 ## Debug: `fakehz=N` pretends the display runs at N Hz, `maxfps=N` caps Godot's frame rate (0 = uncapped),
 ## `vsync=0` turns V-Sync off, `pacelog` prints game frames per real second every 5 s.
 const DS_HZ := 59.8261
-var _free_run: bool = not Game.args.has("capture") and not Game.args.has("pilot") and not Game.args.has("turbo")   ## turbo: debug, one game frame per Godot frame (with --fixed-fps: CPU benchmarks)
+var _free_run: bool = true   ## always true in practice (see _ready, part 47); turbo: debug, one game frame per Godot frame (with --fixed-fps: CPU benchmarks)
 var _acc: float = 0.0
 var _dt_avg: float = 0.0                 ## smoothed frame time (is the display really driving the frames?)
 var _pace_t0: int = 0                    ## pacelog: start of the measuring window (usec) and frames at that time
@@ -407,6 +414,9 @@ func _exit_tree() -> void:
 		_inflight = false
 		if _began and machine.step_end():
 			_write_save()
+	if machine != null:
+		machine.stop()                 # part 47 (audit B-02): joins the hang watchdog; the game thread stays parked
+		Game.hard_exit = true          # (Game._exit_tree, the last script callback, ends the process)
 
 
 var _fake_us: int = 0
@@ -465,6 +475,8 @@ func _process(delta: float) -> void:
 	var draw := _new_frame and not Game.args.has("capture")
 	if draw:
 		_refresh()
+		if _phist:
+			_pace_hist()
 	if _plog != null:
 		_plog.frame(frames - f_main, Time.get_ticks_usec() - t_main)
 		_t_proc_end = Time.get_ticks_usec()
@@ -475,6 +487,39 @@ func _process(delta: float) -> void:
 			await RenderingServer.frame_post_draw
 			DirAccess.make_dir_recursive_absolute(Game.flag("snap"))
 			get_viewport().get_texture().get_image().save_png(Game.flag("snap").path_join("s%d.png" % f))
+
+
+## part 47 debug `pacehist` (audit R-06): every 10 s, how far apart the displayed NEW game frames were (the
+## _process calls that drew one; with V-Sync they start right after the previous present). Present-to-present times
+## (perflog) hide a doubled frame on a 144 Hz screen; these do not.
+var _phist: bool = false
+var _ph_last: int = 0
+var _ph_t0: int = 0
+var _ph: PackedInt32Array = PackedInt32Array()
+
+
+func _pace_hist() -> void:
+	var now := Time.get_ticks_usec()
+	if _ph_last > 0:
+		_ph.append(now - _ph_last)
+	_ph_last = now
+	if _ph_t0 == 0:
+		_ph_t0 = now
+	if now - _ph_t0 < 10000000 or _ph.size() < 10:
+		return
+	var v := _ph.duplicate()
+	v.sort()
+	var n := v.size()
+	var over := 0
+	for x in v:
+		if x > 25000:
+			over += 1
+	var refr := DisplayServer.screen_get_refresh_rate()
+	print("PACEHIST %d new frames, interval ms p5 %.1f p50 %.1f p95 %.1f p99 %.1f max %.1f, > 25 ms: %d (refresh %.0f Hz, max_fps %d)" % [
+		n, v[n * 5 / 100] / 1000.0, v[n / 2] / 1000.0, v[n * 95 / 100] / 1000.0, v[n * 99 / 100] / 1000.0, v[n - 1] / 1000.0,
+		over, refr, Engine.max_fps])
+	_ph.clear()
+	_ph_t0 = now
 
 
 ## Presses that start and end between two emulated frames (a quick tap) still count for one frame: the game
@@ -510,6 +555,9 @@ func _input(event: InputEvent) -> void:
 				_tapped[a] = true
 
 
+var _lan_hold: bool = false   ## (set in _ready) test flag `lanhold`
+
+
 func _tick() -> void:
 	if _tick_begin():
 		_tick_end(false)
@@ -520,6 +568,12 @@ func _tick() -> void:
 func _tick_begin() -> bool:
 	if machine == null or not machine.running or _busy:
 		return false
+	if _lan_hold and qol != null:   # part 47 test flag `lanhold` (lan_pair.ps1): no game frame before the session
+		# exists (the C++ build ran the host's scripted path into the battle before the guest had even started)
+		if not qol.lan.connected():
+			_lan_stalled = true
+			return false
+		_lan_hold = false
 	_lan_stalled = false
 	var t_in := Time.get_ticks_usec() if _plog != null else 0
 	var lan_on := qol != null and qol.lan_lockstep()   # part 30 LAN battle: lockstep with the other machine
@@ -662,6 +716,7 @@ func _tick_end(pipelined: bool) -> void:
 	if not ok:
 		push_error("game stopped: " + machine.error)
 		if Game.args.has("quit_at"):   # unattended test runs end instead of showing a frozen frame
+			Game.exit_code = 1
 			get_tree().quit(1)
 		return
 	frames += 1

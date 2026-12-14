@@ -434,8 +434,8 @@ battle rules with `active` false: no local devices / cursors / select overrides 
 Phase 3 additions: see 9.1. Phase 4 additions (9.2): QoLLanNet runs a network thread (`threaded`, all ENet calls under
 `_mutex`, `send_ping()`, events now also {"type": "rtt", "us"}, `shutdown(wait_ms)`); QoLLan `on_exit()` (QoLController._exit_tree:
 BYE + graceful close), `on_battle_loaded()` (QoLGame.f_0202a40c: the checksum starts there), `_reset_battle_ids()` at the
-session start. Phase-1 implementation notes (differences from the text above): `lanbattle=1` — the host sends STAGE_RESULT 2 s after the
-guest joined (`lanteams=a.b.c/d.e.f`, `lanbstage=HEX` = stage id; else the menus' party / stage stay); the build id hashes the
+session start. Phase-1 implementation notes (differences from the text above): `lanbattle=1` — the host sends STAGE_RESULT 120 game frames
+after the guest joined (part 47; was 2 s of wall-clock time, which the C++ build outran: the test pair hung) (`lanteams=a.b.c/d.e.f`, `lanbstage=HEX` = stage id; else the menus' party / stage stay); the build id hashes the
 source text (dev) or the exported `.gdc` scripts (exports), `res://data/build_id.txt` only overrides (no export step needed);
 the exit frame (FUN_02001014 reseeds the RNG from the RTC there) has no checksum; input packets are 24 + 7·n bytes and resent
 at most every 15 ms (plus one per new record: a resend per turbo iteration flooded ENet); the abort injects START only in

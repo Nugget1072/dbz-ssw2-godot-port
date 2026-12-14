@@ -510,3 +510,32 @@ Export shells: `ssw2.py export` swaps `scripts/gen/ds_game.gd` / `ds_game7.gd` f
 class with only the names hand-written GDScript uses) and restores the full files afterwards, also after an
 interrupted run (any ssw2.py command restores them first). `export --full` keeps the GDScript bodies (a build that
 runs without the native library). Check after an export: `git status` shows no change in `scripts/gen/`.
+
+## 38. Part 47 (audit leftovers: translator tests, LAN robustness, shutdown, renderer)
+- Translator unit tests: `py decomp\tools\transpile\tests\test_translator.py` → `TRANSLATOR TESTS PASS: 36 of 36`
+  (Ghidra-style C → ghidra2gd.py → GDScript run in Godot by `tools/tt_runner.tscn`, results against ARM / C semantics;
+  `--translator OLD.py` shows what an older translator gets wrong; put a copy next to ghidra2gd.py, it imports its
+  neighbours). Output in `local/ttest/`.
+- Unaligned reads: `decomp\tools\transpile\tests\unaligned_trace.py` (header: how to swap the instrumented file in and
+  back; GDScript build). Part 47: only the three ROT_LDR loads (DATA_NOTES part 47).
+- LAN robustness (B-04): `godot --headless --path GodotGame/new-game-project res://tools/lan_fuzz.tscn` →
+  `LANFUZZ PASS` (10 valid + 23 malformed session messages, 20,000 random input packets: no script error, the input
+  store stays within its window).
+- LAN pair on both builds: `tools\windows\lan_pair.ps1 -tag T -cheats green_demon` (C++) and the same with
+  `-extra "cpp=0"`: `lan_cmp exit 0`, battle over at L1539 in both (part 47; the script now waits for the host's
+  port and passes `lanhold`; `-nohold` leaves it out). Part 46 never ran it on the C++ build: it hung there (the host
+  reached the battle before the guest started; `lanbattle`'s STAGE_RESULT was wall-clock timed). Real-time C++ LAN
+  (no turbo) was not affected.
+- Exit (B-02): 24 headless turbo runs (`quit_at=600 turbo`) exit 0 with every log line (was ~1 crash in 8, exit code
+  139, on both builds and the committed part-46 code; never under lldb). `hardexit=0` = Godot's own teardown again.
+- Native self-test (B-05): `selftest=fail` → `native library self-test failed … running without native paths`, the
+  game runs as GDScript and quits normally.
+- Renderer (R-02..R-05): offcheck PASS with the per-line sprite mask (R-03) and the on-demand 3D viewport (R-04);
+  smooth motion (`smooth=1 capinterp=0.5`, battle 3400-4300 every 7th frame, 129 captures) identical with and without
+  the mask (`objlines=0`); `cmp_gx` identical on a 400-frame battle dump (R-05 memcpy output).
+- Frame pacing (R-06): `ssw2.py realtime NAME --flags "pacehist"` prints `PACEHIST` every 10 s: the intervals between
+  displayed NEW game frames (p5 / p50 / p95 / p99 / max, count > 25 ms). Present-to-present times (perflog `frame`)
+  hide a held frame on a high-refresh screen; these do not. Part 47 on the 144 Hz panel: default 16.7 ms median,
+  1-3 held frames (33-37 ms) per 10 s; `maxfps=0` (every refresh) 14.4 / 21.7 ms, 0-4 per 10 s.
+- R-04: `realtime NAME --flags "maxfps=0 vsync=0"` vs the same + `vpdemand=0`: pictures per second and the perflog
+  `render … gpu …` ms (part 47: 1,445 vs 1,305 /s, 0.081 vs 0.095 ms GPU).

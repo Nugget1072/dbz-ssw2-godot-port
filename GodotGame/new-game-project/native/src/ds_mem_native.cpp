@@ -42,6 +42,46 @@ void DSMemNative::_bind_methods() {
 	ClassDB::bind_static_method("DSMemNative", D_METHOD("uncompress_rl8_buf", "h", "soff"), &DSMemNative::uncompress_rl8_buf);
 	ClassDB::bind_static_method("DSMemNative", D_METHOD("blit", "h", "idx", "doff", "src", "soff", "n"), &DSMemNative::blit);
 	ClassDB::bind_static_method("DSMemNative", D_METHOD("uncompress_lz8_buf", "h", "soff"), &DSMemNative::uncompress_lz8_buf);
+	ClassDB::bind_static_method("DSMemNative", D_METHOD("oam_lines", "oam", "prev"), &DSMemNative::oam_lines);
+}
+
+PackedByteArray DSMemNative::oam_lines(const PackedByteArray &oam, const PackedByteArray &prev) {
+	PackedByteArray out;
+	out.resize(16 * 192);
+	uint8_t *o = out.ptrw();
+	memset(o, 0, 16 * 192);
+	if (oam.size() < 1024) {   // (never: then every OBJ on every line)
+		memset(o, 0xFF, 16 * 192);
+		return out;
+	}
+	const uint8_t *a = oam.ptr();
+	const uint8_t *b = prev.size() >= 1024 ? prev.ptr() : nullptr;
+	static const int H1[4] = {8, 8, 16, 32}, H2[4] = {16, 32, 32, 64};
+	for (int i = 0; i < 128; i++) {
+		int a0 = a[i * 8] | (a[i * 8 + 1] << 8), a1 = a[i * 8 + 2] | (a[i * 8 + 3] << 8), a2 = a[i * 8 + 4] | (a[i * 8 + 5] << 8);
+		bool affine = (a0 & 0x100) != 0;
+		if (!affine && (a0 & 0x200) != 0) continue;   // disabled
+		int shape = (a0 >> 14) & 3, sz = (a1 >> 14) & 3;
+		if (shape == 3) continue;
+		int h = shape == 0 ? 8 << sz : (shape == 1 ? H1[sz] : H2[sz]);
+		int bh = affine && (a0 & 0x200) != 0 ? h * 2 : h;
+		int oy = a0 & 255, lo = oy, len = bh;
+		if (b) {   // smooth motion: the shader may draw it at any y between oy and oy - d
+			int b0 = b[i * 8] | (b[i * 8 + 1] << 8), b1 = b[i * 8 + 2] | (b[i * 8 + 3] << 8), b2 = b[i * 8 + 4] | (b[i * 8 + 5] << 8);
+			if ((b0 & 0xFF00) == (a0 & 0xFF00) && (b1 & 0xFE00) == (a1 & 0xFE00) && b2 == a2) {
+				int d = ((oy - (b0 & 255) + 128) & 255) - 128;
+				if (d >= -32 && d <= 32) {
+					if (d > 0) { lo = oy - d; len = bh + d; }
+					else len = bh - d;
+				}
+			}
+		}
+		for (int k = 0; k < len; k++) {
+			int y = (lo + k) & 255;
+			if (y < 192) o[y * 16 + (i >> 3)] |= (uint8_t)(1 << (i & 7));
+		}
+	}
+	return out;
 }
 
 // MIi_CpuClear16 (0x020ABB30): for (i = 0; i < size; i += 2) *(u16 *)(dest + i) = data

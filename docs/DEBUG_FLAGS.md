@@ -62,6 +62,11 @@ Verified against `scripts/` + `tools/` (part 32). Procedures that use them: `doc
 | `fxdump` · `fxdbg` | picture effects (dump / debug, SHAKE lines) |
 | `shadows=1/0` · `shadowdbg` `shadowk=` `shadowc=` `shadowflip=0` | DETAILED SHADOWS; silhouette debug / squash / shear / direction |
 | `zoom=0..4` · `zoomcycle` · `zoomk=F` · `zoomdbg` · `zoomcull=0` | CAMERA ZOOM (2 = the game's own); culling fix off |
+| `vpdemand=0` | part 47: the 3D SubViewport renders every Godot frame again (default: only when a new polygon list / in-between blend / effect needs it, audit R-04) |
+| `objlines=0` | part 47: the 2D shader tests all 128 OAM entries per pixel again (default: a per-line sprite mask from `DSMemNative.oam_lines`, audit R-03) |
+| `selftest=fail` | part 47: make the native-library self-test fail (B-05): the game must say so (`native library self-test failed`) and run the GDScript paths |
+| `pacehist` | part 47: `PACEHIST` every 10 s — intervals between displayed new game frames (frame pacing, R-06; TESTING 38) |
+| `hardexit=0` | part 47: let Godot's own teardown end the process (default on Windows: `Game._exit_tree` ends it after GameDS saved and stopped the machine, B-02) |
 
 ## C++ backend, exactness, profiling (part 46)
 | Flag | Meaning |
@@ -150,6 +155,7 @@ Verified against `scripts/` + `tools/` (part 32). Procedures that use them: `doc
 | `lanquit=L` · `landesync=L` | quit / corrupt one HP at lockstep frame L |
 | `lanbuild=S` · `lanrom=S` | fake build id / ROM MD5 (reject tests) |
 | `lanpanel=0` · `lanthread=0` | no guest panel / no network thread |
+| `lanhold` | part 47 test flag (`tools/windows/lan_pair.ps1`): no game frame runs until the LAN session is connected (the C++ build ran the host's scripted path into the battle before the guest existed) |
 | `lanrejoin=N[@C]` · `lanquitat=WHAT[@N]` · `lanoos=room\|noresult\|silent[@L]` | part 31 rejoin / window-close / forced divergence |
 | `lanwd=K` | watchdog limits × K (default 4 in capture runs) |
 

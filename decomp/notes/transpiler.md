@@ -132,3 +132,23 @@ address space `M` (0x02000000-0x027FFFFF incl. DTCM), so every pointer is the or
   decomp/tools/transpile/run.sh all` (ARM7: `TRANSPILE_WORK7=` / `GD_OUT7=` with run7.sh), then compare with
   `scripts/gen/`. Both scripts run in Git Bash on Windows (Python with capstone in tools/Python3.14.8).
 
+## Part 47: audit 6.3 fixes (C-01..C-07) and the translator unit tests
+- `decomp/tools/transpile/tests/test_translator.py`: small functions written the way Ghidra prints them go through
+  ghidra2gd.py (as the pipeline runs it), the GDScript runs in Godot (`tools/tt_runner.tscn`, a fresh DSCoreBase per
+  case) and each result is compared with the ARM / C result worked out in Python. `--translator PATH` runs another
+  translator (the part-46 one fails 18 of 36). Run it after every translator change, before regenerating.
+- Fixes: C-01 unsigned 32-bit / pointer parameters masked at entry (`p = p & 0xFFFFFFFF`); C-03 register shift counts
+  `mini(r & 0xFF, 63)` (ARM uses the low byte; was clampi(r, 0, 63)); C-04 comparisons used as values go through
+  cond() (mixed signedness converted like in conditions); C-05 a goto-function's epilogue returns like a normal one
+  (a tail call's result is passed through; was `return 0`); C-06 `/` and `%` with an unsigned 32-bit result type wrap
+  signed operands first, unsigned 64-bit ones use `_udiv64q` / `_umod64r`; C-07 unsigned 64-bit `>>` is logical
+  (constant: masked; register: `_lsr64`), unsigned 64-bit ordered comparisons use `_ucmp64`. New runtime helpers in
+  DSCoreBase (`_ucmp64 _lsr64 _udiv64q _umod64r _ldr32`) and ds_game_rt.h (`rt::ucmp64 ...`), mapped by gd2cpp.
+- C-02 (unaligned access): `unaligned_trace.py` instruments every 16/32-bit read of ds_game.gd; the only misaligned
+  32-bit reads (besides 0x020ABFF0's byte copy) are three LDRs of the fighter hit code: ROT_LDR in ghidra2gd.py
+  turns them into `_ldr32` (the ARM9's rotated read). DATA_NOTES "Part 47 findings".
+- Regenerating from the work dirs that produced the shipped files: ARM9 `local/regen2/work`, ARM7 `local/regen7/work`
+  (run the ARM7 translation with that work dir as the current folder: ghidra2gd reads `ext7/` relative to it). The
+  part-46 translator reproduces the shipped files byte for byte from them, so every regenerated difference comes from
+  the translator change. `decomp/extract/transpile` is an older ARM9 work dir (114 lines differ): do not use it.
+

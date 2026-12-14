@@ -3461,3 +3461,28 @@ Evidence: local/runs br1-br3, tn1-tn3, gm1 (ssw2.py; `asdbg tndbg`), preview `to
 - **ARM7 0x027E3674** (C): 0x4A4-byte local frame (`sub sp, sp, r12` with r12 from a literal), copies 6 bytes from
   +0xC and 0x20 bytes from +0x16 of its argument (MAC address / SSID-like: wireless code); reached only through the
   function table (no direct caller); not executed offline. | M |
+
+## Part 47 findings (audit leftovers: translator, unaligned LDR, shutdown) — V = port verified, C = code read
+- **Unaligned LDR in the fighter hit code** (V `decomp/tools/transpile/tests/unaligned_trace.py` over the off battle
+  path in the GDScript build; C capstone disassembly): FUN_0201E9EC and FUN_02027C2C read the first s32 of a record
+  through the pointer at fighter +0x118 with plain LDRs (0x0201EBA0 `ldr r3,[r0]`, 0x0201EC08 `ldr r3,[r2]`,
+  0x02027E80 `ldr r2,[r2]`), and the record is only halfword aligned (seen at 0x0218F016, 0x0218F342, 0x02198086,
+  0x0219775E: loaded data, addresses vary). An ARM946E-S LDR returns the aligned word rotated (0x010000C6 there: the
+  high half is the halfword BEFORE the record, 0x0100 in every case seen); a plain read gave 0x000000C6. Uses:
+  `(x << 16) >> 18` (low half only) and `x * u16 * 0x100 >> 16` passed to FUN_020293A4, where the high half adds
+  ((hi difference * u16) & 0xFF) << 8: zero for the 0x0100-vs-0 difference, so no state hash changed (hashcheck
+  2,125/2,125 before and after). The translator now reads these three like the ARM9 (ghidra2gd.py ROT_LDR ->
+  `_ldr32` / rt::ldr32). No misaligned 16-bit read and no other misaligned 32-bit read on that path apart from
+  0x020ABFF0's byte copy (audit P-05). The audit's "10 near f_02028fb0" were these (its tool named the last function
+  entered). | H |
+- **Translator latent bugs C-01, C-03..C-07 fixed** (V `decomp/tools/transpile/tests/test_translator.py`, 36 cases:
+  the part-46 translator fails 18): unsigned 32-bit parameters masked at entry (C-01), register shift counts = low
+  byte like ARM (C-03), comparisons used as values convert mixed signedness like conditions (C-04), a goto-function's
+  tail call result is returned (C-05), int / uint division and modulo in the unsigned type (C-06), unsigned 64-bit
+  right shifts / comparisons / division logical (C-07; the compiler's magic-number divisions `(u64)x * K >> 34`).
+  Regenerated ARM9 + ARM7 (2,479 + 1,217 changed lines, ~3,100 of them parameter masks): every state hash identical
+  in both builds, so none of them was reached with a value where the old code differed. | H |
+- **Ended DS threads** (C DSMachine._switch / _retire_ended): a thread whose OSThread state +0x64 is 2 (terminated,
+  OS_ExitThread 0x020AA168) is dropped from the port's thread table when the switch leaves it; its Godot thread stays
+  parked (it cannot be unwound), so a new OSThread at the same address gets a fresh Godot thread instead of waking
+  the dead one. No thread ends in the scenarios tested (`retired_threads` 0). | M |

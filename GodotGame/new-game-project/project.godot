@@ -6,6 +6,7 @@ config_version=5
 config/name="DBZ Supersonic Warriors 2 (Port)"
 config/description="Faithful Godot port of Dragon Ball Z: Supersonic Warriors 2 (DS, EU) built from the owner's dump."
 run/main_scene="res://scenes/Boot.tscn"
+run/flush_stdout_on_print=true
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://port_icon.png"
 boot_splash/bg_color=Color(0, 0, 0, 1)
@@ -48,7 +49,8 @@ ds_right={"deadzone": 0.2, "events": [Object(InputEventKey,"resource_local_to_sc
 
 common/physics_ticks_per_second=60
 common/max_physics_steps_per_frame=4
-3d/physics_engine="Jolt Physics"
+2d/physics_engine="Dummy"
+3d/physics_engine="Dummy"
 
 [rendering]
 

@@ -25,7 +25,7 @@ func cpp_start() -> bool:
 
 
 func _cpp_start() -> bool:
-	if Game.flag("cpp", "1") == "0" or not ClassDB.class_exists("DSGameCpp") or prof_on or _tracing:
+	if Game.flag("cpp", "1") == "0" or not ClassDB.class_exists("DSGameCpp") or prof_on or _tracing or not native_selftest():
 		return false
 	var n = ClassDB.instantiate("DSGameCpp")
 	var addr_idx := {}

@@ -45,6 +45,12 @@ NAMES2T = {
     "void": ("void",), "float": ("int", 4, True), "double": ("int", 8, True),
 }
 INT = ("int", 4, True)
+# part 47 (audit C-02): 32-bit loads the game does at addresses that are not word aligned. An ARM946E-S LDR then
+# reads the aligned word rotated right by 8 * (address & 3); a plain little-endian read takes the high bytes from the
+# NEXT halfword instead. Found by instrumenting every 32-bit read of the translation (DATA_NOTES "Unaligned LDR"):
+# f_0201e9ec / f_02027c2c read the first field of a halfword-aligned record through the pointer at +0x118
+# (LDR at 0x0201EBA0, 0x0201EC08, 0x02027E80). Ghidra text -> LDR_ROT(address) (DSCoreBase._ldr32, rt::ldr32).
+ROT_LDR = {0x0201E9EC: ["**(int **)(param_1 + 0x118)"], 0x02027C2C: ["**(int **)(param_1 + 0x118)"]}
 UINT = ("int", 4, False)
 
 
@@ -395,10 +401,13 @@ class FuncTx:
                 a, _ = self.cond(node.left)
                 b, _ = self.cond(node.right)
                 return f"(1 if ({a} {'and' if op == '&&' else 'or'} {b}) else 0)", INT
+            if op in ("==", "!=", "<", ">", "<=", ">="):
+                # part 47 (audit C-04): a comparison used as a VALUE gets the same C conversions as a condition
+                # (mixed signedness compares unsigned, 64-bit unsigned compares by bits)
+                c, _ = self.cond(node)
+                return f"(1 if {c} else 0)", INT
             l, lt = self.expr(node.left)
             r, rt = self.expr(node.right)
-            if op in ("==", "!=", "<", ">", "<=", ">="):
-                return f"(1 if ({l} {op} {r}) else 0)", INT
             # pointer arithmetic
             if op in ("+", "-") and (is_ptr(lt) or lt[0] == "arr" or is_ptr(rt) or rt[0] == "arr"):
                 if lt[0] == "arr":
@@ -417,17 +426,34 @@ class FuncTx:
             t = arith(lt, rt)
             if op in ("<<", ">>"):
                 t = promote(lt)
-                if self.const_value(node.right) is None:
-                    # register shift amounts can reach 255 (ARM: >= 32 gives 0 / the sign); GDScript ints are 64-bit
-                    # and the host masks the count to 6 bits, so clamp: <<63 then the 32-bit wrap = 0, >>63 = 0/-1
-                    r = f"clampi({r}, 0, 63)"
+                cr = self.const_value(node.right)
+                if cr is None:
+                    # register shift amounts: ARM uses the low 8 bits of the register (0..255; >= 32 gives 0 / the
+                    # sign); GDScript ints are 64-bit and the host masks the count to 6 bits, so: <<63 then the
+                    # 32-bit wrap = 0, >>63 = 0/-1. Part 47 (audit C-03): the low byte first (was clampi(r, 0, 63):
+                    # a negative count did not shift at all, 256 shifted by 63)
+                    r = f"mini(({r}) & 0xFF, 63)"
+                if op == ">>" and t[0] == "int" and t[1] == 8 and not t[2]:
+                    # part 47 (audit C-07): unsigned 64-bit values above 2^63 are negative GDScript ints: shift
+                    # logically (the bits the arithmetic shift copied from the sign are cleared)
+                    if cr is not None:
+                        n = cr & 63
+                        return (f"(({l}) >> {n} & 0x{(1 << (64 - n)) - 1:X})" if n else f"({l})"), t
+                    return f"_lsr64({l}, {r})", t
                 if op == ">>":
                     return f"(({l}) >> ({r}))", t
                 return wrap_expr(f"({l}) << ({r})", t), t
-            if op == "/":
-                return f"_div({l}, {r})", t
-            if op == "%":
-                return f"_mod({l}, {r})", t
+            if op in ("/", "%"):
+                # part 47 (audit C-06): C converts both operands to the common type first; _div / _mod divide
+                # canonical values by their signs, so a signed operand of an unsigned division is made unsigned
+                if t[0] == "int" and not t[2] and t[1] == 4:
+                    if lt[0] == "int" and lt[2]:
+                        l = wrap_expr(l, UINT)
+                    if rt[0] == "int" and rt[2]:
+                        r = wrap_expr(r, UINT)
+                if t[0] == "int" and not t[2] and t[1] == 8:
+                    return f"{'_udiv64q' if op == '/' else '_umod64r'}({l}, {r})", t
+                return f"{'_div' if op == '/' else '_mod'}({l}, {r})", t
             if op in ("&", "|", "^"):
                 code = f"(({l}) {op} ({r}))"
                 # both canonical non-negative or sign-consistent: & | ^ of signed values stays in range
@@ -497,6 +523,9 @@ class FuncTx:
                     l = wrap_expr(l, ("int", max(4, t[1]), False))
                 if rt[0] == "int" and rt[2]:
                     r = wrap_expr(r, ("int", max(4, t[1]), False))
+                if t[1] == 8 and node.op not in ("==", "!="):
+                    # part 47 (audit C-07): unsigned 64-bit order = signed order of the values with the top bit flipped
+                    return f"(_ucmp64({l}, {r}) {node.op} 0)", INT
             return f"({l} {node.op} {r})", INT
         if isinstance(node, c_ast.BinaryOp) and node.op in ("&&", "||"):
             a, _ = self.cond(node.left)
@@ -593,6 +622,8 @@ class FuncTx:
                 return f"{self.tx.fname(a)}({', '.join(args)})", self.tx.ret_type(a)
             if n == "UNRECOVERED_JUMPTABLE":
                 return f"_unrecovered(0x{self.addr:X})", UINT
+            if n == "LDR_ROT":   # (ROT_LDR) an int read the way the ARM9 reads it at any alignment
+                return wrap_expr(f"_ldr32({args[0]})", INT), INT
             m = re.match(r"SUB(\d)(\d)$", n)
             if m:   # SUBxy(v, c): bytes c.. of an x-byte value, truncated to y bytes
                 c = self.const_value(node.args.exprs[1])
@@ -910,6 +941,9 @@ class FuncTx:
         body = re.sub(r"\bcode \*UNRECOVERED_JUMPTABLE;", "", body)
         # `code` stays a byte type: Ghidra does byte arithmetic on code pointers (e.g. list links at +4)
         body = re.sub(r"\bswi\(", "__swi(", body)
+        for pat in ROT_LDR.get(self.addr, ()):
+            assert pat in body, "ROT_LDR pattern not in 0x%X" % self.addr
+            body = body.replace(pat, "LDR_ROT(" + pat[1:] + ")")
         body = re.sub(r"\bthunk_FUN_", "FUN_", body)
         # `_DAT_x` = a wider access overlapping the byte-sized symbol DAT_x: Ghidra does not list its type, but
         # it is used as a 32-bit value (e.g. _DAT_04000000 = DISPCNT)
@@ -1065,6 +1099,10 @@ class FuncTx:
             t = self.vars[p]
             if t[0] == "int" and t[1] < 4 or (t[0] == "int" and t[2]):
                 self.emit(1, f"{p} = {wrap_expr(p, t)}")
+            elif (t[0] == "int" and t[1] == 4) or t[0] == "ptr":
+                # part 47 (audit C-01): callers pass the register's value in THEIR type (a signed int can arrive
+                # negative): unsigned 32-bit and pointer parameters are made canonical (0..0xFFFFFFFF) at entry
+                self.emit(1, f"{p} = {p} & 0xFFFFFFFF")
         for n, t in self.vars.items():
             if n in params:
                 continue
@@ -1127,9 +1165,7 @@ class FuncTx:
         self.set_block(self.new_block())
         for it in items:
             self.fstmt(it)
-        if self.frame:
-            self.emit(self.FI, "_sp = _fp")
-        self.emit(self.FI, "return 0")
+        self.void_return(self.FI)   # part 47 (audit C-05): as a normal function (a tail call's r0 is the result)
         self.lines = main_lines
         self.emit(1, "var _pc: int = 0")
         self.emit(1, "while true:")
