@@ -15,7 +15,19 @@ export TRANSPILE_WORK=$WORK TARGET=arm7 ARM7_DIR=$WORK/ext7
 GHIDRA=${GHIDRA:-$REPO/tools/ghidra_11.4.2_PUBLIC}
 GODOT=${GODOT:-godot}
 PROJ=$REPO/GodotGame/new-game-project
-export GD_OUT=$PROJ/scripts/gen/ds_game7.gd
+export GD_OUT=${GD_OUT7:-$PROJ/scripts/gen/ds_game7.gd}   # GD_OUT7=<file>: write elsewhere (a check regeneration)
+# part 46: also runs in Git Bash on Windows (no WSL): the bundled Python, Ghidra's .bat launcher (as run.sh)
+case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*)
+        PY=${PY:-$REPO/tools/Python3.14.8/python.exe}
+        HEADLESS=${HEADLESS:-$GHIDRA/support/analyzeHeadless.bat}
+        [ -x "$REPO/tools/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe" ] && \
+            GODOT=${GODOT_WIN:-$REPO/tools/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe} ;;
+    *)
+        PY=${PY:-python3}
+        HEADLESS=${HEADLESS:-$GHIDRA/support/analyzeHeadless} ;;
+esac
+python3() { "$PY" "$@"; }
 mkdir -p "$WORK/ghidra/out" "$WORK/ext7"
 STEP=${1:-all}
 
@@ -29,19 +41,22 @@ open(sys.argv[2] + "/mram.bin", "wb").write(b[0x1B0 + 0xFDD4:0x1B0 + 0xFDD4 + 0x
 PY
 fi
 if [ ! -d "$WORK/ghidra/proj7.rep" ]; then
-    "$GHIDRA/support/analyzeHeadless" "$WORK/ghidra" proj7 -import "$WORK/ext7/crt0.bin" -loader BinaryLoader \
+    "$HEADLESS" "$WORK/ghidra" proj7 -import "$WORK/ext7/crt0.bin" -loader BinaryLoader \
         -loader-baseAddr 0x02380000 -processor ARM:LE:32:v5t -scriptPath "$REPO/decomp/tools" \
         -preScript ghidra_Arm7Setup.java "$WORK/ext7" -postScript ghidra_Arm7Funcs.java "$WORK/ghidra/funcs.txt" \
         > "$WORK/ghidra_import.log" 2>&1
+    # part 46: the checked-in start list (901 functions, as decomp/notes/arm9_function_starts.txt for the ARM9):
+    # one auto-analysis pass finds only 898 (0x037FBD68 and two others are missing), so a fresh project differed
+    [ -f "$REPO/decomp/notes/arm7_function_starts.txt" ] && cp "$REPO/decomp/notes/arm7_function_starts.txt" "$WORK/ghidra/funcs.txt"
 fi
 [ -f "$WORK/ghidra/funcs.json" ] || echo '{}' > "$WORK/ghidra/funcs.json"
 
 ghidra_pass() {
     python3 "$HERE/find_icalls.py"
-    "$GHIDRA/support/analyzeHeadless" "$WORK/ghidra" proj7 -process crt0.bin -noanalysis -scriptPath "$REPO/decomp/tools" \
+    "$HEADLESS" "$WORK/ghidra" proj7 -process crt0.bin -noanalysis -scriptPath "$REPO/decomp/tools" \
         -postScript ghidra_DecompAll.java "$WORK/ghidra/funcs.txt" "$WORK/ghidra/out" 0x02000000 0x04000000 arm7 \
         > "$WORK/ghidra.log" 2>&1
-    grep -E "created|committed|decompiled|overrides|wrappers" "$WORK/ghidra.log" | sed 's/^INFO  //'
+    grep -E "created|committed|decompiled|overrides|wrappers|thunks" "$WORK/ghidra.log" | sed 's/^INFO  //'
     python3 "$HERE/split_decomp.py"
 }
 

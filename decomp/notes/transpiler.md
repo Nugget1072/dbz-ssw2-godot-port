@@ -114,6 +114,21 @@ address space `M` (0x02000000-0x027FFFFF incl. DTCM), so every pointer is the or
   (both builds side by side, 50,000 frames per scenario), `cppdiff` (first differing frame). Any difference is a
   gd2cpp or runtime bug: fix it there, never in the generated C++.
 - ghidra_DecompAll.java (part 46): the SDK's Thumb BIOS wrappers 0x02000000-0x020007FF are marked Thumb before
-  functions are created; a fresh Ghidra run reproduces 3,295 of 3,316 functions byte for byte, 21 differ only in how
-  veneers resolve (open).
+  functions are created.
+- **Reproducible from a fresh Ghidra project (part 46).** The shipped translation was made in a long-lived project; a
+  fresh one (`run.sh all` / `run7.sh all` in an empty work dir) first differed in 20 ARM9 and 62 ARM7 functions. Causes
+  and fixes: (1) ARM veneers `ldr ip, [pc]; bx ip; .word T` became thunks only when T existed before the veneer was
+  created: the script now makes every veneer a thunk of T (Thumb T decoded as Thumb); (2) `find_icalls.py` used only
+  `funcs.json` (absent on a fresh ARM9 work dir, `{}` on the ARM7 one = 0 overrides) and missed veneer targets: it now
+  uses funcs.txt + funcs.json + veneer-target chains; (3) `analyzeChanges` (auto-analysis after the signatures) turns
+  236 conditional `bx lr` returns into BRANCH overrides ("Could not recover jumptable"): the RETURN and icall overrides
+  are applied again after it; (4) the ARM7 start list came from one auto-analysis pass (898 of 901): now
+  `decomp/notes/arm7_function_starts.txt`. Result: the regenerated files ARE the shipped ones (part 46 adopted them:
+  ARM9 1 function written differently with identical addresses (0x0207AB08, a u16 table typed as array), ARM7 the
+  5 Thumb BIOS wrappers 0x03804136-0x03804164 now decoded (were `_missing`; never called) + their 11 callers passing
+  r0-r3, 0x027E3674's 0x4A4-byte literal frame now allocated (was 88 bytes: its locals lay below the frame; a
+  wireless callback, never called offline); hashcheck (C++ and `cpp=0`), offcheck, difflong unchanged).
+  Check regeneration without touching the project: `TRANSPILE_WORK=<empty dir> GD_OUT=<file> GODOT_WIN=/x bash
+  decomp/tools/transpile/run.sh all` (ARM7: `TRANSPILE_WORK7=` / `GD_OUT7=` with run7.sh), then compare with
+  `scripts/gen/`. Both scripts run in Git Bash on Windows (Python with capstone in tools/Python3.14.8).
 

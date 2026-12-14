@@ -3008,9 +3008,9 @@ func f7_027e3674(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	var _t12: int = 0
 	var _t13: int = 0
 	var _fp: int = _sp
-	_sp += 88
+	_sp += 1272
 	iVar7 = (((-(0x4A4)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
-	puVar11 = (((_fp + 80)) + (iVar7))
+	puVar11 = (((_fp + 1264)) + (iVar7))
 	iVar9 = (((f7_027e05e0()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	piVar19 = _ld(((((((iVar9) + (0x1518)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)
 	puVar15 = ((_ld(piVar19, 4, true)) & 0xFFFFFFFF)
@@ -3020,15 +3020,15 @@ func f7_027e3674(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 		uVar1 = _ld(((((((param_1) + (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
 		_st(((((((_ld(piVar19, 4, true)) + (0x18C)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, uVar1)
 		uVar2 = _ld(((((((param_1) + (0xA)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
-		f7_037fe344(((((((param_1) + (0xC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), (((_fp + 26)) + (iVar7)), 6)
+		f7_037fe344(((((((param_1) + (0xC)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), (((_fp + 1210)) + (iVar7)), 6)
 		uVar3 = _ld(((((((param_1) + (0x12)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
 		uVar4 = _ld(((((((param_1) + (0x14)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
 		uVar10 = uVar4
-		f7_037fe344(((((((param_1) + (0x16)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), (((_fp + 32)) + (iVar7)), 0x20)
+		f7_037fe344(((((((param_1) + (0x16)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), (((_fp + 1216)) + (iVar7)), 0x20)
 		puVar22 = _ld(((((((param_1) + (8)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)
-		uVar5 = _ld((((_fp + 26)) + (iVar7)), 2, false)
+		uVar5 = _ld((((_fp + 1210)) + (iVar7)), 2, false)
 		if ((uVar5 != 0xFFFF) and (((uVar5) & (1)) != 0)):
-			_st((((_fp + 26)) + (iVar7)), 2, ((((uVar5) & (0xFFFE))) & 0xFFFF))
+			_st((((_fp + 1210)) + (iVar7)), 2, ((((uVar5) & (0xFFFE))) & 0xFFFF))
 		uVar20 = (((((uVar1) << (0x11)) & 0xFFFFFFFF)) >> (0x10))
 		iVar9 = _ld(piVar19, 4, true)
 		uVar23 = ((uVar20) & (_ld(((((((iVar9) + (0x1F0)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)))
@@ -3101,23 +3101,23 @@ func f7_027e3674(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 							_st(((((((_ld(piVar19, 4, true)) + (0x1EA)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((1) & 0xFFFF))
 					_st(((_ld(piVar19, 4, true)) & 0xFFFFFFFF), 2, ((5) & 0xFFFF))
 					uVar20 = ((0) & 0xFFFFFFFF)
-					f7_037fe2b0((((_fp + 64)) + (iVar7)), 0, 0x10)
+					f7_037fe2b0((((_fp + 1248)) + (iVar7)), 0, 0x10)
 					uVar16 = ((1) & 0xFFFFFFFF)
 					while true:
 						if (((uVar23) & (((((1) << (clampi(((uVar16) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) != ((0) & 0xFFFFFFFF)):
-							_st(((_fp + 64) + (((((((uVar20) + (iVar7)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))), 1, (((((uVar16) + 0x80 & 0xFF) - 0x80)) & 0xFF))
+							_st(((_fp + 1248) + (((((((uVar20) + (iVar7)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))), 1, (((((uVar16) + 0x80 & 0xFF) - 0x80)) & 0xFF))
 							uVar20 = (((((uVar20) + (1)) & 0xFFFFFFFF)) & (0xFFFF))
 						uVar16 = (((((uVar16) + (1)) & 0xFFFFFFFF)) & (0xFFFF))
 						if not (uVar16 < ((0xF) & 0xFFFFFFFF)):
 							break
 					uVar16 = ((f7_027e3604((((puVar22) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) & 0xFFFFFFFF)
-					_st((((_fp + 4)) + (iVar7)), 4, (((_fp + 32)) + (iVar7)))
-					_st((((_fp + 8)) + (iVar7)), 4, uVar3)
-					_st((((_fp + 12)) + (iVar7)), 4, (((_fp + 64)) + (iVar7)))
-					_st((((_fp + 16)) + (iVar7)), 4, uVar2)
-					puVar18 = (((_fp + 26)) + (iVar7))
+					_st((((_fp + 1188)) + (iVar7)), 4, (((_fp + 1216)) + (iVar7)))
+					_st((((_fp + 1192)) + (iVar7)), 4, uVar3)
+					_st((((_fp + 1196)) + (iVar7)), 4, (((_fp + 1248)) + (iVar7)))
+					_st((((_fp + 1200)) + (iVar7)), 4, uVar2)
+					puVar18 = (((_fp + 1210)) + (iVar7))
 					uVar20 = uVar10
-					puVar11 = f7_027e28f8(puVar11, uVar16, (((puVar18) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), uVar10, _ld((((_fp + 4)) + (iVar7)), 4, true), _ld((((_fp + 8)) + (iVar7)), 2, false), _ld((((_fp + 12)) + (iVar7)), 4, true), _ld((((_fp + 16)) + (iVar7)), 2, false))
+					puVar11 = f7_027e28f8(puVar11, uVar16, (((puVar18) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), uVar10, _ld((((_fp + 1188)) + (iVar7)), 4, true), _ld((((_fp + 1192)) + (iVar7)), 2, false), _ld((((_fp + 1196)) + (iVar7)), 4, true), _ld((((_fp + 1200)) + (iVar7)), 2, false))
 					if (_ld((puVar11 + (2) * 2), 2, false) == 0):
 						_t10 = f7_03807b8c(puVar11, 0, puVar18, uVar20)
 						puVar13 = _t10
@@ -3133,9 +3133,9 @@ func f7_027e3674(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 						else:
 							puVar21 = ((puVar11) + (5) * 2)
 							puVar15 = _ld(((((((_ld(piVar19, 4, true)) + (0x180)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 4, false)
-							_st((((_fp + 24)) + (iVar7)), 2, ((0) & 0xFFFF))
-							f7_037fe204(_ld((((_fp + 24)) + (iVar7)), 2, false), (((puVar15) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), (((puVar22) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
-							_st((((_fp + 20)) + (iVar7)), 4, ((0x20) & 0xFFFFFFFF))
+							_st((((_fp + 1208)) + (iVar7)), 2, ((0) & 0xFFFF))
+							f7_037fe204(_ld((((_fp + 1208)) + (iVar7)), 2, false), (((puVar15) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), (((puVar22) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
+							_st((((_fp + 1204)) + (iVar7)), 4, ((0x20) & 0xFFFFFFFF))
 							puVar17 = extraout_r1
 							iVar9 = 0
 							while true:
@@ -3150,8 +3150,8 @@ func f7_027e3674(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 									_t11 = 1 if (iVar14 == 0) else 0
 								if (_t11 != 0):
 									_st((puVar15 + (5) * 2), 2, uVar4)
-									puVar22 = _ld((((_fp + 20)) + (iVar7)), 4, false)
-									f7_037fe344((((_fp + 32)) + (iVar7)), ((puVar15) + (6) * 2), puVar22)
+									puVar22 = _ld((((_fp + 1204)) + (iVar7)), 4, false)
+									f7_037fe344((((_fp + 1216)) + (iVar7)), ((puVar15) + (6) * 2), puVar22)
 								_st(((((puVar13) + (((((iVar9) * (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * 2)) + (8) * 2), 4, puVar15)
 								uVar23 = f7_027e022c(((_ld((puVar21 + (1) * 2), 2, false)) & (0xFF)))
 								uVar12 = f7_027e0164(uVar23)
@@ -19691,11 +19691,12 @@ func f7_037f8000(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return iVar1
 	return 0
 
-func f7_037f802c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+func f7_037f802c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	param_1 = (((param_1) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	var iVar1: int = 0
 	var uVar2: int = 0
 	var uVar3: int = 0
+	var p1: int = 0
 	var uVar4: int = 0
 	var uVar5: int = 0
 	var _t1: int = 0
@@ -19703,31 +19704,33 @@ func f7_037f802c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	iVar1 = (((f7_037f81e8()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 	if (iVar1 == 0):
 		iVar1 = (((f7_037f81c4()) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+		uVar5 = 0xFFFF
 		if (iVar1 != 0):
 			return ((3) & 0xFFFFFFFF)
-		uVar5 = ((0) & 0xFFFFFFFF)
+		uVar2 = ((0) & 0xFFFFFFFF)
 		while true:
-			uVar2 = f7_03804164()
-			iVar1 = ((((((param_1) + ((((uVar5) * (0x100)) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
-			if ((uVar2 == _ld(((((((iVar1) + (0x72)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) and (_ld(((((((iVar1) + (0x70)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false) < 0x80)):
-				uVar4 = ((((uVar4) | (((((1) << (clampi(((uVar5) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
-			uVar5 = (((((uVar5) + (1)) & 0xFFFFFFFF)) & (0xFFFF))
-			if not (uVar5 < ((2) & 0xFFFFFFFF)):
+			uVar3 = f7_03804164(uVar5, (((param_1) + ((((uVar2) * (0x100)) & 0xFFFFFFFF))) & 0xFFFFFFFF), 0x70, param_4)
+			iVar1 = ((((((param_1) + ((((uVar2) * (0x100)) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+			if ((uVar3 == _ld(((((((iVar1) + (0x72)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) and (_ld(((((((iVar1) + (0x70)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false) < 0x80)):
+				uVar4 = ((((uVar4) | (((((1) << (clampi(((uVar2) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
+			uVar2 = (((((uVar2) + (1)) & 0xFFFFFFFF)) & (0xFFFF))
+			if not (uVar2 < ((2) & 0xFFFFFFFF)):
 				break
 	else:
 		uVar2 = f7_037f81c4()
 		uVar5 = ((0) & 0xFFFFFFFF)
 		while true:
-			iVar1 = ((((((param_1) + ((((uVar5) * (0x100)) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
-			uVar3 = f7_03804164()
-			_t1 = 1 if ((uVar3 == _ld(((((((iVar1) + (0x72)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) and (_ld(((((((iVar1) + (0x70)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false) < 0x80)) else 0
+			p1 = (((param_1) + ((((uVar5) * (0x100)) & 0xFFFFFFFF))) & 0xFFFFFFFF)
+			uVar3 = f7_03804164(0xFFFF, p1, 0x70, param_4)
+			_t1 = 1 if ((uVar3 == _ld((((p1) + (0x72)) & 0xFFFFFFFF), 2, false)) and (_ld((((p1) + (0x70)) & 0xFFFFFFFF), 2, false) < 0x80)) else 0
 			if _t1:
-				uVar3 = f7_03804164()
-				_t1 = 1 if (uVar3 == _ld(((((((iVar1) + (0xFE)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) else 0
+				uVar3 = f7_03804164(0xFFFF, (((p1) + (0x74)) & 0xFFFFFFFF), 0x8A, param_4)
+				param_4 = p1
+				_t1 = 1 if (uVar3 == _ld((((p1) + (0xFE)) & 0xFFFFFFFF), 2, false)) else 0
 			if (_t1 != 0):
-				if (((((((1) << (clampi(_ld(((((((iVar1) + (0x75)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, false), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (_ld(((((((iVar1) + (0x76)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false))) != ((0) & 0xFFFFFFFF)):
-					if (((uVar2) & (_ld(((((((iVar1) + (0x76)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false))) != ((0) & 0xFFFFFFFF)):
-						_st(((((((iVar1) + (0x64)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, ((((((_ld(((((((iVar1) + (0x64)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, false)) & (0xFFF8))) | (((_ld(((((((iVar1) + (0x75)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 1, false)) & (7))))) & 0xFFFF))
+				if (((((((1) << (clampi(_ld((((p1) + (0x75)) & 0xFFFFFFFF), 1, false), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & (_ld((((p1) + (0x76)) & 0xFFFFFFFF), 2, false))) != ((0) & 0xFFFFFFFF)):
+					if (((uVar2) & (_ld((((p1) + (0x76)) & 0xFFFFFFFF), 2, false))) != ((0) & 0xFFFFFFFF)):
+						_st((((p1) + (0x64)) & 0xFFFFFFFF), 2, ((((((_ld((((p1) + (0x64)) & 0xFFFFFFFF), 2, false)) & (0xFFF8))) | (((_ld((((p1) + (0x75)) & 0xFFFFFFFF), 1, false)) & (7))))) & 0xFFFF))
 					uVar4 = ((((uVar4) | (((((1) << (clampi(((uVar5) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) & 0xFFFFFFFF)
 			uVar5 = (((((uVar5) + (1)) & 0xFFFFFFFF)) & (0xFFFF))
 			if not (uVar5 < ((2) & 0xFFFFFFFF)):
@@ -19743,9 +19746,9 @@ func f7_037f802c(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 	return uVar4
 	return 0
 
-func f7_037f81b8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+func f7_037f81b8(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	var uVar1: int = 0
-	uVar1 = f7_03804164()
+	uVar1 = f7_03804164(p0, p1, p2, p3)
 	return uVar1
 	return 0
 
@@ -19779,35 +19782,39 @@ func f7_037f81e8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 func f7_037f8228(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	var puVar1: int = 0
 	var uVar2: int = 0
-	var iVar3: int = 0
+	var extraout_r1: int = 0
+	var puVar3: int = 0
+	var in_r3: int = 0
+	var iVar4: int = 0
 	var _t1: int = 0
 	var _fp: int = _sp
 	_sp += 776
 	f7_027f5ae8(0x20, 2, ((((_fp + 236)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
 	_st((_fp + 236), 4, ((((_ld((_fp + 236), 4, true)) << (3)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
 	f7_027f5ae8(_ld((_fp + 236), 4, true), 0x100, ((((_fp + 256)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
-	f7_027f5ae8(((((_ld((_fp + 236), 4, true)) + (0x100)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), 0x100, ((((_fp + 512)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
-	uVar2 = f7_037f802c(((((_fp + 256)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
+	puVar3 = (_fp + 512)
+	f7_027f5ae8(((((_ld((_fp + 236), 4, true)) + (0x100)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), 0x100, (((puVar3) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
+	uVar2 = f7_037f802c(((((_fp + 256)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000), extraout_r1, puVar3, in_r3)
 	if ((((uVar2) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < 3):
 		if (uVar2 == ((0) & 0xFFFFFFFF)):
 			_st((_fp + 252), 4, ((0) & 0xFFFFFFFF))
 			f7_037fe238(0, 0x27FFC80, 0x74)
 		else:
 			if (_ld(((((((((((_fp + 232)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + ((((uVar2) * (0x100)) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + ((-206))) & 0xFFFFFFFF), 1, false) < 0xA):
-				iVar3 = 0xA
+				iVar4 = 0xA
 				while true:
-					if not ((((_ld(((_fp + 26) + (((((((uVar2) * (0x100)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))), 1, false)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < iVar3):
+					if not ((((_ld(((_fp + 26) + (((((((uVar2) * (0x100)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))), 1, false)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < iVar4):
 						break
-					_st(((_fp + 4) + ((((((((((uVar2) * (0x80)) & 0xFFFFFFFF)) + (iVar3)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * 2), 2, ((0) & 0xFFFF))
-					iVar3 = ((((iVar3) + ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+					_st(((_fp + 4) + ((((((((((uVar2) * (0x80)) & 0xFFFFFFFF)) + (iVar4)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * 2), 2, ((0) & 0xFFFF))
+					iVar4 = ((((iVar4) + ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 			if (_ld(((((((((((_fp + 232)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) + ((((uVar2) * (0x100)) & 0xFFFFFFFF))) & 0xFFFFFFFF)) + ((-152))) & 0xFFFFFFFF), 1, false) < 0x1A):
-				iVar3 = 0x1A
+				iVar4 = 0x1A
 				while true:
-					if not ((((_ld(((_fp + 80) + (((((((uVar2) * (0x100)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))), 1, false)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < iVar3):
+					if not ((((_ld(((_fp + 80) + (((((((uVar2) * (0x100)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))), 1, false)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) < iVar4):
 						break
-					_st(((((((_fp + 26)) + (((((iVar3) * (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) + (((((((uVar2) * (0x100)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + (0)), 1, ((0) & 0xFF))
-					_st(((((((_fp + 26)) + (((((iVar3) * (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) + (((((((uVar2) * (0x100)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + (1)), 1, ((0) & 0xFF))
-					iVar3 = ((((iVar3) + ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
+					_st(((((((_fp + 26)) + (((((iVar4) * (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) + (((((((uVar2) * (0x100)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + (0)), 1, ((0) & 0xFF))
+					_st(((((((_fp + 26)) + (((((iVar4) * (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)))) + (((((((uVar2) * (0x100)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + (1)), 1, ((0) & 0xFF))
+					iVar4 = ((((iVar4) + ((((-(1)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)
 			f7_037fe24c((((_fp + 256)) + ((((((((((uVar2) - (1)) & 0xFFFFFFFF)) * (0x40)) & 0xFFFFFFFF)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) * 4), 0x27FFC80, 0x74)
 	else:
 		_st((_fp + 248), 4, 0xFFFFFFFF)
@@ -22108,24 +22115,23 @@ func f7_037fb544(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 	return 0
 
 func f7_037fb6c0(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
-	var in_r0: int = 0
 	var uVar1: int = 0
 	var uVar2: int = 0
-	var uVar3: int = 0
+	var _t1: int = 0
 	if (_ld(0x4000208, 4, true) == 0):
-		return in_r0
-	uVar3 = ((_ld(0x4000210, 4, false)) & (_ld(0x4000214, 4, false)))
-	if (uVar3 != ((0) & 0xFFFFFFFF)):
+		return 0
+	uVar2 = ((_ld(0x4000210, 4, false)) & (_ld(0x4000214, 4, false)))
+	if (uVar2 != ((0) & 0xFFFFFFFF)):
 		uVar1 = ((0) & 0xFFFFFFFF)
 		while true:
-			_st(0x4000214, 4, ((uVar3) & (((((1) << (clampi(((uVar1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))))
+			_st(0x4000214, 4, ((uVar2) & (((((1) << (clampi(((uVar1) & (0xFF)), 0, 63))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))))
 			if not (_ld(0x4000214, 4, false) == ((0) & 0xFFFFFFFF)):
 				break
 			pass
 			uVar1 = (((uVar1) + (1)) & 0xFFFFFFFF)
-		uVar2 = _icall(_ld((((0x3807C9C) + ((((uVar1) * (4)) & 0xFFFFFFFF))) & 0xFFFFFFFF), 4, false))
-		return uVar2
-	return in_r0
+		_t1 = _icall(_ld((((0x3807C9C) + ((((uVar1) * (4)) & 0xFFFFFFFF))) & 0xFFFFFFFF), 4, false))
+		return _t1
+	return 0
 	return 0
 
 func f7_037fb714(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0, a5: int = 0, a6: int = 0, a7: int = 0, a8: int = 0, a9: int = 0, a10: int = 0, a11: int = 0) -> int:
@@ -24613,26 +24619,28 @@ func f7_037fe910(param_1: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4
 
 func f7_037fe920(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	var uVar1: int = 0
+	var p1: int = 0
 	var extraout_r1: int = 0
 	_st(0x4000304, 2, ((((_ld(0x4000304, 2, false)) | (1))) & 0xFFFF))
 	f7_03805764(1)
-	f7_0380413e()
+	f7_0380413e(0x100, p1, param_3, param_4)
 	f7_037fdfc0(0x7AB80, extraout_r1, param_3, param_4)
 	uVar1 = f7_037fea30()
 	return uVar1
 	return 0
 
-func f7_037fe968(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+func f7_037fe968(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	var uVar1: int = 0
-	uVar1 = f7_0380413e()
+	uVar1 = f7_0380413e(p0, p1, p2, p3)
 	return uVar1
 	return 0
 
 func f7_037fe974(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	var uVar1: int = 0
+	var p1: int = 0
 	var extraout_r1: int = 0
 	f7_037fea18()
-	f7_03804146()
+	f7_03804146(0x80, p1, param_3, param_4)
 	f7_037fdfc0(0x40000, extraout_r1, param_3, param_4)
 	f7_03805738(1)
 	uVar1 = _ld(0x4000304, 2, false)
@@ -24640,9 +24648,9 @@ func f7_037fe974(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return ((uVar1) & (0xFFFFFFFE))
 	return 0
 
-func f7_037fe9b8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+func f7_037fe9b8(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	var uVar1: int = 0
-	uVar1 = f7_03804146()
+	uVar1 = f7_03804146(p0, p1, p2, p3)
 	return uVar1
 	return 0
 
@@ -29865,20 +29873,20 @@ func f7_03804118(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0
 func f7_03804132(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0, a5: int = 0, a6: int = 0, a7: int = 0, a8: int = 0, a9: int = 0, a10: int = 0, a11: int = 0) -> int:
 	return _hle(0x3804132, a0, a1, a2, a3, a4, a5, a6, a7)
 
-func f7_03804136(_a0: int = 0, _a1: int = 0, _a2: int = 0, _a3: int = 0, _a4: int = 0, _a5: int = 0, _a6: int = 0, _a7: int = 0, _a8: int = 0, _a9: int = 0, _a10: int = 0, _a11: int = 0) -> int:
-	return _missing(0x3804136)  # not translated: call to halt_baddata
+func f7_03804136(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0, a5: int = 0, a6: int = 0, a7: int = 0, a8: int = 0, a9: int = 0, a10: int = 0, a11: int = 0) -> int:
+	return _hle(0x3804136, a0, a1, a2, a3, a4, a5, a6, a7)
 
-func f7_0380413e(_a0: int = 0, _a1: int = 0, _a2: int = 0, _a3: int = 0, _a4: int = 0, _a5: int = 0, _a6: int = 0, _a7: int = 0, _a8: int = 0, _a9: int = 0, _a10: int = 0, _a11: int = 0) -> int:
-	return _missing(0x380413E)  # not translated: call to halt_baddata
+func f7_0380413e(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0, a5: int = 0, a6: int = 0, a7: int = 0, a8: int = 0, a9: int = 0, a10: int = 0, a11: int = 0) -> int:
+	return _hle(0x380413E, a0, a1, a2, a3, a4, a5, a6, a7)
 
-func f7_03804146(_a0: int = 0, _a1: int = 0, _a2: int = 0, _a3: int = 0, _a4: int = 0, _a5: int = 0, _a6: int = 0, _a7: int = 0, _a8: int = 0, _a9: int = 0, _a10: int = 0, _a11: int = 0) -> int:
-	return _missing(0x3804146)  # not translated: call to halt_baddata
+func f7_03804146(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0, a5: int = 0, a6: int = 0, a7: int = 0, a8: int = 0, a9: int = 0, a10: int = 0, a11: int = 0) -> int:
+	return _hle(0x3804146, a0, a1, a2, a3, a4, a5, a6, a7)
 
-func f7_03804158(_a0: int = 0, _a1: int = 0, _a2: int = 0, _a3: int = 0, _a4: int = 0, _a5: int = 0, _a6: int = 0, _a7: int = 0, _a8: int = 0, _a9: int = 0, _a10: int = 0, _a11: int = 0) -> int:
-	return _missing(0x3804158)  # not translated: call to halt_baddata
+func f7_03804158(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0, a5: int = 0, a6: int = 0, a7: int = 0, a8: int = 0, a9: int = 0, a10: int = 0, a11: int = 0) -> int:
+	return _hle(0x3804158, a0, a1, a2, a3, a4, a5, a6, a7)
 
-func f7_03804164(_a0: int = 0, _a1: int = 0, _a2: int = 0, _a3: int = 0, _a4: int = 0, _a5: int = 0, _a6: int = 0, _a7: int = 0, _a8: int = 0, _a9: int = 0, _a10: int = 0, _a11: int = 0) -> int:
-	return _missing(0x3804164)  # not translated: call to halt_baddata
+func f7_03804164(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0, a5: int = 0, a6: int = 0, a7: int = 0, a8: int = 0, a9: int = 0, a10: int = 0, a11: int = 0) -> int:
+	return _hle(0x3804164, a0, a1, a2, a3, a4, a5, a6, a7)
 
 func f7_03804188(a0: int = 0, a1: int = 0, a2: int = 0, a3: int = 0, a4: int = 0, a5: int = 0, a6: int = 0, a7: int = 0, a8: int = 0, a9: int = 0, a10: int = 0, a11: int = 0) -> int:
 	return _hle(0x3804188, a0, a1, a2, a3, a4, a5, a6, a7)
@@ -31060,6 +31068,7 @@ func f7_0380590c(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 func f7_03805a40(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	var uVar1: int = 0
 	var uVar2: int = 0
+	var p1: int = 0
 	var uVar3: int = 0
 	var uVar4: int = 0
 	var uVar5: int = 0
@@ -31096,8 +31105,9 @@ func f7_03805a40(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	if (((_ld(0x380A534, 2, false)) & (0x10)) != 0):
 		f7_037fba10(0x2000)
 	f7_037fdf70()
+	p1 = 0x4000208
 	_st(0x4000208, 2, ((1) & 0xFFFF))
-	f7_03804136()
+	f7_03804136(1, p1, param_3, param_4)
 	f7_03805818(0, uVar3)
 	uVar3 = _ld(0x380A534, 2, false)
 	if (((uVar3) & (0x20)) == 0):
@@ -31123,9 +31133,9 @@ func f7_03805a40(param_1: int = 0, param_2: int = 0, param_3: int = 0, param_4: 
 	return uVar2
 	return 0
 
-func f7_03805c0c(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+func f7_03805c0c(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	var uVar1: int = 0
-	uVar1 = f7_03804136()
+	uVar1 = f7_03804136(p0, p1, p2, p3)
 	return uVar1
 	return 0
 
@@ -31750,15 +31760,23 @@ func f7_03806cb8(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: in
 
 func f7_03806d10(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	var iVar1: int = 0
-	f7_03804158()
+	var in_r3: int = 0
+	var _t1: int = 0
+	var _fp: int = _sp
+	_sp += 8
+	_st(((_fp + 0) + (0) * 4), 4, ((0) & 0xFFFFFFFF))
+	f7_03804158((_fp + 0), 0x380B500, 0x5000001, in_r3)
 	iVar1 = f7_037fbb9c()
-	_st(((((((0x380B500) + (2)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000)) & 0xFFFFFFFF), 2, (((iVar1) + 0x8000 & 0xFFFF) - 0x8000))
-	return iVar1
+	_st((((0x380B500) + (2)) & 0xFFFFFFFF), 2, (((iVar1) + 0x8000 & 0xFFFF) - 0x8000))
+	_t1 = iVar1
+	_sp = _fp
+	return _t1
+	_sp = _fp
 	return 0
 
-func f7_03806d50(_x0: int = 0, _x1: int = 0, _x2: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
+func f7_03806d50(p0: int = 0, p1: int = 0, p2: int = 0, p3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	var uVar1: int = 0
-	uVar1 = f7_03804158()
+	uVar1 = f7_03804158(p0, p1, p2, p3)
 	return uVar1
 	return 0
 

@@ -51,7 +51,7 @@ ghidra_pass() {
     "$HEADLESS" "$WORK/ghidra" proj -process arm9.bin -noanalysis -scriptPath "$REPO/decomp/tools" \
         -postScript ghidra_DecompAll.java "$WORK/ghidra/funcs.txt" "$WORK/ghidra/out" 0x1ff8000 0x20b7000 \
         > "$WORK/ghidra.log" 2>&1
-    grep -E "created|committed|decompiled|overrides" "$WORK/ghidra.log" | sed 's/^INFO  //'
+    grep -E "created|committed|decompiled|overrides|thunks|wrappers" "$WORK/ghidra.log" | sed 's/^INFO  //'
     python3 "$HERE/split_decomp.py"
 }
 

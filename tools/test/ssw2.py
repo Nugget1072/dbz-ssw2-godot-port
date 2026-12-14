@@ -31,6 +31,10 @@ Commands
                               `turbo perf`; prints menus / fight averages (ms per game frame) and the slowest frame from
                               the PERF lines. --mask F0000 = pinned to 4 E-cores (the Steam Deck stand-in of the round-2
                               audit; x1.5 for a Deck guess), --exe = the exported finished/ build instead of the editor.
+  realtime NAME [--scenario fight] [--mask HEX] [--exe] [--flags "a b"]
+                              the audit's real-time criteria (part 46): a hashcheck scenario windowed at normal speed
+                              with default settings and `perflog`; prints every 5 s window (shown fps, game frames/s,
+                              slowest frame, game-thread `run` time) and a REALTIME summary line (first window skipped)
   cppdiff SCENARIO [--near F] [--span N]
                               differential runner of the C++ build (part 46): plays a hashcheck scenario as the
                               GDScript build (cpp=0) and as the C++ build with a state hash every frame (from F-N to F,
@@ -521,6 +525,43 @@ def cmd_cppdiff(a):
     return 1
 
 
+def cmd_realtime(a):
+    """Audit criteria in real time (part 46): a scenario windowed, default settings, V-Sync on, with `perflog`;
+    reports every 5 s window's game speed / shown fps / slowest frame / game-thread time."""
+    import re
+    to, inputs, flags = SCENARIOS[a.scenario]
+    d = os.path.join(LOCAL, "runs", "rt_%s" % a.name)
+    rom, sav = find_rom(), find_sav()
+    tmp_sav = d + ".sav"
+    shutil.copy(sav, tmp_sav)
+    os.chmod(tmp_sav, 0o644)
+    args = ["nds=" + rom, "sav=" + tmp_sav, "save=" + tmp_sav, RTC, "qolcfg=" + d + ".cfg", "quit_at=%d" % to,
+            "inputs=" + inputs, "perflog"] + flags + a.flags.split()
+    if a.exe:
+        exe = os.path.join(REPO, "finished", "DBZ_SSW2_Port.exe")
+        cmd, cwd = [exe, "--"] + args, os.path.dirname(exe)
+    else:
+        cmd, cwd = godot_cmd(True) + ["res://scenes/GameDS.tscn", "--"] + args, PROJ
+    if a.mask:
+        cmd = ["cmd", "/c", "start", "/b", "/wait", "/affinity", a.mask] + cmd
+    with open(d + ".log", "w", encoding="utf-8", errors="replace") as log:
+        subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=3600, cwd=cwd)
+    os.remove(tmp_sav)
+    pat = re.compile(r"PERFLOG f(\d+) fps ([\d.]+) game ([\d.]+)/s .*?\| frame [\d.]+ p95 [\d.]+ max ([\d.]+) ms "
+                     r"\| run ([\d.]+) max ([\d.]+)")
+    rows = [tuple(float(x) for x in m.groups()) for m in map(pat.search, open(d + ".log", encoding="utf-8",
+                                                                                 errors="replace")) if m]
+    print("%-7s %6s %7s %9s %8s %8s" % ("frame", "fps", "game/s", "max ms", "run ms", "run max"))
+    for r in rows:
+        print("f%-6d %6.1f %7.2f %9.1f %8.2f %8.1f" % r)
+    rows = rows[1:]   # the first window holds start-up
+    if rows:
+        print("REALTIME %s: game %.2f-%.2f /s, fps min %.1f, worst frame %.1f ms, run %.2f ms mean, run max %.1f ms" % (
+            a.name, min(r[2] for r in rows), max(r[2] for r in rows), min(r[1] for r in rows),
+            max(r[3] for r in rows), sum(r[4] for r in rows) / len(rows), max(r[5] for r in rows)))
+    return 0
+
+
 def cmd_bench(a):
     with shell_swap(a.shell):
         return _bench(a)
@@ -622,6 +663,8 @@ def main():
     q = sp.add_parser("baseline"); q.add_argument("--tag", default=default_tag())
     q = sp.add_parser("pngdiff"); q.add_argument("a"); q.add_argument("b")
     q = sp.add_parser("export"); q.add_argument("--full", action="store_true")   # --full: with the GDScript bodies
+    q = sp.add_parser("realtime"); q.add_argument("name"); q.add_argument("--scenario", default="fight")
+    q.add_argument("--mask", default=""); q.add_argument("--exe", action="store_true"); q.add_argument("--flags", default="")
     q = sp.add_parser("bench"); q.add_argument("name"); q.add_argument("--mask", default=""); q.add_argument("--exe", action="store_true")
     q.add_argument("--shell", action="store_true")
     q.add_argument("--runs", type=int, default=2); q.add_argument("--flags", default="")
@@ -660,6 +703,8 @@ def main():
         print("identical %d, different %d %s, missing %d" % (same, len(diff), diff[:10], len(miss)))
     elif a.cmd == "export":
         return cmd_export(a)
+    elif a.cmd == "realtime":
+        return cmd_realtime(a)
     elif a.cmd == "bench":
         return cmd_bench(a)
     elif a.cmd == "cppdiff":

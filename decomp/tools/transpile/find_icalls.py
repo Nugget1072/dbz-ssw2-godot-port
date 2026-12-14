@@ -10,10 +10,24 @@ from capstone import *
 from capstone.arm import *
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import image
+# part 46: the function starts handed to Ghidra AND those of the last pass (a fresh work directory has no funcs.json,
+# or run7.sh's empty `{}`: using only that gave the ARM7 0 overrides)
+funcs = set(int(x, 16) for x in open('ghidra/funcs.txt').read().split())
 if os.path.exists('ghidra/funcs.json'):
-    funcs = set(int(k, 16) for k in json.load(open('ghidra/funcs.json')))
-else:   # part 46: a fresh work directory (first Ghidra pass): the function starts handed to Ghidra
-    funcs = set(int(x, 16) for x in open('ghidra/funcs.txt').read().split())
+    funcs |= set(int(k, 16) for k in json.load(open('ghidra/funcs.json')))
+# part 46: the targets of ARM veneers (`ldr ip, [pc]; bx ip; .word T`, chains too) are functions as well:
+# ghidra_DecompAll.java creates them; a fresh work directory's funcs.txt does not list them, and without them the
+# veneers' `bx ip` got no override (their callers then passed only r0)
+todo = list(funcs)
+while todo:
+    f = todo.pop()
+    try:
+        if image.word(f) == 0xe59fc000 and image.word(f + 4) == 0xe12fff1c:
+            t = image.word(f + 8) & ~1
+            if t not in funcs:
+                funcs.add(t); todo.append(t)
+    except Exception:
+        pass
 md = Cs(CS_ARCH_ARM, CS_MODE_ARM); md.detail = True; md.skipdata = True
 res = []
 insns = {}

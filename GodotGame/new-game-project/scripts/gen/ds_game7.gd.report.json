@@ -816,6 +816,11 @@
   "038040b4",
   "03804118",
   "03804132",
+  "03804136",
+  "0380413e",
+  "03804146",
+  "03804158",
+  "03804164",
   "03804188",
   "0380418c",
   "03804190",
@@ -897,27 +902,6 @@
   "03807be8",
   "03807c34"
  ],
- "failed": [
-  [
-   "03804136",
-   "Unsupported: call to halt_baddata"
-  ],
-  [
-   "0380413e",
-   "Unsupported: call to halt_baddata"
-  ],
-  [
-   "03804146",
-   "Unsupported: call to halt_baddata"
-  ],
-  [
-   "03804158",
-   "Unsupported: call to halt_baddata"
-  ],
-  [
-   "03804164",
-   "Unsupported: call to halt_baddata"
-  ]
- ],
+ "failed": [],
  "called_not_included": []
 }

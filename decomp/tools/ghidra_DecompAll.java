@@ -69,6 +69,47 @@ public class ghidra_DecompAll extends GhidraScript {
         }
     }
 
+
+    /** conditional "bx lr" after a conditional pop is a return, not an indirect jump; returns how many were set */
+    int bxlr() {
+        int ov = 0;
+        InstructionIterator ii = currentProgram.getListing().getInstructions(true);
+        while (ii.hasNext()) {
+            Instruction ins = ii.next();
+            String m = ins.getMnemonicString().toLowerCase();
+            if (m.startsWith("bx") && ins.getNumOperands() == 1 && ins.getDefaultOperandRepresentation(0).equals("lr")) {
+                if (ins.getFlowOverride() != ghidra.program.model.listing.FlowOverride.RETURN) {
+                    ins.setFlowOverride(ghidra.program.model.listing.FlowOverride.RETURN);
+                    ov++;
+                }
+            }
+        }
+        return ov;
+    }
+
+    /** indirect branches through a literal-pool function address: tell Ghidra the callee so the call uses its
+     *  signature (pass-through register arguments survive); tail jumps become call+return */
+    int icalls(java.io.File icf, AddressSpace sp) throws Exception {
+        int ico = 0;
+        if (icf.exists()) {
+            for (String line : Files.readAllLines(icf.toPath())) {
+                String[] p = line.trim().split("\\s+");
+                if (p.length < 3) continue;
+                Address from = sp.getAddress(Long.decode(p[0])), to = sp.getAddress(Long.decode(p[1]));
+                Instruction ins = getInstructionAt(from);
+                if (ins == null) continue;
+                if (p[2].equals("jump")) ins.setFlowOverride(ghidra.program.model.listing.FlowOverride.CALL_RETURN);
+                boolean has = false;
+                for (ghidra.program.model.symbol.Reference r : ins.getReferencesFrom())
+                    if (r.getReferenceType() == ghidra.program.model.symbol.RefType.CALL_OVERRIDE_UNCONDITIONAL) has = true;
+                if (!has) currentProgram.getReferenceManager().addMemoryReference(from, to,
+                    ghidra.program.model.symbol.RefType.CALL_OVERRIDE_UNCONDITIONAL, SourceType.USER_DEFINED, 0);
+                ico++;
+            }
+        }
+        return ico;
+    }
+
     @Override
     protected void run() throws Exception {
         String[] a = getScriptArgs();
@@ -120,41 +161,39 @@ public class ghidra_DecompAll extends GhidraScript {
             }
         }
         println("created " + created);
-        // conditional "bx lr" after a conditional pop is a return, not an indirect jump
-        int ov = 0;
-        InstructionIterator ii = currentProgram.getListing().getInstructions(true);
-        while (ii.hasNext()) {
-            Instruction ins = ii.next();
-            String m = ins.getMnemonicString().toLowerCase();
-            if (m.startsWith("bx") && ins.getNumOperands() == 1 && ins.getDefaultOperandRepresentation(0).equals("lr")) {
-                if (ins.getFlowOverride() != ghidra.program.model.listing.FlowOverride.RETURN) {
-                    ins.setFlowOverride(ghidra.program.model.listing.FlowOverride.RETURN);
-                    ov++;
+        // part 46: ARM veneers `ldr ip, [pc, #0]; bx ip; .word target` are thunks of their target. Ghidra only sees
+        // that when the target function exists before the veneer is created, so a fresh project (functions created
+        // in address order) made some of them plain functions with a computed jump (their callers then lost r1-r3
+        // and called the veneer instead of the target). Make them thunks explicitly, independent of creation order.
+        int ven = 0;
+        List<Function> venf = new ArrayList<>();
+        FunctionIterator fit = currentProgram.getFunctionManager().getFunctions(true);
+        while (fit.hasNext()) venf.add(fit.next());
+        for (Function f : venf) {
+            if (f.isThunk()) continue;
+            Address e = f.getEntryPoint();
+            try {
+                if (currentProgram.getMemory().getInt(e) != 0xe59fc000 || currentProgram.getMemory().getInt(e.add(4)) != 0xe12fff1c)
+                    continue;
+                long t = currentProgram.getMemory().getInt(e.add(8)) & 0xFFFFFFFFL;
+                Address ta = sp.getAddress(t & ~1L);
+                if (currentProgram.getMemory().getBlock(ta) == null) continue;
+                Function g = getFunctionAt(ta);
+                if (g == null) {
+                    if ((t & 1) != 0 && tmode != null && getInstructionAt(ta) == null)
+                        currentProgram.getProgramContext().setValue(tmode, ta, ta.add(1), java.math.BigInteger.ONE);
+                    disassemble(ta);
+                    g = createFunction(ta, null);
                 }
-            }
+                if (g == null || g == f) continue;
+                f.setThunkedFunction(g);
+                ven++;
+            } catch (ghidra.program.model.mem.MemoryAccessException ex) { }
         }
-        println("bx lr overrides " + ov);
-        // indirect branches through a literal-pool function address: tell Ghidra the callee so the call uses
-        // its signature (pass-through register arguments survive); tail jumps become call+return
+        println("veneer thunks " + ven);
+        println("bx lr overrides " + bxlr());
         java.io.File icf = new java.io.File(new java.io.File(funcsFile).getParentFile(), "icall_overrides.txt");
-        int ico = 0;
-        if (icf.exists()) {
-            for (String line : Files.readAllLines(icf.toPath())) {
-                String[] p = line.trim().split("\\s+");
-                if (p.length < 3) continue;
-                Address from = sp.getAddress(Long.decode(p[0])), to = sp.getAddress(Long.decode(p[1]));
-                Instruction ins = getInstructionAt(from);
-                if (ins == null) continue;
-                if (p[2].equals("jump")) ins.setFlowOverride(ghidra.program.model.listing.FlowOverride.CALL_RETURN);
-                boolean has = false;
-                for (ghidra.program.model.symbol.Reference r : ins.getReferencesFrom())
-                    if (r.getReferenceType() == ghidra.program.model.symbol.RefType.CALL_OVERRIDE_UNCONDITIONAL) has = true;
-                if (!has) currentProgram.getReferenceManager().addMemoryReference(from, to,
-                    ghidra.program.model.symbol.RefType.CALL_OVERRIDE_UNCONDITIONAL, SourceType.USER_DEFINED, 0);
-                ico++;
-            }
-        }
-        println("indirect call overrides " + ico);
+        println("indirect call overrides " + icalls(icf, sp));
         // compiler runtime helpers return quotient/remainder in r0:r1 -> declare 64-bit returns so callers show
         // the remainder as (int)(x >> 32) instead of a phantom extraout_r1, and always show both arguments
         DataType I = IntegerDataType.dataType, U = UnsignedIntegerDataType.dataType;
@@ -202,6 +241,9 @@ public class ghidra_DecompAll extends GhidraScript {
         println("BIOS wrappers " + biosw.size() + ": " + bw);
         analyzeChanges(currentProgram);
         for (long ep : biosw) sig(sp, ep, U, U, U, U, U);   // again: auto-analysis may have re-derived them
+        // part 46: auto-analysis also turns some conditional `bx lr` (after a conditional pop) into BRANCH overrides;
+        // in a fresh project that left 3 functions with an unrecovered jump instead of a return: set them again
+        println("bx lr overrides after analysis " + bxlr() + ", indirect call overrides " + icalls(icf, sp));
         DecompInterface di = new DecompInterface();
         di.openProgram(currentProgram);
         // parameter ID: decompile everything and commit inferred parameters/returns to the database, so that

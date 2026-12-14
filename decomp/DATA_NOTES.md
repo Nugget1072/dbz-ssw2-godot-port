@@ -3451,3 +3451,13 @@ Evidence: local/runs br1-br3, tn1-tn3, gm1 (ssw2.py; `asdbg tndbg`), preview `to
   scenario). Excluded from that state, i.e. allowed to differ: renderer caches (`map_gen`, `bank_gen` only key them;
   part 46 R-01: map_gen now changes only when the VRAM mapping does), timing (no cycle accuracy), the debug
   counters (`fs_fast`, `CPPSTATS`). No game-observable exclusion ranges were needed. | H |
+- **ARM9 veneers** (C, arm9.bin): 31 functions are ARM veneers `ldr ip, [pc, #0]; bx ip; .word T` (e.g. 0x020AD538 ->
+  0x020AD7B0, 0x02076BE8 -> 0x020B3690, 0x0201001C -> 0x0209FE48 -> 0x020AC254 (a chain), 0x02048854 / 60 / 6C ->
+  Thumb 0x020A4B38 / 1C / FC); the translation calls T directly with the caller's r0-r3. | H |
+- **ARM7 BIOS wrappers** (C, part 46 regeneration): 0x03804118-0x0380418C are Thumb `svc #n; bx lr` stubs (9 found as
+  BIOS wrappers); 0x03804136 / 3E / 46 / 58 / 64 were decoded as ARM before part 46 (`_missing`) and are never called
+  in play (no ARM7 missing-function warning in any run). 0x03804164 is called by 0x037F802C with (crc, user settings
+  + n * 0x100, 0x70): the CRC16 check of the two firmware user-settings copies. | M |
+- **ARM7 0x027E3674** (C): 0x4A4-byte local frame (`sub sp, sp, r12` with r12 from a literal), copies 6 bytes from
+  +0xC and 0x20 bytes from +0x16 of its argument (MAC address / SSID-like: wireless code); reached only through the
+  function table (no direct caller); not executed offline. | M |

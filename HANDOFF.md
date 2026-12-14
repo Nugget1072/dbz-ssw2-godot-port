@@ -370,11 +370,14 @@ Results (editor build, headless, mean of 2-3 runs; E = four E-cores):
 | slowest fight frame, E (target <= 16 ms) | 35.8 (P) | <= 11 |
 | scene-change frames, E (target <= 50 ms) | 105-112 (audit) | 12-14 (one 20-30 ms frame in some runs) |
 | start-up / peak memory (target <= 2 s / 500 MB) | 8.9 s / 1,962 MB | 1.84 s / 269 MB (shells) |
-Exactness: hashcheck 2,125/2,125 (also `--shell`), offcheck PASS after every step; difflong (C++ vs GDScript, 50,000
-frames) — see the last line of this section.
+Exactness: hashcheck 2,125/2,125 (also `--shell` and `cpp=0`), offcheck PASS after every step; difflong (C++ vs
+GDScript, 50,000 frames per scenario: fight, allstar, bossrush, endless): 100/100 state hashes identical each, PASS.
+Phase 1 gap "fresh Ghidra regeneration differs" CLOSED: the pipeline now reproduces the shipped translation from an
+empty work dir, ARM9 and ARM7 (veneer thunks, icall overrides on a fresh dir, overrides re-applied after
+auto-analysis, ARM7 start list; decomp/notes/transpiler.md "Reproducible from a fresh Ghidra project"); the
+regenerated files were adopted (ARM7: 5 Thumb BIOS wrappers + 0x027E3674's frame now right, both never executed).
 Open (audit items not done): Linux .so rebuild (needs Linux / WSL; WSL is not installed); translator unit tests
-(audit 6.3: C-01..C-07 are latent, not seen live); the 21-function veneer difference of a fresh Ghidra regeneration
-(phase 1.0); B-02 shutdown path, B-04 LAN input map growth, B-05 self-test, R-02..R-06 renderer items, P-05
-(0x020ABFF0 needs a translator FASTPATH), P-13; real-time windowed checks on the E-cores (game speed / shown fps)
+(audit 6.3: C-01..C-07 are latent, not seen live); B-02 shutdown path, B-04 LAN input map growth, B-05 self-test, R-02..R-06 renderer items, P-05
+(moot: the C++ build runs 0x020ABFF0 compiled), P-13; real-time windowed checks on the E-cores (game speed / shown fps)
 and a real Steam Deck run by the user.
 
