@@ -9,7 +9,10 @@ from capstone import *
 idx = json.load(open('ghidra/funcs.json'))
 have = set(int(k, 16) for k in idx)
 known = set(int(x, 16) for x in open('ghidra/funcs.txt').read().split())
-gd = open(os.environ.get('GD_OUT', 'repo/GodotGame/new-game-project/scripts/gen/ds_game.gd')).read()
+_gd = os.environ.get('GD_OUT', 'repo/GodotGame/new-game-project/scripts/gen/ds_game.gd')
+if not os.path.exists(_gd):   # part 46: output elsewhere and not generated yet: the committed translation
+    _gd = os.path.join(os.environ.get('REPO', '../../..'), 'GodotGame/new-game-project/scripts/gen/ds_game.gd')
+gd = open(_gd, encoding='utf-8').read()
 b = open('ext/arm9.bin', 'rb').read()
 md = Cs(CS_ARCH_ARM, CS_MODE_ARM)
 cands = set()

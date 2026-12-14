@@ -24,7 +24,19 @@ export TRANSPILE_WORK=$WORK
 GHIDRA=${GHIDRA:-$REPO/tools/ghidra_11.4.2_PUBLIC}
 GODOT=${GODOT:-godot}
 PROJ=$REPO/GodotGame/new-game-project
-export GD_OUT=$PROJ/scripts/gen/ds_game.gd
+export GD_OUT=${GD_OUT:-$PROJ/scripts/gen/ds_game.gd}
+# part 46: also runs in Git Bash on Windows (no WSL): the bundled Python, Ghidra's .bat launcher
+case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*)
+        PY=${PY:-$REPO/tools/Python3.14.8/python.exe}
+        HEADLESS=${HEADLESS:-$GHIDRA/support/analyzeHeadless.bat}
+        [ -x "$REPO/tools/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe" ] && \
+            GODOT=${GODOT_WIN:-$REPO/tools/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe} ;;
+    *)
+        PY=${PY:-python3}
+        HEADLESS=${HEADLESS:-$GHIDRA/support/analyzeHeadless} ;;
+esac
+python3() { "$PY" "$@"; }
 mkdir -p "$WORK/ghidra/out" "$WORK/ext"
 [ -f "$WORK/ext/arm9.bin" ] || cp "$REPO/decomp/extract/arm9.bin" "$WORK/ext/arm9.bin"
 [ -f "$WORK/ghidra/funcs.txt" ] || cp "$REPO/decomp/notes/arm9_function_starts.txt" "$WORK/ghidra/funcs.txt"
@@ -33,10 +45,10 @@ STEP=${1:-all}
 ghidra_pass() {
     python3 "$HERE/find_icalls.py"
     if [ ! -d "$WORK/ghidra/proj.rep" ]; then
-        "$GHIDRA/support/analyzeHeadless" "$WORK/ghidra" proj -import "$WORK/ext/arm9.bin" -loader BinaryLoader \
+        "$HEADLESS" "$WORK/ghidra" proj -import "$WORK/ext/arm9.bin" -loader BinaryLoader \
             -loader-baseAddr 0x02000000 -processor ARM:LE:32:v5t -noanalysis > "$WORK/ghidra_import.log" 2>&1
     fi
-    "$GHIDRA/support/analyzeHeadless" "$WORK/ghidra" proj -process arm9.bin -noanalysis -scriptPath "$REPO/decomp/tools" \
+    "$HEADLESS" "$WORK/ghidra" proj -process arm9.bin -noanalysis -scriptPath "$REPO/decomp/tools" \
         -postScript ghidra_DecompAll.java "$WORK/ghidra/funcs.txt" "$WORK/ghidra/out" 0x1ff8000 0x20b7000 \
         > "$WORK/ghidra.log" 2>&1
     grep -E "created|committed|decompiled|overrides" "$WORK/ghidra.log" | sed 's/^INFO  //'
@@ -56,8 +68,8 @@ fi
 if [ "$STEP" = gen ] || [ "$STEP" = all ]; then
     python3 "$HERE/hle_list.py" | cut -c1-60
     python3 -c "
-import json, os; d = json.load(open(os.path.join('$WORK', 'ghidra/funcs.json')))
-open(os.path.join('$WORK', 'all_functions.txt'), 'w').write('\n'.join(sorted(d)))"
+import json, os, sys; w = sys.argv[1]; d = json.load(open(os.path.join(w, 'ghidra/funcs.json')))
+open(os.path.join(w, 'all_functions.txt'), 'w').write('\n'.join(sorted(d)))" "$WORK"
     HLE_LIST=$WORK/hle_functions.txt python3 "$REPO/decomp/tools/ghidra2gd.py" "$WORK/ghidra/funcs.json" "$WORK/ext/arm9.bin" \
         "$GD_OUT" --list "$WORK/all_functions.txt" | head -3
     sed -i '1a class_name DSGame' "$GD_OUT"

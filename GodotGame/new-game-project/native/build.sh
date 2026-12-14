@@ -3,6 +3,29 @@
 #   GODOT_CPP=<godot-cpp checkout>  API=<extension_api.json from `godot --dump-extension-api`>  MINGW=<llvm-mingw dir>
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
+OUT=${OUT:-$HERE/../bin}
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*)
+    # part 46: on Windows (Git Bash) with the toolchain in tools/ (docs/TOOLING.md "Native library on Windows"):
+    # the same llvm-mingw release as the Linux cross build, CMake, Ninja, godot-cpp, the API dumped from Godot 4.7.2
+    REPO=$(cd "$HERE/../../.." && pwd)
+    GODOT_CPP=${GODOT_CPP:-$REPO/tools/godot-cpp}
+    API=${API:-$REPO/local/native_api/extension_api.json}
+    export PATH="$REPO/tools/llvm-mingw-20260922-ucrt-x86_64/bin:$REPO/tools/cmake-4.5.1-windows-x86_64/bin:$REPO/tools/ninja:$PATH"
+    if [ ! -f "$API" ]; then
+      mkdir -p "$(dirname "$API")"
+      (cd "$(dirname "$API")" && "$REPO/tools/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe" --headless --dump-extension-api > /dev/null 2>&1 || true)
+    fi
+    COMMON="-DGODOT_CPP_DIR=$GODOT_CPP -DGODOTCPP_CUSTOM_API_FILE=$API -DGODOTCPP_BUILD_PROFILE=$HERE/build_profile.json -DCMAKE_BUILD_TYPE=Release -G Ninja"
+    cmake -S "$HERE" -B "$HERE/build-windows" $COMMON -DDS_PLATFORM=windows.x86_64 \
+      -DCMAKE_C_COMPILER=x86_64-w64-mingw32-clang -DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-clang++ \
+      -DCMAKE_SHARED_LINKER_FLAGS="-static" > /dev/null
+    cmake --build "$HERE/build-windows" -j8
+    mkdir -p "$OUT"
+    cp "$HERE/build-windows/libdsnative.windows.x86_64.dll" "$OUT/"
+    ls -la "$OUT"
+    exit 0 ;;
+esac
 GODOT_CPP=${GODOT_CPP:-/home/claude/toolchain/godot-cpp}
 API=${API:-$GODOT_CPP/extension_api.json}
 MINGW=${MINGW:-/home/claude/toolchain/llvm-mingw-20260922-ucrt-ubuntu-22.04-x86_64}

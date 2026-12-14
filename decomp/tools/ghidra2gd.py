@@ -1455,11 +1455,11 @@ def main():
                 parts.append(f"\t_fn[0x{va:X}] = {tx.fname(tgt & ~1)}   # veneer")
     if not addrs:
         parts.append("\tpass")
-    open(out, "w").write("\n\n".join(parts) + "\n")
+    open(out, "w", encoding="utf-8", newline="\n").write("\n\n".join(parts) + "\n")   # part 46: LF on Windows too
     missing_calls = sorted(tx.called - set(addrs))
     report = {"ok": [f"{a:08x}" for a in ok], "failed": [(f"{a:08x}", e) for a, e in bad],
               "called_not_included": [f"{a:08x}" for a in missing_calls]}
-    json.dump(report, open(out + ".report.json", "w"), indent=1)
+    json.dump(report, open(out + ".report.json", "w", encoding="utf-8", newline="\n"), indent=1)
     print(f"translated {len(ok)}, failed {len(bad)}, external calls {len(missing_calls)}")
     for a, e in bad[:30]:
         print(f"  FAIL {a:08x}: {e}")

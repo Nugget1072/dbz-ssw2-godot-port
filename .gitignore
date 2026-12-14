@@ -10,6 +10,12 @@ tools/Godot_v4.7.2-stable_win64.exe/
 tools/Python3.14.8/
 tools/melonDS-1.1-windows-x86_64/
 tools/gh/
+tools/ghidra_11.4.2_PUBLIC/
+tools/jdk21/
+tools/llvm-mingw-20260922-ucrt-x86_64/
+tools/cmake-4.5.1-windows-x86_64/
+tools/ninja/
+tools/godot-cpp/
 __pycache__/
 *.pyc
 reference/states/

@@ -10,7 +10,10 @@ from capstone import *
 from capstone.arm import *
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import image
-funcs = set(int(k, 16) for k in json.load(open('ghidra/funcs.json')))
+if os.path.exists('ghidra/funcs.json'):
+    funcs = set(int(k, 16) for k in json.load(open('ghidra/funcs.json')))
+else:   # part 46: a fresh work directory (first Ghidra pass): the function starts handed to Ghidra
+    funcs = set(int(x, 16) for x in open('ghidra/funcs.txt').read().split())
 md = Cs(CS_ARCH_ARM, CS_MODE_ARM); md.detail = True; md.skipdata = True
 res = []
 insns = {}

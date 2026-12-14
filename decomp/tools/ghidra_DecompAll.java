@@ -84,6 +84,32 @@ public class ghidra_DecompAll extends GhidraScript {
                 new java.io.ByteArrayInputStream(itcm), 0x3c0, monitor, false);
             println("ITCM block created");
         }
+        // part 46: Thumb BIOS call wrappers (`svc #n; bx lr` as halfwords, 17 in the ARM9 binary at 0x02000080-0x02000780)
+        // must be disassembled in Thumb mode or their r0-r3 signature (below) is never applied and every caller loses
+        // its arguments. A long-lived Ghidra project had picked that up on its own; a fresh one did not.
+        ghidra.program.model.lang.Register tmode = currentProgram.getProgramContext().getRegister("TMode");
+        int thumb = 0;
+        if (tmode != null && !arm7 && start <= 0x02000000L) {
+            // the whole block below crt0 (0x02000800) is the SDK's Thumb BIOS call stubs: a stub may start one
+            // instruction before its svc (VBlankIntrWait 0x0200077E)
+            Address t0 = sp.getAddress(0x02000000L);
+            if (getInstructionAt(t0) == null)
+                currentProgram.getProgramContext().setValue(tmode, t0, sp.getAddress(0x020007FFL), java.math.BigInteger.ONE);
+        }
+        if (tmode != null) {
+            for (long t = start; t + 4 <= end; t += 2) {
+                Address ta = sp.getAddress(t);
+                try {
+                    int h0 = currentProgram.getMemory().getShort(ta) & 0xFFFF;
+                    int h1 = currentProgram.getMemory().getShort(ta.add(2)) & 0xFFFF;
+                    if ((h0 & 0xFF00) == 0xDF00 && h1 == 0x4770 && getInstructionAt(ta) == null) {
+                        currentProgram.getProgramContext().setValue(tmode, ta, ta.add(3), java.math.BigInteger.ONE);
+                        thumb++;
+                    }
+                } catch (ghidra.program.model.mem.MemoryAccessException e) { }
+            }
+        }
+        println("thumb BIOS wrappers " + thumb);
         int created = 0;
         for (String line : Files.readAllLines(Paths.get(funcsFile))) {
             line = line.trim(); if (line.isEmpty()) continue;
