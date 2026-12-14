@@ -21,7 +21,16 @@ const int64_t ADPCM_IDX[8] = { -1, -1, -1, -1, 2, 4, 6, 8 };
 inline int64_t clampi(int64_t v, int64_t lo, int64_t hi) { return v < lo ? lo : (v > hi ? hi : v); }
 } // namespace
 
-DSSoundNative::DSSoundNative() { memset(regs, 0, sizeof(regs)); }
+DSSoundNative *DSSoundNative::instance = nullptr;
+
+DSSoundNative::DSSoundNative() {
+	memset(regs, 0, sizeof(regs));
+	instance = this;
+}
+
+DSSoundNative::~DSSoundNative() {
+	if (instance == this) instance = nullptr;
+}
 
 void DSSoundNative::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("read", "o", "size"), &DSSoundNative::read);

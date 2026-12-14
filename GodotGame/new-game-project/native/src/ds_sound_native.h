@@ -20,6 +20,8 @@ protected:
 
 public:
 	DSSoundNative();
+	~DSSoundNative();
+	static DSSoundNative *instance;   // part 46: the last one created (DSSound has one), for the ARM7 C++ build
 	int64_t read(int64_t o, int64_t size) const;
 	void write(int64_t o, int64_t size, int64_t v, const Array &mem);
 	void advance(int64_t cycles, const Array &mem);

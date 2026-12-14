@@ -156,7 +156,7 @@ var prof: bool = false                    ## part 32: time t_driver / t_mix (DSM
 
 
 func boot_sound() -> void:
-	core7 = DSGame7.new(core, sound)
+	core7 = DSGame7Native.new(core, sound)   # part 46: + the C++ build (cpp7_start below)
 	core7._register_all()
 	var h: Dictionary = core7.hle
 	var zero := func(_a = 0, _b = 0, _c = 0, _d = 0, _e = 0, _f = 0, _g = 0, _h = 0) -> int: return 0
@@ -185,6 +185,7 @@ func boot_sound() -> void:
 	var src2 := ARM7_SRC + ARM7_WRAM_SIZE - 0x02000000
 	var mram: PackedByteArray = core.M.slice(src2, src2 + ARM7_MRAM_SIZE)
 	core7.load_image(PackedByteArray(), wram, ARM7_WRAM_BSS, mram, ARM7_MRAM_BSS)
+	core7.cpp7_start()           # part 46: the driver as C++ (cpp=0 / sndnative=0: GDScript)
 	_in_driver = true
 	core7.f7_03802d34()          # SND_CommandInit: command queue, PXI tag 7 callback
 	core7.f7_037ff304()          # thread init: interval queue + alarm
