@@ -25,6 +25,7 @@ finished/
 # native CMake object trees (native/build.sh recreates them)
 GodotGame/new-game-project/native/build-linux/
 GodotGame/new-game-project/native/build-windows/
+GodotGame/new-game-project/native/build-windows-prof/
 # local test output + baselines (ROM-derived pictures/logs; tools/test/ssw2.py writes here)
 local/
 # Claude Code personal settings

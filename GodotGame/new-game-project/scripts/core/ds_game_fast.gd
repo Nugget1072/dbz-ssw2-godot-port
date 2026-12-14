@@ -35,6 +35,7 @@ func cpp_start() -> bool:
 	n.set_watch(not watch.is_empty())
 	_cpp = n
 	n.tmr_load(timers.state())   # phase 1.6b: the ARM9 timers in C++
+	n.set_native_paths(_fast_dma, _native)   # f_01ff8308 below and _fast_call's main-RAM cases, in C++
 	timers.native = n
 	print("CPP: translated game running as C++ (%d functions, %d overridden in GDScript)" % [fa.size(), hooks.size()])
 	return true
@@ -64,6 +65,8 @@ var _fast_dma: bool = _fast_all and Game.flag("fastdma", "1") != "0"   ## displa
 ## interrupt enable points, per chunk. 0x020AB614 (MIi_CheckDma0SourceAddress) returns at once for channels 1-3; the
 ## two busy-wait reads of DMAxCNT (enable bit already clear) only count in the _spin debug counter.
 ## Falls back for channel 0, unaligned or out-of-RAM sources, a running channel, I/O hooks, WATCH, tracing, profiling.
+## Part 46: with the C++ build the same steps run in C++ (ds_game_cpp.cpp display_list; this one is the reference).
+## QoLGame must not override this function (the C++ build would bypass the override).
 func f_01ff8308(param_1: int = 0, param_2: int = 0, param_3: int = 0, _x3: int = 0, _x4: int = 0, _x5: int = 0, _x6: int = 0, _x7: int = 0, _x8: int = 0, _x9: int = 0, _x10: int = 0, _x11: int = 0) -> int:
 	var ch := ((param_1 + 0x80000000) & 0xFFFFFFFF) - 0x80000000
 	var src := param_2 & 0xFFFFFFFF

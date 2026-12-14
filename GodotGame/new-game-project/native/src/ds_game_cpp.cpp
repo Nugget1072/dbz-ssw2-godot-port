@@ -2,11 +2,18 @@
 
 #include "gen/ds_game_gen.h"
 #include "ds_game7_cpp.h"
+#include "ds_sampler.h"
+#include "ds_mem_native.h"
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/variant_internal.hpp>
 
 #include <algorithm>
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <x86intrin.h>
+#endif
 #include <array>
 #include <chrono>
 #include <cmath>
@@ -32,6 +39,48 @@ int64_t g_cnt[10] = {0};                          // callbacks per kind (stats):
 std::unordered_map<int64_t, int64_t> g_io_hist;   // (stats) I/O register -> callbacks
 std::vector<int64_t> g_f_hist;                    // (stats) hooked function index -> callbacks
 bool g_stats = false;
+
+// (stats) exclusive thread CPU time of each callback into GDScript: the GDScript part only (native code it calls
+// back into and nested callbacks are subtracted; thread waits do not count: QueryThreadCycleTime)
+inline uint64_t tcycles() {
+#ifdef _WIN32
+	ULONG64 v = 0;
+	QueryThreadCycleTime(GetCurrentThread(), &v);
+	return v;
+#else
+	return 0;
+#endif
+}
+struct CbFrame {
+	int64_t key;
+	uint64_t t0, child;
+};
+thread_local std::vector<CbFrame> t_cb;
+std::unordered_map<int64_t, std::pair<int64_t, uint64_t>> g_cb_time;   // key -> (calls, exclusive cycles)
+struct CbTime {                       // around one callback (key: function index, or kind << 28 | address)
+	bool on;
+	explicit CbTime(int64_t key) : on(g_stats) {
+		if (on) t_cb.push_back({ key, tcycles(), 0 });
+	}
+	~CbTime() {
+		if (!on || t_cb.empty()) return;
+		const CbFrame f = t_cb.back();
+		t_cb.pop_back();
+		const uint64_t dt = tcycles() - f.t0;
+		auto &e = g_cb_time[f.key];
+		e.first++;
+		e.second += dt > f.child ? dt - f.child : 0;
+		if (!t_cb.empty()) t_cb.back().child += dt;
+	}
+};
+struct NativeTime {                   // around native code GDScript calls (stubs, _icall, the line loop)
+	bool on;
+	uint64_t t0;
+	NativeTime() : on(g_stats && !t_cb.empty()), t0(on ? tcycles() : 0) {}
+	~NativeTime() {
+		if (on && !t_cb.empty()) t_cb.back().child += tcycles() - t0;
+	}
+};
 
 inline int64_t as_int(const Variant &v) { return v.get_type() == Variant::INT ? (int64_t)v : (int64_t)(double)v; }
 
@@ -175,6 +224,7 @@ int64_t io_read(Ctx &c, int64_t a, int64_t size) {
 	g_cnt[0]++;
 	if (g_stats) g_io_hist[a & ~3LL]++;
 	c.calls_gd++;
+	CbTime ct((1LL << 28) | (a & 0xFFFFFFF));
 	const int64_t r = as_int(c.core->call(g_sn->io_read, sp, a, size));
 	c.sp = sp;
 	return r;
@@ -218,6 +268,7 @@ void io_write(Ctx &c, int64_t a, int64_t size, int64_t v) {
 	g_cnt[1]++;
 	if (g_stats) g_io_hist[(a & ~3LL) | 1]++;
 	c.calls_gd++;
+	CbTime ct((2LL << 28) | (a & 0xFFFFFFF));
 	c.core->call(g_sn->io_write, sp, a, size, v);
 	c.sp = sp;
 }
@@ -306,6 +357,7 @@ int64_t hle(Ctx &c, int64_t addr, int64_t a0, int64_t a1, int64_t a2, int64_t a3
 	g_cnt[4]++;
 	if (g_stats) g_io_hist[addr | 2]++;
 	c.calls_gd++;
+	CbTime ct((3LL << 28) | (addr & 0xFFFFFFF));
 	const int64_t r = as_int(c.core->call(g_sn->hle, sp, addr, a0, a1, a2, a3, a4, a5, a6, a7));
 	c.sp = sp;
 	return r;
@@ -318,6 +370,7 @@ int64_t icall(Ctx &c, int64_t addr, int64_t a0, int64_t a1, int64_t a2, int64_t 
 	if (g_hle.count(addr)) {
 		c.calls_gd++;
 		g_cnt[5]++;
+		CbTime ct((3LL << 28) | (addr & 0xFFFFFFF));
 		const int64_t r = as_int(c.core->call(g_sn->hle_icall, sp, addr, a0, a1, a2, a3, a4, a5, a6, a7));
 		c.sp = sp;
 		return r;
@@ -335,11 +388,59 @@ int64_t icall(Ctx &c, int64_t addr, int64_t a0, int64_t a1, int64_t a2, int64_t 
 	return FUNC_BODY[i](c, a0, a1, a2, a3, a4, a5, a6, a7, 0, 0, 0, 0);
 }
 
+static inline bool ram(int64_t a) { a &= 0xFFFFFFFFLL; return a >= 0x02000000 && a < 0x02800000; }
+static inline bool vram(int64_t a) { a &= 0xFFFFFFFFLL; return a >= 0x06000000 && a < 0x07000000; }
+
+// DSCoreBase._fast_call's main-RAM cases (DSMemNative, the same static functions): 1 done (*out), 0 the translated
+// code runs (null), -1 not handled here (GDScript: spin wait, CARD read, path lookup, VRAM destinations)
+static int fast_native(Ctx &c, int64_t addr, int64_t a0, int64_t a1, int64_t a2, int64_t *out) {
+	if (g_mref == nullptr || g_mref->get_type() != Variant::ARRAY) return -1;
+	if (addr == 0x020AB3DCLL || addr == 0x020B23F0LL || addr == 0x020ADF08LL) return -1;
+	if (vram(a1) || (addr == 0x020ABC4CLL && vram(a0))) return -1;
+	const Array &h = *VariantInternal::get_array(g_mref);
+	const int64_t B = 0x2000000;
+	switch (addr) {
+		case 0x020ABB30LL:
+			if (ram(a1) && DSMemNative::clear16(h, a0, a1 - B, a2)) { *out = a0; return 1; }
+			return 0;
+		case 0x020ABB48LL:
+			if (ram(a0) && ram(a1) && DSMemNative::copy16(h, a0 - B, a1 - B, a2)) { *out = a0; return 1; }
+			return 0;
+		case 0x020ABB64LL:
+		case 0x020ABB90LL:
+			if (ram(a1) && DSMemNative::clear32(h, a0, a1 - B, a2)) { *out = a0; return 1; }
+			return 0;
+		case 0x020ABB78LL:
+		case 0x020ABBDCLL:
+			if (ram(a0) && ram(a1) && DSMemNative::copy32(h, a0 - B, a1 - B, a2)) { *out = a0; return 1; }
+			return 0;
+		case 0x020ABC4CLL:
+			if (ram(a0) && DSMemNative::fill8(h, a0 - B, a1, a2)) { *out = a0; return 1; }
+			return 0;
+		case 0x020ABCE0LL:
+			if (ram(a0) && ram(a1) && DSMemNative::copy8(h, a0 - B, a1 - B, a2)) { *out = a0; return 1; }
+			return 0;
+		case 0x020ABE18LL:
+		case 0x020ABF84LL:
+			if (ram(a0) && ram(a1)) {
+				const int64_t end = addr == 0x020ABE18LL ? DSMemNative::uncompress_lz8(h, a0 - B, a1 - B) : DSMemNative::uncompress_rl8(h, a0 - B, a1 - B);
+				if (end >= 0) { *out = end + B; return 1; }
+			}
+			return 0;
+	}
+	return 0;
+}
+
 bool fast_call(Ctx &c, int64_t addr, int64_t a0, int64_t a1, int64_t a2, int64_t *out) {
+	if (c.mem_native) {
+		const int k = fast_native(c, addr, a0, a1, a2, out);
+		if (k >= 0) return k == 1;
+	}
 	const int64_t sp = c.sp;
 	g_cnt[7]++;
 	if (g_stats) g_io_hist[addr | 3]++;
 	c.calls_gd++;
+	CbTime ct((4LL << 28) | (addr & 0xFFFFFFF));
 	const Variant v = c.core->call(g_sn->fast, sp, addr, a0, a1, a2);
 	c.sp = sp;
 	if (v.get_type() == Variant::NIL) return false;
@@ -347,12 +448,52 @@ bool fast_call(Ctx &c, int64_t addr, int64_t a0, int64_t a1, int64_t a2, int64_t
 	return true;
 }
 
+// DSGameFast.f_01ff8308 (display list -> GXFIFO by DMA, in chunks of 0x1D8 bytes), the same steps: per chunk the
+// interrupts off, DMAxSAD / DAD, the [-1, src, words, data] entry for the 3D renderer, SAD advanced, CNT with the enable
+// bit clear, interrupts restored. Returns false when its preconditions fail (GDScript: the translated original).
+static bool display_list(Ctx &c, int64_t p1, int64_t p2, int64_t p3) {
+	const int64_t ch = sx32(p1);
+	int64_t src = p2 & 0xFFFFFFFFLL;
+	int64_t left = p3 & 0xFFFFFFFFLL;
+	const int base = (int)(0xB0 + 12 * ch);
+	if (!c.dl_native || left == 0 || ch < 1 || ch > 3 || (left & 3) != 0 || (src & 3) != 0 || src < 0x02000000 ||
+			src + left > 0x02800000 || c.io_hooked || c.watch_on || c.cpu == nullptr || c.gx == nullptr ||
+			(io_get(c, base + 8, 4) & 0x80000000LL) != 0)
+		return false;
+	while (left != 0) {
+		const int64_t cnt = left < 0x1D8 ? left : 0x1D8;
+		const int64_t n = cnt >> 2;
+		const int64_t old = set_i(c, 0x80, 0x80);
+		io_put(c, base, 4, src);
+		io_put(c, base + 4, 4, 0x4000400);
+		const int64_t so = src - 0x02000000;
+		PackedInt32Array w;
+		w.resize(n);
+		if (so >= 0 && so + n * 4 <= c.msize) memcpy(w.ptrw(), c.M + so, n * 4);
+		Array e;
+		e.resize(4);
+		e[0] = (int64_t)-1;
+		e[1] = src;
+		e[2] = n;
+		e[3] = w;
+		c.gx->append(e);
+		io_put(c, base, 4, src + 4 * n);
+		io_put(c, base + 8, 4, 0x04400000LL | n);
+		set_i(c, old & 0x80, 0x80);
+		left -= cnt;
+		src += cnt;
+	}
+	return true;
+}
+
 int64_t gd_call(Ctx &c, int i, int64_t a0, int64_t a1, int64_t a2, int64_t a3, int64_t a4, int64_t a5, int64_t a6, int64_t a7,
 		int64_t a8, int64_t a9, int64_t a10, int64_t a11) {
+	if (i == c.dl_index && display_list(c, a0, a1, a2)) return 0;
 	const int64_t sp = c.sp;
 	c.calls_gd++;
 	g_cnt[8]++;
 	if (g_stats) { if ((int)g_f_hist.size() <= i) g_f_hist.resize(i + 1); g_f_hist[i]++; }
+	CbTime ct(i);
 	const int64_t r = as_int(c.core->call(g_sn->f, sp, g_names[i], a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11));
 	c.sp = sp;
 	return r;
@@ -368,6 +509,7 @@ static void irq_exit(Ctx &c) {
 	if (c.cpu[1] != 0 || m16(c, OS_INFO) == 0) return;
 	const int64_t sp = c.sp;
 	c.calls_gd++;
+	CbTime ct(5LL << 28);
 	c.core->call(g_sn->irq_exit, sp);
 	c.sp = sp;
 }
@@ -588,6 +730,7 @@ static int line_step(Ctx &c) {
 void DSGameCpp::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("start", "core", "mref", "hooks", "hle", "fast_on"), &DSGameCpp::start);
 	ClassDB::bind_method(D_METHOD("set_watch", "on"), &DSGameCpp::set_watch);
+	ClassDB::bind_method(D_METHOD("set_native_paths", "display_list", "mem"), &DSGameCpp::set_native_paths);
 	ClassDB::bind_method(D_METHOD("share", "io", "cpu", "gx", "io_hooked"), &DSGameCpp::share);
 	ClassDB::bind_method(D_METHOD("body", "idx", "sp", "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11"), &DSGameCpp::body);
 	ClassDB::bind_method(D_METHOD("icall", "addr", "sp", "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7"), &DSGameCpp::icall);
@@ -623,6 +766,8 @@ bool DSGameCpp::start(const Variant &core, const Array &mref, const PackedInt64A
 	c.M = m->ptrw();
 	c.msize = m->size();
 	c.fast_on = fast_on;
+	c.mem_native = false;
+	c.dl_native = false;
 	c.watch_on = false;
 	c.hook.assign(dsg::NFUNC, 0);
 	for (int64_t i = 0; i < hooks.size(); i++)
@@ -632,12 +777,20 @@ bool DSGameCpp::start(const Variant &core, const Array &mref, const PackedInt64A
 	g_index.clear();
 	for (int i = 0; i < dsg::NFUNC; i++) g_index[dsg::FUNC_ADDR[i]] = i;
 	for (size_t i = 0; i < sizeof(dsg::ALIAS_FROM) / sizeof(dsg::ALIAS_FROM[0]); i++) g_index[dsg::ALIAS_FROM[i]] = dsg::ALIAS_TO[i];
+	c.dl_index = g_index.count(0x01FF8308LL) ? g_index[0x01FF8308LL] : -1;
 	g_names.clear();
 	for (int i = 0; i < dsg::NFUNC; i++) g_names.push_back(StringName(dsg::FUNC_NAME[i]));
 	return true;
 }
 
 void DSGameCpp::set_watch(bool on) { g_ctx.watch_on = on; }
+
+// part 46: C++ versions of GDScript fast paths: the display-list DMA (DSGameFast.f_01ff8308, `fastdma`) and the
+// main-RAM MI functions of DSCoreBase._fast_call (DSMemNative)
+void DSGameCpp::set_native_paths(bool display_list, bool mem) {
+	g_ctx.dl_native = display_list;
+	g_ctx.mem_native = mem;
+}
 
 // I/O registers, CPSR/in-IRQ array and the 3D command log of DSCoreBase, shared in place (see DSMemNative arr())
 void DSGameCpp::share(const Variant &io, const Variant &cpu, const Array &gx, bool io_hooked) {
@@ -662,7 +815,9 @@ void DSGameCpp::share(const Variant &io, const Variant &cpu, const Array &gx, bo
 
 int64_t DSGameCpp::body(int64_t idx, int64_t sp, int64_t a0, int64_t a1, int64_t a2, int64_t a3, int64_t a4, int64_t a5,
 		int64_t a6, int64_t a7, int64_t a8, int64_t a9, int64_t a10, int64_t a11) {
+	NativeTime nt_;
 	ERR_FAIL_INDEX_V(idx, dsg::NFUNC, 0);
+	DSSampler::note();
 	dsg::Ctx &c = g_ctx;
 	c.sp = sp;
 	return dsg::FUNC_BODY[idx](c, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
@@ -670,6 +825,8 @@ int64_t DSGameCpp::body(int64_t idx, int64_t sp, int64_t a0, int64_t a1, int64_t
 
 int64_t DSGameCpp::icall(int64_t addr, int64_t sp, int64_t a0, int64_t a1, int64_t a2, int64_t a3, int64_t a4, int64_t a5,
 		int64_t a6, int64_t a7) {
+	NativeTime nt_;
+	DSSampler::note();
 	dsg::Ctx &c = g_ctx;
 	c.sp = sp;
 	return dsg::rt::icall(c, addr, a0, a1, a2, a3, a4, a5, a6, a7);
@@ -704,6 +861,31 @@ String DSGameCpp::stats(bool on) {
 	std::sort(fh.begin(), fh.end(), [](auto &a, auto &b) { return a.first > b.first; });
 	s += " | hooked:";
 	for (size_t i = 0; i < fh.size() && i < 12; i++) s += vformat(" %s x%d", dsg::FUNC_NAME[fh[i].second], fh[i].first);
+	{
+		static uint64_t tsc0 = 0;
+		static int64_t us0 = 0;
+		const uint64_t tsc1 = __rdtsc();
+		const int64_t us1 = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+		const double per_us = (tsc0 != 0 && us1 > us0) ? (double)(tsc1 - tsc0) / (double)(us1 - us0) : 0.0;
+		tsc0 = tsc1;
+		us0 = us1;
+		std::vector<std::pair<uint64_t, int64_t>> tv;
+		uint64_t tot = 0;
+		for (auto &kv : g_cb_time) {
+			tv.push_back({ kv.second.second, kv.first });
+			tot += kv.second.second;
+		}
+		std::sort(tv.begin(), tv.end(), [](auto &a, auto &b) { return a.first > b.first; });
+		s += vformat(" | GDScript time (us per 600 frames, exclusive), total %d:", per_us > 0 ? (int64_t)(tot / per_us) : -1);
+		static const char *kinds[6] = { "f", "rd", "wr", "hle", "fast", "irqexit" };
+		for (size_t i = 0; i < tv.size() && i < 24; i++) {
+			const int64_t key = tv[i].second;
+			const int kind = (int)(key >> 28);
+			const String nm = kind == 0 ? String(dsg::FUNC_NAME[key]) : vformat("%s %x", kinds[kind], key & 0xFFFFFFF);
+			s += vformat(" %s=%d/%d", nm, per_us > 0 ? (int64_t)(tv[i].first / per_us) : -1, g_cb_time[key].first);
+		}
+		g_cb_time.clear();
+	}
 	for (int k = 0; k < 10; k++) g_cnt[k] = 0;
 	g_io_hist.clear();
 	g_f_hist.clear();
@@ -726,6 +908,7 @@ void DSGameCpp::tmr_load(const PackedInt64Array &st) {
 }
 
 int64_t DSGameCpp::tmr_read(int64_t sp, int64_t o, int64_t size) {
+	NativeTime nt_;
 	dsg::Ctx &c = g_ctx;
 	c.sp = sp;
 	return dsg::rt::tmr_read(c, o, size);
@@ -734,6 +917,7 @@ int64_t DSGameCpp::tmr_read(int64_t sp, int64_t o, int64_t size) {
 void DSGameCpp::tmr_write(int64_t o, int64_t size, int64_t v) { dsg::rt::tmr_write(g_ctx, o, size, v); }
 
 void DSGameCpp::tmr_advance(int64_t sp, int64_t cycles) {
+	NativeTime nt_;
 	dsg::Ctx &c = g_ctx;
 	c.sp = sp;
 	dsg::rt::tmr_advance(c, cycles);
@@ -754,6 +938,8 @@ void DSGameCpp::lines_prof(bool on) { g_ln.prof = on; }
 // >= 0: done (lines run); < 0: line 192 reached, -(lines + 1): GDScript parks / runs _after_vblank, then calls again
 // with resumed = true (the rest of that loop iteration: count, limit).
 int64_t DSGameCpp::run_vblank(int64_t sp, int64_t lines, bool resumed) {
+	NativeTime nt_;
+	DSSampler::note();
 	dsg::Ctx &c = g_ctx;
 	for (;;) {
 		if (!resumed) {
@@ -773,6 +959,8 @@ int64_t DSGameCpp::run_vblank(int64_t sp, int64_t lines, bool resumed) {
 
 // DSMachine._os_halt's loop: lines until an interrupt is taken (irq_count != n), at most 263 * 8
 int64_t DSGameCpp::run_halt(int64_t sp, int64_t n, int64_t lines, bool resumed) {
+	NativeTime nt_;
+	DSSampler::note();
 	dsg::Ctx &c = g_ctx;
 	for (;;) {
 		if (!resumed) {
@@ -788,6 +976,8 @@ int64_t DSGameCpp::run_halt(int64_t sp, int64_t n, int64_t lines, bool resumed) 
 
 // DSMachine._spin_wait: `cycles` ARM9 cycles pass; 0 done, -1 line 192 (call again with add = 0, resumed = true)
 int64_t DSGameCpp::run_spin(int64_t sp, int64_t cycles, bool resumed) {
+	NativeTime nt_;
+	DSSampler::note();
 	dsg::Ctx &c = g_ctx;
 	if (!resumed) g_ln.spin_acc += cycles / 2;
 	for (;;) {

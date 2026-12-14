@@ -739,6 +739,14 @@ func _tick_end(pipelined: bool) -> void:
 				display.set_interp(float(Game.flag("capinterp")))
 	if Game.args.has("quit_at") and frames >= int(Game.flag("quit_at")):   # debug: quit_at=F (flushes release-build output)
 		get_tree().quit()
+	if Game.args.has("sample"):   # part 46 debug: sample=FILE sampling profile of the game threads (DSSampler)
+		if frames == int(Game.flag("sample_from", "4200")) and ClassDB.class_exists("DSSampler"):
+			_sampler = ClassDB.instantiate("DSSampler")
+			_sampler.note_thread()
+			_sampler.start(Game.flag("sample"), int(Game.flag("sample_us", "1000")))
+		elif frames == int(Game.flag("sample_to", "6000")) and _sampler != null:
+			print("SAMPLER %d samples -> %s" % [_sampler.stop(), Game.flag("sample")])
+			_sampler = null
 	if frames % 600 == 0 and Game.args.has("perf"):
 		machine.prof_pull()
 		var a7 = machine.core.arm7
@@ -840,6 +848,7 @@ func _write_save() -> void:
 ## still processed).
 var _new_frame: bool = false
 var _t_step_max: int = 0
+var _sampler = null                     ## part 46 debug: DSSampler while `sample=FILE` records
 var _plog: DSPerfLog = null           ## part 26: `perflog` / DBZ_PERFLOG=1 frame-time log (scripts/game/ds_perflog.gd)
 
 

@@ -17,12 +17,14 @@ case "$(uname -s)" in
       (cd "$(dirname "$API")" && "$REPO/tools/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe" --headless --dump-extension-api > /dev/null 2>&1 || true)
     fi
     COMMON="-DGODOT_CPP_DIR=$GODOT_CPP -DGODOTCPP_CUSTOM_API_FILE=$API -DGODOTCPP_BUILD_PROFILE=$HERE/build_profile.json -DCMAKE_BUILD_TYPE=Release -G Ninja"
-    cmake -S "$HERE" -B "$HERE/build-windows" $COMMON -DDS_PLATFORM=windows.x86_64 \
+    # PROF=1: the same build with debug info (-g), in its own build folder (DSSampler reports: symbols)
+    BW="$HERE/build-windows${PROF:+-prof}"
+    cmake -S "$HERE" -B "$BW" $COMMON -DDS_PLATFORM=windows.x86_64 ${PROF:+-DCMAKE_BUILD_TYPE=RelWithDebInfo} \
       -DCMAKE_C_COMPILER=x86_64-w64-mingw32-clang -DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-clang++ \
       -DCMAKE_SHARED_LINKER_FLAGS="-static" > /dev/null
-    cmake --build "$HERE/build-windows" -j8
+    cmake --build "$BW" -j8
     mkdir -p "$OUT"
-    cp "$HERE/build-windows/libdsnative.windows.x86_64.dll" "$OUT/"
+    cp "$BW/libdsnative.windows.x86_64.dll" "$OUT/"
     ls -la "$OUT"
     exit 0 ;;
 esac
