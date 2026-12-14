@@ -175,27 +175,42 @@ func coprocessor_movefrom(_a: int = 0, _b: int = 0, _c: int = 0, _d: int = 0, _e
 
 # ---------------------------------------------------------------- C++ build callbacks (part 46)
 ## The ARM7 driver's C++ build (DSGame7Cpp, native/src/gen7) calls back here for what the GDScript runtime owns.
-## `sp` = the C++ code's stack pointer at the call.
+## `sp` = the C++ code's stack pointer at the call; _sp is restored afterwards (calls the C++ build starts itself,
+## alarms and the driver thread, have no GDScript caller that would restore it).
 func _ncb7_io_read(sp: int, a: int, size: int) -> int:
+	var s0 := _sp
 	_sp = sp
-	return io_read(a, size)
+	var r := io_read(a, size)
+	_sp = s0
+	return r
 
 
 func _ncb7_io_write(sp: int, a: int, size: int, v: int) -> void:
+	var s0 := _sp
 	_sp = sp
 	io_write(a, size, v)
+	_sp = s0
 
 
 func _ncb7_hle(sp: int, addr: int, a0: int, a1: int, a2: int, a3: int, a4: int, a5: int, a6: int, a7: int) -> int:
+	var s0 := _sp
 	_sp = sp
-	return _hle(addr, a0, a1, a2, a3, a4, a5, a6, a7)
+	var r := _hle(addr, a0, a1, a2, a3, a4, a5, a6, a7)
+	_sp = s0
+	return r
 
 
 func _ncb7_hle_icall(sp: int, addr: int, a0: int, a1: int, a2: int, a3: int, a4: int, a5: int, a6: int, a7: int) -> int:
+	var s0 := _sp
 	_sp = sp
-	return int((hle[addr] as Callable).call(a0, a1, a2, a3, a4, a5, a6, a7))
+	var r := int((hle[addr] as Callable).call(a0, a1, a2, a3, a4, a5, a6, a7))
+	_sp = s0
+	return r
 
 
 func _ncb7_missing(sp: int, addr: int) -> int:
+	var s0 := _sp
 	_sp = sp
-	return _missing(addr)
+	var r := _missing(addr)
+	_sp = s0
+	return r

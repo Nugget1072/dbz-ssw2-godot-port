@@ -22,7 +22,6 @@ var trace_missing: bool = true
 var hw: DSHardware
 var arm7: DSArm7
 var timers: DSTimers
-var irq_count: int = 0             ## interrupts taken so far (OS_Halt / IntrWait wake-up test)
 var on_irq_exit: Callable          ## set by DSMachine: OS_IrqHandler's tail (thread rescheduling)
 var ipc_recv: Array = []          ## ARM7 -> ARM9 FIFO words not yet read
 var _ipc_last: int = 0
@@ -288,13 +287,24 @@ func _bios_crc16(crc: int = 0, src: int = 0, n: int = 0, _d = 0, _e = 0, _f = 0,
 # ---------------------------------------------------------------- CPU state / interrupts
 ## part 46: CPSR I/F and the in-IRQ flag live in a small array the C++ build shares (DSGameCpp reads / writes them in
 ## place: _set_i without a callback); the properties keep every GDScript use as it was
-var _cpu := PackedInt64Array([0, 0])
+## (phase 1.6b: also the scanline state the C++ scanline loop shares: 2 irq_count, 3 vcount, 4 disp_dirty,
+## 5 DSHardware.card_irq_pending, 6 DSMachine quit)
+var _cpu := PackedInt64Array([0, 0, 0, 0, 1, 0, 0, 0])
 var cpsr_if: int:          ## CPSR I (0x80) and F (0x40) bits
 	get: return _cpu[0]
 	set(v): _cpu[0] = v
 var in_irq: bool:
 	get: return _cpu[1] != 0
 	set(v): _cpu[1] = 1 if v else 0
+var irq_count: int:        ## interrupts taken so far (OS_Halt / IntrWait wake-up test)
+	get: return _cpu[2]
+	set(v): _cpu[2] = v
+var vcount: int:
+	get: return _cpu[3]
+	set(v): _cpu[3] = v
+var disp_dirty: bool:      ## part 46: a display register (0x04000000-7F, 0x04001000-7F) was written since the last line capture
+	get: return _cpu[4] != 0
+	set(v): _cpu[4] = 1 if v else 0
 
 
 ## sets the masked CPSR bits to `bits`, returns their previous value; re-enabling delivers pending IRQs
@@ -685,7 +695,6 @@ func coprocessor_movefrom(_a: int = 0, _b: int = 0, _c: int = 0, _d: int = 0, _e
 const IO_BASE := 0x04000000
 const IO_SIZE := 0x1100
 var IO := PackedByteArray()
-var vcount: int = 0
 var _spin: int = 0                ## IO reads this frame (busy-wait detector)
 var _spin_reported: int = -1
 var gx_cmds: Array = []          ## [port_address, value] in submission order
@@ -745,7 +754,6 @@ var io_hook: Callable:   ## debug: called as io_hook(addr, size, value) for ever
 		_io_hooked = f.is_valid()
 		_io_hook_changed()
 var _io_hooked: bool = false
-var disp_dirty: bool = true   ## part 46: a display register (0x04000000-7F, 0x04001000-7F) was written since the last line capture
 
 
 func io_write(addr: int, size: int, v: int) -> void:
@@ -890,6 +898,13 @@ func _io_hook_changed() -> void:   ## (DSGameFast: tells the C++ build)
 func _ncb_deliver(sp: int) -> void:
 	_sp = sp
 	_deliver_pending_irqs()
+
+
+## OS_IrqHandler's tail after interrupts taken in C++ (phase 1.6b; called only when it would reschedule)
+func _ncb_irq_exit(sp: int) -> void:
+	_sp = sp
+	if on_irq_exit.is_valid():
+		on_irq_exit.call()
 
 
 func _ncb_set_i(sp: int, bits: int, mask: int) -> int:

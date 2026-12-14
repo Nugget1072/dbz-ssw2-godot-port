@@ -14,6 +14,7 @@ var reload := PackedInt32Array([0, 0, 0, 0])
 var control := PackedInt32Array([0, 0, 0, 0])
 var sub := PackedInt32Array([0, 0, 0, 0])   ## prescaler remainder in bus cycles
 var _on: int = 0                         ## part 46: bit n = timer n running (control bit 7), kept by write()
+var native = null                        ## part 46 (phase 1.6b): DSGameCpp, which keeps the timers (C++ build)
 
 
 func _init(c) -> void:
@@ -22,6 +23,9 @@ func _init(c) -> void:
 
 ## the CPU writes TMxCNT_L (reload) / TMxCNT_H (control); starting a timer loads the reload value
 func write(o: int, size: int, v: int) -> void:
+	if native != null:
+		native.tmr_write(o, size, v)
+		return
 	for k in size:
 		var a := o + k
 		if a < 0x100 or a >= 0x110:
@@ -41,6 +45,11 @@ func write(o: int, size: int, v: int) -> void:
 
 
 func read(o: int, size: int) -> int:
+	if native != null:
+		var s: int = core._sp      # (an overflow IRQ runs its handler in C++: _sp as after DSGameFast._icall)
+		var r: int = native.tmr_read(s, o, size)
+		core._sp = s
+		return r
 	advance(READ_CYCLES)
 	var v := 0
 	for k in size:
@@ -59,6 +68,11 @@ func read(o: int, size: int) -> int:
 
 ## advance all running timers by `cycles` bus cycles; overflows reload and may raise IRQs
 func advance(cycles: int) -> void:
+	if native != null:
+		var s: int = core._sp
+		native.tmr_advance(s, cycles)
+		core._sp = s
+		return
 	if _on == 0:
 		return                               # part 46: no timer running (the loop below would change nothing)
 	var prev_over := 0
@@ -85,3 +99,13 @@ func advance(cycles: int) -> void:
 				if over > 0 and (c & 0x40) != 0:
 					core.raise_irq(3 + n)
 		prev_over = over
+
+
+## part 46: the state handed to the C++ build (DSGameCpp.tmr_load), which keeps the timers from then on
+func state() -> PackedInt64Array:
+	var a := PackedInt64Array()
+	for arr in [counter, reload, control, sub]:
+		for n in 4:
+			a.append(arr[n])
+	a.append(_on)
+	return a

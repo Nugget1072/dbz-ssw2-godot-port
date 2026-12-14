@@ -170,6 +170,7 @@ func _watchdog() -> void:
 ## process.
 func stop() -> void:
 	_quit = true
+	core._cpu[6] = 1                 # (the C++ scanline loop's copy)
 	running = false
 	_wd_quit = true
 
@@ -222,6 +223,21 @@ func _vblank_wait(_a = 0, _b = 0, _c = 0, _d = 0, _e = 0, _f = 0, _g = 0, _h = 0
 			for c: Callable in calls:
 				c.call()
 	core.w32(0x027E3FF8, core.r32(0x027E3FF8) & ~1)
+	if not _nl_tried:
+		_nl_try()
+	if _nl != null:   # phase 1.6b: the same loop in C++ (it hands line 192 back: _line_park)
+		var s: int = core._sp
+		var n_lines := 0
+		var resumed := false
+		while true:
+			var r: int = _nl.run_vblank(s, n_lines, resumed)
+			core._sp = s
+			if r >= 0:
+				break
+			n_lines = -r - 1
+			_line_park()
+			resumed = true
+		return 0
 	var lines := 0
 	while (core.r32(0x027E3FF8) & 1) == 0 and not _quit:
 		_advance_line()
@@ -236,6 +252,17 @@ var _spin_acc: int = 0
 
 
 func _spin_wait(cycles: int) -> void:
+	if not _nl_tried:
+		_nl_try()
+	if _nl != null:
+		var s: int = core._sp
+		var r: int = _nl.run_spin(s, cycles, false)
+		core._sp = s
+		while r < 0:
+			_line_park()
+			r = _nl.run_spin(s, 0, true)
+			core._sp = s
+		return
 	_spin_acc += cycles / 2
 	while _spin_acc >= LINE_CYCLES and not _quit:
 		_spin_acc -= LINE_CYCLES
@@ -245,6 +272,21 @@ func _spin_wait(cycles: int) -> void:
 ## OS_Halt: the CPU sleeps until an interrupt is taken
 func _os_halt(_a = 0, _b = 0, _c = 0, _d = 0, _e = 0, _f = 0, _g = 0, _h = 0) -> int:
 	var n: int = core.irq_count
+	if not _nl_tried:
+		_nl_try()
+	if _nl != null:
+		var s: int = core._sp
+		var n_lines := 0
+		var resumed := false
+		while true:
+			var r: int = _nl.run_halt(s, n, n_lines, resumed)
+			core._sp = s
+			if r >= 0:
+				break
+			n_lines = -r - 1
+			_line_park()
+			resumed = true
+		return 0
 	var lines := 0
 	while core.irq_count == n and not _quit:
 		_advance_line()
@@ -257,6 +299,44 @@ func _os_halt(_a = 0, _b = 0, _c = 0, _d = 0, _e = 0, _f = 0, _g = 0, _h = 0) ->
 # ------------------------------------------------------------------------------------------------ time
 var _line: int = 192                     ## current scanline (its events have happened)
 var _hb_latched: bool = false
+## Part 46 (audit phase 1.6b): the scanline loop in C++ (DSGameCpp run_vblank / run_halt / run_spin: timers, ARM7
+## time, card IRQ, line capture, HBlank IRQs - the steps of _advance_line_inner below). It hands line 192 back
+## (_line_park: frame hand-over + _after_vblank stay here). Not with the GDScript build (`cpp=0`), the GDScript
+## mixer (`sndnative=0`), a PROFILE build, `capcheck` or a line-0 sync callback (lockstep): then the loop below.
+var _nl = null
+var _nl_tried: bool = false
+
+
+func _nl_try() -> void:
+	_nl_tried = true
+	var n = core.get("_cpp")
+	if n == null or core.prof_on or _capcheck or on_sync_before_display.is_valid() or Game.flag("cpplines", "1") == "0":
+		return
+	if n.lines_start(_line, _hb_latched, _spin_acc):
+		n.lines_prof(prof)
+		_nl = n
+
+
+## line 192 of the C++ loop: the frame hand-over, then the next frame's VBlank events (as _advance_line_inner)
+func _line_park() -> void:
+	_park()
+	if prof:
+		var ta := Time.get_ticks_usec()
+		_after_vblank()
+		t_lines += Time.get_ticks_usec() - ta
+	else:
+		_after_vblank()
+
+
+## (profiling) adds the C++ loop's times to t_lines / t_tmr / t_cap / t_irq and the ARM7's to DSArm7 (before reading)
+func prof_pull() -> void:
+	if _nl != null:
+		var p: PackedInt64Array = _nl.lines_prof_take()
+		t_lines += p[0]
+		t_tmr += p[1]
+		t_cap += p[2]
+		t_irq += p[3]
+	core.arm7.prof_pull()
 
 
 ## One scanline of emulated time: timers, ARM7 alarms, then the line's display events.
@@ -464,6 +544,8 @@ func _capture_line(line: int) -> void:
 
 ## the last complete frame's per-line registers of engine `e` (0 = A, 1 = B)
 func line_regs(e: int) -> PackedByteArray:
+	if _nl != null:
+		return _nl.line_regs(e)
 	if _lr_cache[e] == null:
 		_lr_cache[e] = _build_line_regs(_runs_done[e])
 	return _lr_cache[e]

@@ -1,11 +1,14 @@
 #include "ds_game_cpp.h"
 
 #include "gen/ds_game_gen.h"
+#include "ds_game7_cpp.h"
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/variant_internal.hpp>
 
 #include <algorithm>
+#include <array>
+#include <chrono>
 #include <cmath>
 
 using namespace godot;
@@ -21,7 +24,8 @@ std::vector<StringName> g_names;
 
 struct SN {
 	StringName io_read{ "_ncb_io_read" }, io_write{ "_ncb_io_write" }, st{ "_ncb_st" }, set_i{ "_ncb_set_i" },
-			hle{ "_ncb_hle" }, deliver{ "_ncb_deliver" }, hle_icall{ "_ncb_hle_icall" }, missing{ "_ncb_missing" }, fast{ "_ncb_fast" }, f{ "_ncb_f" };
+			hle{ "_ncb_hle" }, deliver{ "_ncb_deliver" }, hle_icall{ "_ncb_hle_icall" }, missing{ "_ncb_missing" }, fast{ "_ncb_fast" }, f{ "_ncb_f" },
+			irq_exit{ "_ncb_irq_exit" };
 };
 SN *g_sn = nullptr;
 int64_t g_cnt[10] = {0};                          // callbacks per kind (stats): io_read io_write st set_i hle hle_icall missing fast f
@@ -31,12 +35,63 @@ bool g_stats = false;
 
 inline int64_t as_int(const Variant &v) { return v.get_type() == Variant::INT ? (int64_t)v : (int64_t)(double)v; }
 
+// ---- part 46 (phase 1.6b): DSMachine's scanline loop, DSTimers and the IRQ dispatch in C++ (same steps as GDScript)
+// _cpu slots shared with DSCoreBase: 0 CPSR I/F, 1 in IRQ, 2 irq_count, 3 vcount, 4 disp_dirty, 5 card IRQ pending
+// (DSHardware.card_irq_pending), 6 quit (DSMachine.stop)
+const int64_t LINE_CYCLES = 2130;
+const int64_t OS_INFO = 0x020E31BC;
+struct Timers {
+	bool on = false;                  // native (DSTimers delegates here)
+	int32_t counter[4] = {0, 0, 0, 0}, reload[4] = {0, 0, 0, 0}, control[4] = {0, 0, 0, 0}, sub[4] = {0, 0, 0, 0};
+	int run = 0;                      // DSTimers._on
+};
+Timers g_tmr;
+using Regs = std::array<uint8_t, 128>;
+struct Lines {
+	bool on = false;
+	int64_t line = 192;
+	bool hb = false;                  // DSMachine._hb_latched
+	int64_t spin_acc = 0;
+	std::vector<std::pair<int, Regs>> runs[2], done[2];
+	Regs cap[2];
+	bool cache_ok[2] = {false, false};
+	PackedByteArray *cache[2] = {nullptr, nullptr};
+	bool prof = false;
+	int64_t t_lines = 0, t_tmr = 0, t_cap = 0, t_irq = 0;
+};
+Lines g_ln;
+
+inline int64_t usec() {
+	return std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+inline uint32_t io32(const dsg::Ctx &c, int o) { uint32_t v; memcpy(&v, c.IO + o, 4); return v; }
+inline uint16_t io16(const dsg::Ctx &c, int o) { uint16_t v; memcpy(&v, c.IO + o, 2); return v; }
+inline void io32w(dsg::Ctx &c, int o, uint32_t v) { memcpy(c.IO + o, &v, 4); }
+inline int64_t m32(const dsg::Ctx &c, int64_t a) {        // DSCoreBase.r32
+	const int64_t o = a - 0x02000000LL;
+	if (o < 0 || o + 4 > c.msize) return 0;
+	uint32_t v;
+	memcpy(&v, c.M + o, 4);
+	return v;
+}
+inline int64_t m16(const dsg::Ctx &c, int64_t a) {
+	const int64_t o = a - 0x02000000LL;
+	if (o < 0 || o + 2 > c.msize) return 0;
+	uint16_t v;
+	memcpy(&v, c.M + o, 2);
+	return v;
+}
+
 } // namespace
 
 namespace dsg {
 namespace rt {
 
 static inline int64_t sx32(int64_t v) { return (int64_t)(int32_t)(uint32_t)v; }
+void raise_irq(Ctx &c, int bit);
+void deliver(Ctx &c);
+int64_t tmr_read(Ctx &c, int64_t o, int64_t size);
+void tmr_write(Ctx &c, int64_t o, int64_t size, int64_t v);
 static inline int64_t io_get(Ctx &c, int64_t o, int64_t size) {
 	switch (size) {
 		case 1: return c.IO[o];
@@ -100,6 +155,22 @@ int64_t io_read(Ctx &c, int64_t a, int64_t size) {
 	if (c.IO != nullptr && o >= 0 && o + size <= c.iosize && !(o >= 0x100 && o < 0x110) && o != 0x004 && o != 0x006 &&
 			o != 0x184 && o != 0x180 && o != 0x600 && o != 0x602)
 		return io_get(c, o, size);
+	if (c.IO != nullptr && c.cpu != nullptr && o >= 0 && o + size <= c.iosize) {
+		if (o >= 0x100 && o < 0x110 && g_tmr.on) return tmr_read(c, o, size);
+		if (o == 0x004) {                  // DISPSTAT (+ VCOUNT): DSCoreBase.io_read
+			const int64_t vc = c.cpu[3];
+			const int64_t d4 = io16(c, 4);
+			int64_t ds = d4 & ~7LL;
+			ds |= ((vc >= 192 && vc < 262) ? 1 : 0) | 2;
+			if (vc == ((d4 >> 8) | ((d4 & 0x80) << 1))) ds |= 4;
+			return size == 4 ? (ds | shl(vc, 16)) : ds;
+		}
+		if (o == 0x006) return c.cpu[3];
+		if (o == 0x600 || o == 0x602) {   // GXSTAT: never busy, FIFO empty
+			const int64_t gs = (io32(c, 0x600) & ~0x0FFF0000LL & ~(1LL << 27)) | (1LL << 25) | (1LL << 26);
+			return (o == 0x600 && size == 4) ? gs : (o == 0x602 ? (gs >> 16) : (gs & 0xFFFF));
+		}
+	}
 	const int64_t sp = c.sp;
 	g_cnt[0]++;
 	if (g_stats) g_io_hist[a & ~3LL]++;
@@ -124,6 +195,17 @@ void io_write(Ctx &c, int64_t a, int64_t size, int64_t v) {
 	}
 	// DSCoreBase.io_write for a plain register: store (+ DIV / SQRT); everything with side effects goes to GDScript
 	// (geometry ports of other sizes, IPC, IF, DMA, timers, VRAMCNT, card start, display registers: line capture flag)
+	if (!c.io_hooked && c.IO != nullptr && c.cpu != nullptr && o >= 0 && o + size <= c.iosize &&
+			((o < 0x80) || (o >= 0x1000 && o < 0x1080 && o + size <= 0x1080))) {
+		io_put(c, o, size, v);           // a display register: stored; DSMachine's line capture copies the block again
+		c.cpu[4] = 1;
+		return;
+	}
+	if (!c.io_hooked && c.IO != nullptr && g_tmr.on && o >= 0x100 && o < 0x110 && o + size <= 0x110) {
+		io_put(c, o, size, v);
+		tmr_write(c, o, size, v);
+		return;
+	}
 	if (!c.io_hooked && c.IO != nullptr && o >= 0 && o + size <= c.iosize && !(o >= 0x400 && o < 0x600) && o != 0x184 &&
 			o != 0x188 && o != 0x214 && !(o >= 0xB0 && o < 0xE0) && !(o >= 0x100 && o < 0x110) && !(o >= 0x240 && o < 0x24A) &&
 			!(o >= 0x1A4 && o < 0x1A8) && !(o < 0x80) && !(o < 0x1080 && o + size > 0x1000)) {
@@ -161,11 +243,8 @@ int64_t set_i(Ctx &c, int64_t bits, int64_t mask) {
 			memcpy(&ie, c.IO + 0x210, 4);
 			memcpy(&iflag, c.IO + 0x214, 4);
 			if ((ime & 1) && (ie & iflag)) {
-				const int64_t sp = c.sp;
-				c.calls_gd++;
 				g_cnt[9]++;
-				c.core->call(g_sn->deliver, sp);
-				c.sp = sp;
+				deliver(c);
 			}
 		}
 		return old;
@@ -284,6 +363,225 @@ int64_t untranslated(Ctx &c, int i) {
 	return 0;
 }
 
+// DSMachine._irq_exit (DSCoreBase.on_irq_exit): only when it would reschedule does GDScript run it
+static void irq_exit(Ctx &c) {
+	if (c.cpu[1] != 0 || m16(c, OS_INFO) == 0) return;
+	const int64_t sp = c.sp;
+	c.calls_gd++;
+	c.core->call(g_sn->irq_exit, sp);
+	c.sp = sp;
+}
+
+// DSCoreBase._deliver_pending_irqs (OS_IrqHandler)
+void deliver(Ctx &c) {
+	int guard = 0, taken = 0;
+	while ((io16(c, 0x208) & 1) != 0 && guard < 32) {
+		const uint32_t pending = io32(c, 0x214) & io32(c, 0x210);
+		if (pending == 0) break;
+		int bit = 0;
+		while ((pending & (1u << bit)) == 0) bit++;
+		io32w(c, 0x214, io32(c, 0x214) & ~(1u << bit));
+		const int64_t h = m32(c, 0x027E0004 + bit * 4);
+		if (h >= 0x02000000 && h < 0x020B7000) {
+			c.cpu[1] = 1;
+			const int64_t sp = c.sp;
+			icall(c, h, 0, 0, 0, 0, 0, 0, 0, 0);
+			c.sp = sp;
+			c.cpu[1] = 0;
+		}
+		c.cpu[2]++;
+		taken++;
+		guard++;
+	}
+	if (taken > 0) irq_exit(c);
+}
+
+// DSCoreBase.raise_irq
+void raise_irq(Ctx &c, int bit) {
+	io32w(c, 0x214, io32(c, 0x214) | (1u << bit));
+	if ((c.cpu[0] & 0x80) == 0 && c.cpu[1] == 0) deliver(c);
+}
+
+// DSTimers.advance
+static void tmr_advance(Ctx &c, int64_t cycles) {
+	Timers &t = g_tmr;
+	if (t.run == 0) return;
+	static const int SHIFT[4] = {0, 6, 8, 10};
+	int64_t prev_over = 0;
+	for (int n = 0; n < 4; n++) {
+		const int32_t ctl = t.control[n];
+		int64_t over = 0;
+		if ((ctl & 0x80) != 0) {
+			int64_t ticks = 0;
+			if (n > 0 && (ctl & 4) != 0) {
+				ticks = prev_over;
+			} else {
+				const int s = SHIFT[ctl & 3];
+				const int64_t tt = (int64_t)t.sub[n] + cycles;
+				ticks = tt >> s;
+				t.sub[n] = (int32_t)(tt & ((1LL << s) - 1));
+			}
+			if (ticks > 0) {
+				int64_t v = (int64_t)t.counter[n] + ticks;
+				if (v >= 0x10000) {
+					const int64_t period = 0x10000 - (int64_t)t.reload[n];
+					const int64_t excess = v - 0x10000;
+					over = 1 + div(excess, period);
+					v = (int64_t)t.reload[n] + (period == 0 ? excess : sub(excess, mul(div(excess, period), period)));
+				}
+				t.counter[n] = (int32_t)v;
+				if (over > 0 && (ctl & 0x40) != 0) raise_irq(c, 3 + n);
+			}
+		}
+		prev_over = over;
+	}
+}
+
+// DSTimers.write
+void tmr_write(Ctx &c, int64_t o, int64_t size, int64_t v) {
+	Timers &t = g_tmr;
+	for (int64_t k = 0; k < size; k++) {
+		const int64_t a = o + k;
+		if (a < 0x100 || a >= 0x110) continue;
+		const int n = (int)((a - 0x100) >> 2);
+		const int32_t b = (int32_t)((v >> (8 * k)) & 0xFF);
+		switch ((a - 0x100) & 3) {
+			case 0: t.reload[n] = (t.reload[n] & 0xFF00) | b; break;
+			case 1: t.reload[n] = (t.reload[n] & 0x00FF) | (b << 8); break;
+			case 2: {
+				const int32_t was = t.control[n];
+				t.control[n] = b;
+				if ((b & 0x80) != 0 && (was & 0x80) == 0) {
+					t.counter[n] = t.reload[n];
+					t.sub[n] = 0;
+				}
+				t.run = (t.run & ~(1 << n)) | ((b & 0x80) != 0 ? (1 << n) : 0);
+				break;
+			}
+		}
+	}
+}
+
+// DSTimers.read (time passes a little on every counter read: busy-wait loops end)
+int64_t tmr_read(Ctx &c, int64_t o, int64_t size) {
+	tmr_advance(c, 16);
+	Timers &t = g_tmr;
+	int64_t v = 0;
+	for (int64_t k = 0; k < size; k++) {
+		const int64_t a = o + k;
+		if (a < 0x100 || a >= 0x110) continue;
+		const int n = (int)((a - 0x100) >> 2);
+		int64_t b = 0;
+		switch ((a - 0x100) & 3) {
+			case 0: b = t.counter[n] & 0xFF; break;
+			case 1: b = (t.counter[n] >> 8) & 0xFF; break;
+			case 2: b = t.control[n]; break;
+		}
+		v |= b << (8 * k);
+	}
+	return v;
+}
+
+// DSMachine._irq / _irq_run
+static void line_irq(Ctx &c, int bit) {
+	if ((io32(c, 0x210) & (1u << bit)) == 0 || (io16(c, 0x208) & 1) == 0) return;
+	const int64_t t0 = g_ln.prof ? usec() : 0;
+	const int64_t h = m32(c, 0x027E0004 + bit * 4);
+	if (h >= 0x02000000 && h < 0x020B7000) {
+		c.cpu[1] = 1;
+		const int64_t sp = c.sp;
+		icall(c, h, 0, 0, 0, 0, 0, 0, 0, 0);
+		c.sp = sp;
+		c.cpu[1] = 0;
+	}
+	c.cpu[2]++;
+	irq_exit(c);
+	if (g_ln.prof) g_ln.t_irq += usec() - t0;
+}
+
+// DSMachine._capture_line
+static void capture(Ctx &c, int line) {
+	Lines &L = g_ln;
+	if (line != 0 && c.cpu[4] == 0) {
+		if (line == 191) {
+			L.done[0] = L.runs[0];
+			L.done[1] = L.runs[1];
+			L.cache_ok[0] = L.cache_ok[1] = false;
+		}
+		return;
+	}
+	c.cpu[4] = 0;
+	Regs a, b;
+	memcpy(a.data(), c.IO, 128);
+	memcpy(b.data(), c.IO + 0x1000, 128);
+	if (line == 0) {
+		L.runs[0].clear();
+		L.runs[1].clear();
+		L.runs[0].push_back({0, a});
+		L.runs[1].push_back({0, b});
+		L.cap[0] = a;
+		L.cap[1] = b;
+		return;
+	}
+	if (a != L.cap[0]) {
+		L.runs[0].push_back({line, a});
+		L.cap[0] = a;
+	}
+	if (b != L.cap[1]) {
+		L.runs[1].push_back({line, b});
+		L.cap[1] = b;
+	}
+	if (line == 191) {
+		L.done[0] = L.runs[0];
+		L.done[1] = L.runs[1];
+		L.cache_ok[0] = L.cache_ok[1] = false;
+	}
+}
+
+// DSMachine._advance_line_inner; returns 1 at line 192 (GDScript then parks and runs _after_vblank)
+static int line_step(Ctx &c) {
+	Lines &L = g_ln;
+	const int64_t t0 = L.prof ? usec() : 0;
+	if (++L.line == 263) L.line = 0;
+	if (L.prof) {
+		const int64_t tq = usec();
+		tmr_advance(c, LINE_CYCLES);
+		L.t_tmr += usec() - tq;
+	} else {
+		tmr_advance(c, LINE_CYCLES);
+	}
+	dsg7::a7_advance(LINE_CYCLES);
+	if (c.cpu[5] != 0) {
+		c.cpu[5] = 0;
+		raise_irq(c, 19);
+	}
+	int ev = 0;
+	const int line = (int)L.line;
+	if (line < 192) {
+		c.cpu[3] = line;
+		if (L.prof) {
+			const int64_t tq = usec();
+			capture(c, line);
+			L.t_cap += usec() - tq;
+		} else {
+			capture(c, line);
+		}
+		if (L.hb) line_irq(c, 1);
+		if (line == 191) c.cpu[3] = 192;
+	} else if (line == 262) {
+		c.cpu[3] = 262;
+		L.hb = (io16(c, 4) & 0x10) != 0;
+		if (L.hb) line_irq(c, 1);
+	} else if (line == 192) {
+		c.cpu[3] = 192;
+		ev = 1;
+	} else {
+		c.cpu[3] = 192;
+	}
+	if (L.prof) L.t_lines += usec() - t0;
+	return ev;
+}
+
 } // namespace rt
 } // namespace dsg
 
@@ -297,6 +595,17 @@ void DSGameCpp::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("func_addrs"), &DSGameCpp::func_addrs);
 	ClassDB::bind_method(D_METHOD("gd_calls"), &DSGameCpp::gd_calls);
 	ClassDB::bind_method(D_METHOD("stats", "on"), &DSGameCpp::stats);
+	ClassDB::bind_method(D_METHOD("tmr_load", "state"), &DSGameCpp::tmr_load);
+	ClassDB::bind_method(D_METHOD("tmr_read", "sp", "o", "size"), &DSGameCpp::tmr_read);
+	ClassDB::bind_method(D_METHOD("tmr_write", "o", "size", "v"), &DSGameCpp::tmr_write);
+	ClassDB::bind_method(D_METHOD("tmr_advance", "sp", "cycles"), &DSGameCpp::tmr_advance);
+	ClassDB::bind_method(D_METHOD("lines_start", "line", "hb", "spin_acc"), &DSGameCpp::lines_start);
+	ClassDB::bind_method(D_METHOD("lines_prof", "on"), &DSGameCpp::lines_prof);
+	ClassDB::bind_method(D_METHOD("lines_prof_take"), &DSGameCpp::lines_prof_take);
+	ClassDB::bind_method(D_METHOD("run_vblank", "sp", "lines", "resumed"), &DSGameCpp::run_vblank);
+	ClassDB::bind_method(D_METHOD("run_halt", "sp", "n", "lines", "resumed"), &DSGameCpp::run_halt);
+	ClassDB::bind_method(D_METHOD("run_spin", "sp", "cycles", "resumed"), &DSGameCpp::run_spin);
+	ClassDB::bind_method(D_METHOD("line_regs", "e"), &DSGameCpp::line_regs);
 }
 
 // core = the DSGame object; mref = [M]; hooks = function indices overridden in GDScript; hle = DSCoreBase.hle keys
@@ -399,4 +708,160 @@ String DSGameCpp::stats(bool on) {
 	g_io_hist.clear();
 	g_f_hist.clear();
 	return s;
+}
+
+
+// ---- part 46 (phase 1.6b): the scanline loop (DSMachine) and the ARM9 timers (DSTimers) in C++
+void DSGameCpp::tmr_load(const PackedInt64Array &st) {
+	Timers &t = g_tmr;
+	if (st.size() < 17) return;
+	for (int n = 0; n < 4; n++) {
+		t.counter[n] = (int32_t)st[n];
+		t.reload[n] = (int32_t)st[4 + n];
+		t.control[n] = (int32_t)st[8 + n];
+		t.sub[n] = (int32_t)st[12 + n];
+	}
+	t.run = (int)st[16];
+	t.on = true;
+}
+
+int64_t DSGameCpp::tmr_read(int64_t sp, int64_t o, int64_t size) {
+	dsg::Ctx &c = g_ctx;
+	c.sp = sp;
+	return dsg::rt::tmr_read(c, o, size);
+}
+
+void DSGameCpp::tmr_write(int64_t o, int64_t size, int64_t v) { dsg::rt::tmr_write(g_ctx, o, size, v); }
+
+void DSGameCpp::tmr_advance(int64_t sp, int64_t cycles) {
+	dsg::Ctx &c = g_ctx;
+	c.sp = sp;
+	dsg::rt::tmr_advance(c, cycles);
+}
+
+bool DSGameCpp::lines_start(int64_t line, bool hb, int64_t spin_acc) {
+	if (!g_tmr.on || g_ctx.cpu == nullptr || g_ctx.IO == nullptr || !dsg7::a7_active()) return false;
+	g_ln.line = line;
+	g_ln.hb = hb;
+	g_ln.spin_acc = spin_acc;
+	g_ln.on = true;
+	return true;
+}
+
+void DSGameCpp::lines_prof(bool on) { g_ln.prof = on; }
+
+// DSMachine._vblank_wait's loop (from the flag reset on): lines until the VBlank handler sets the IntrWait flag.
+// >= 0: done (lines run); < 0: line 192 reached, -(lines + 1): GDScript parks / runs _after_vblank, then calls again
+// with resumed = true (the rest of that loop iteration: count, limit).
+int64_t DSGameCpp::run_vblank(int64_t sp, int64_t lines, bool resumed) {
+	dsg::Ctx &c = g_ctx;
+	for (;;) {
+		if (!resumed) {
+			if ((m32(c, 0x027E3FF8) & 1) != 0 || c.cpu[6] != 0) return lines;
+			c.sp = sp;
+			if (dsg::rt::line_step(c)) return -(lines + 1);
+		}
+		resumed = false;
+		lines++;
+		if (lines > 263 * 4) {   // the VBlank handler never set the flag
+			const int64_t o = 0x027E3FF8 - 0x02000000;
+			const uint32_t v = (uint32_t)m32(c, 0x027E3FF8) | 1u;
+			memcpy(c.M + o, &v, 4);
+		}
+	}
+}
+
+// DSMachine._os_halt's loop: lines until an interrupt is taken (irq_count != n), at most 263 * 8
+int64_t DSGameCpp::run_halt(int64_t sp, int64_t n, int64_t lines, bool resumed) {
+	dsg::Ctx &c = g_ctx;
+	for (;;) {
+		if (!resumed) {
+			if (c.cpu[2] != n || c.cpu[6] != 0) return lines;
+			c.sp = sp;
+			if (dsg::rt::line_step(c)) return -(lines + 1);
+		}
+		resumed = false;
+		lines++;
+		if (lines > 263 * 8) return lines;
+	}
+}
+
+// DSMachine._spin_wait: `cycles` ARM9 cycles pass; 0 done, -1 line 192 (call again with add = 0, resumed = true)
+int64_t DSGameCpp::run_spin(int64_t sp, int64_t cycles, bool resumed) {
+	dsg::Ctx &c = g_ctx;
+	if (!resumed) g_ln.spin_acc += cycles / 2;
+	for (;;) {
+		if (!(g_ln.spin_acc >= LINE_CYCLES && c.cpu[6] == 0)) return 0;
+		g_ln.spin_acc -= LINE_CYCLES;
+		c.sp = sp;
+		if (dsg::rt::line_step(c)) return -1;
+	}
+}
+
+static int64_t sx28(int64_t v) {
+	v &= 0x0FFFFFFF;
+	return (v & 0x08000000) ? v - 0x10000000 : v;
+}
+
+// DSMachine.line_regs / _build_line_regs: the last complete frame's registers of engine e on each of the 192 lines,
+// the affine BGs' internal reference points in place of BGxX / BGxY
+PackedByteArray DSGameCpp::line_regs(int64_t e) {
+	ERR_FAIL_INDEX_V(e, 2, PackedByteArray());
+	Lines &L = g_ln;
+	if (L.cache[e] == nullptr) L.cache[e] = new PackedByteArray();
+	if (L.cache_ok[e]) return *L.cache[e];
+	PackedByteArray out;
+	const auto &runs = L.done[e];
+	if (!runs.empty()) {
+		out.resize(192 * 128);
+		uint8_t *w = out.ptrw();
+		auto u32 = [](const Regs &r, int o) { uint32_t v; memcpy(&v, r.data() + o, 4); return (int64_t)v; };
+		auto s16 = [](const Regs &r, int o) { int16_t v; memcpy(&v, r.data() + o, 2); return (int64_t)v; };
+		int64_t r0 = 0, r1 = 0, r2 = 0, r3 = 0, s0 = 0, s1 = 0, s2 = 0, s3 = 0;
+		size_t ri = 0;
+		const Regs *raw = nullptr;
+		for (int line = 0; line < 192; line++) {
+			if (ri < runs.size() && runs[ri].first == line) {
+				const Regs *prev = raw;
+				raw = &runs[ri].second;
+				ri++;
+				const int64_t x0 = u32(*raw, 0x28), x1 = u32(*raw, 0x2C), x2 = u32(*raw, 0x38), x3 = u32(*raw, 0x3C);
+				s0 = s16(*raw, 0x22);
+				s1 = s16(*raw, 0x26);
+				s2 = s16(*raw, 0x32);
+				s3 = s16(*raw, 0x36);
+				const bool first = line == 0;
+				r0 = (first || x0 != u32(*prev, 0x28)) ? sx28(x0) : r0 + s0;
+				r1 = (first || x1 != u32(*prev, 0x2C)) ? sx28(x1) : r1 + s1;
+				r2 = (first || x2 != u32(*prev, 0x38)) ? sx28(x2) : r2 + s2;
+				r3 = (first || x3 != u32(*prev, 0x3C)) ? sx28(x3) : r3 + s3;
+			} else {
+				r0 += s0;
+				r1 += s1;
+				r2 += s2;
+				r3 += s3;
+			}
+			uint8_t *d = w + line * 128;
+			memcpy(d, raw->data(), 128);
+			const uint32_t q0 = (uint32_t)(r0 & 0x0FFFFFFF), q1 = (uint32_t)(r1 & 0x0FFFFFFF), q2 = (uint32_t)(r2 & 0x0FFFFFFF),
+					q3 = (uint32_t)(r3 & 0x0FFFFFFF);
+			memcpy(d + 0x28, &q0, 4);
+			memcpy(d + 0x2C, &q1, 4);
+			memcpy(d + 0x38, &q2, 4);
+			memcpy(d + 0x3C, &q3, 4);
+		}
+	}
+	*L.cache[e] = out;
+	L.cache_ok[e] = true;
+	return out;
+}
+
+PackedInt64Array DSGameCpp::lines_prof_take() {
+	PackedInt64Array a;
+	a.push_back(g_ln.t_lines);
+	a.push_back(g_ln.t_tmr);
+	a.push_back(g_ln.t_cap);
+	a.push_back(g_ln.t_irq);
+	g_ln.t_lines = g_ln.t_tmr = g_ln.t_cap = g_ln.t_irq = 0;
+	return a;
 }

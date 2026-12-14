@@ -114,6 +114,7 @@ func perf_mode_line() -> void:
 ## the last call
 func _split_deltas() -> Array:
 	var m: DSMachine = game.machine
+	m.prof_pull()
 	var a7 = m.core.arm7
 	var d = game.display
 	return [_delta("lines", m.t_lines), _delta("tmr", m.t_tmr), _delta("cap", m.t_cap), _delta("irq", m.t_irq),

@@ -502,7 +502,9 @@ func dma_start_timed(timing: int) -> void:
 ## scanline (DSMachine), as on the hardware, where the DMA has stopped by then. Delivering it inside the loop let
 ## the card IRQ handler (0x020B264C -> 0x020B2724 -> 0x020AC0B8) wait for the still-running DMA forever
 ## (Maximum mode hung loading its battle).
-var card_irq_pending := false
+var card_irq_pending: bool:   ## (part 46: kept in DSCoreBase._cpu[5], shared with the C++ scanline loop)
+	get: return core._cpu[5] != 0
+	set(v): core._cpu[5] = 1 if v else 0
 var _dma_depth := 0
 
 

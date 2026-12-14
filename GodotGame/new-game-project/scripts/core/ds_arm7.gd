@@ -152,7 +152,20 @@ func _update_next_due() -> void:
 		_next_due = mini(_next_due, alarms[k][0])
 var t_driver: int = 0                     ## profiling (usec): driver iterations / mixing
 var t_mix: int = 0
-var prof: bool = false                    ## part 32: time t_driver / t_mix (DSMachine.prof)
+var prof: bool = false:                   ## part 32: time t_driver / t_mix (DSMachine.prof)
+	set(v):
+		prof = v
+		if _n7 != null:
+			_n7.set_prof(v)
+var _n7 = null                            ## part 46 (phase 1.6b): DSGame7Cpp: alarms, driver thread and mixer time in C++
+
+
+## (profiling) the C++ build's driver / mixer times into t_driver / t_mix
+func prof_pull() -> void:
+	if _n7 != null:
+		var p: PackedInt64Array = _n7.prof_take()
+		t_driver += p[0]
+		t_mix += p[1]
 
 
 func boot_sound() -> void:
@@ -185,7 +198,10 @@ func boot_sound() -> void:
 	var src2 := ARM7_SRC + ARM7_WRAM_SIZE - 0x02000000
 	var mram: PackedByteArray = core.M.slice(src2, src2 + ARM7_MRAM_SIZE)
 	core7.load_image(PackedByteArray(), wram, ARM7_WRAM_BSS, mram, ARM7_MRAM_BSS)
-	core7.cpp7_start()           # part 46: the driver as C++ (cpp=0 / sndnative=0: GDScript)
+	if core7.cpp7_start():        # part 46: the driver as C++ (cpp=0 / sndnative=0: GDScript), its OS alarms too
+		_n7 = core7._cpp7
+		_n7.set_idle_sp(core7._sp)
+		_n7.set_prof(prof)
 	_in_driver = true
 	core7.f7_03802d34()          # SND_CommandInit: command queue, PXI tag 7 callback
 	core7.f7_037ff304()          # thread init: interval queue + alarm
@@ -226,6 +242,9 @@ func _os_cancel_alarm(alarm: int, _b = 0, _c = 0, _d = 0, _e = 0, _f = 0, _g = 0
 ## emulated time passes (DSMachine, per scanline): ARM7 alarms, then the sound hardware mixes
 func advance(cycles: int) -> void:
 	if core7 == null:
+		return
+	if _n7 != null:
+		_n7.advance(cycles)
 		return
 	var t0 := 0
 	var t1 := 0
@@ -313,6 +332,9 @@ func _sound(data: int) -> void:
 			p = core.r32(p)
 			guard += 1
 	if core7 == null:
+		return
+	if _n7 != null:
+		_n7.sound_cmd(data)
 		return
 	core7.f7_03802868(TAG_SOUND, data)   # the driver's PXI callback: queue the list / wake the thread
 	_driver_pending = true

@@ -740,6 +740,7 @@ func _tick_end(pipelined: bool) -> void:
 	if Game.args.has("quit_at") and frames >= int(Game.flag("quit_at")):   # debug: quit_at=F (flushes release-build output)
 		get_tree().quit()
 	if frames % 600 == 0 and Game.args.has("perf"):
+		machine.prof_pull()
 		var a7 = machine.core.arm7
 		print("PERF fps %.1f (display %.1f Hz), file path lookups native %d / translated %d" % [Engine.get_frames_per_second(),
 			DisplayServer.screen_get_refresh_rate(), machine.core.fs_fast[0], machine.core.fs_fast[1]])

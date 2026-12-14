@@ -34,6 +34,8 @@ func cpp_start() -> bool:
 	n.share(IO, _cpu, gx_cmds, _io_hooked)
 	n.set_watch(not watch.is_empty())
 	_cpp = n
+	n.tmr_load(timers.state())   # phase 1.6b: the ARM9 timers in C++
+	timers.native = n
 	print("CPP: translated game running as C++ (%d functions, %d overridden in GDScript)" % [fa.size(), hooks.size()])
 	return true
 

@@ -5,6 +5,7 @@
 
 #include <godot_cpp/classes/ref_counted.hpp>
 #include <godot_cpp/variant/array.hpp>
+#include <godot_cpp/variant/packed_byte_array.hpp>
 #include <godot_cpp/variant/packed_int64_array.hpp>
 
 #include "ds_game_rt.h"
@@ -32,6 +33,17 @@ public:
 	PackedInt64Array func_addrs() const;
 	int64_t gd_calls() const;
 	String stats(bool on);
+	void tmr_load(const PackedInt64Array &state);
+	int64_t tmr_read(int64_t sp, int64_t o, int64_t size);
+	void tmr_write(int64_t o, int64_t size, int64_t v);
+	void tmr_advance(int64_t sp, int64_t cycles);
+	bool lines_start(int64_t line, bool hb, int64_t spin_acc);
+	void lines_prof(bool on);
+	PackedInt64Array lines_prof_take();
+	int64_t run_vblank(int64_t sp, int64_t lines, bool resumed);
+	int64_t run_halt(int64_t sp, int64_t n, int64_t lines, bool resumed);
+	int64_t run_spin(int64_t sp, int64_t cycles, bool resumed);
+	PackedByteArray line_regs(int64_t e);
 };
 
 } // namespace godot
