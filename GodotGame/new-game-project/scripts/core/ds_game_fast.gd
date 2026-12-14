@@ -18,6 +18,13 @@ var _fast_all: bool = Game.flag("fast", "1") != "0"
 ## Functions overridden in GDScript (this layer and QoLGame: every f_ method defined above DSGameNative) are called
 ## there by the C++ code, so QoL hooks and fast paths work the same in both builds.
 func cpp_start() -> bool:
+	var ok := _cpp_start()
+	if not ok and has_method("_shell"):   # an exported build has no GDScript bodies (ssw2.py export: shells)
+		push_error("This build runs the game only as C++, but the native library (libdsnative) is missing or failed to start")
+	return ok
+
+
+func _cpp_start() -> bool:
 	if Game.flag("cpp", "1") == "0" or not ClassDB.class_exists("DSGameCpp") or prof_on or _tracing:
 		return false
 	var n = ClassDB.instantiate("DSGameCpp")

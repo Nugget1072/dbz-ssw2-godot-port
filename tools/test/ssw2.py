@@ -47,7 +47,7 @@ Commands
 Everything this tool writes goes under local/ (git-ignored: captures are ROM-derived pictures).
 Environment overrides: GODOT (Godot 4.7.2 binary; on Windows the *_console.exe), ROM, SAV, SSW2_OUT.
 """
-import os, sys, subprocess, shutil, glob, zlib, struct, time, platform, argparse
+import os, sys, subprocess, shutil, glob, zlib, struct, time, platform, argparse, contextlib
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PROJ = os.path.join(REPO, "GodotGame", "new-game-project")
@@ -294,13 +294,58 @@ def cmd_parse(a):
     return subprocess.run(godot_cmd(False) + ["--script", "res://parsecheck.gd", "--"] + files, cwd=PROJ).returncode
 
 
+# part 46 (audit P-11): the exported game runs the translated code only as C++, so the export carries "shells" of the
+# two generated GDScript files (decomp/tools/gd2cpp.py --shell: the class with only the names hand-written GDScript uses)
+# instead of their 8.6 MB of bodies (7 s and 1.5 GB to compile at start-up). shell_swap() puts them in place and always
+# restores the full files (also after an interrupted run: _shell_restore at start-up of this tool).
+GEN = os.path.join(PROJ, "scripts", "gen")
+SHELL_BAK = os.path.join(LOCAL, "shell_backup")
+SHELL_FILES = ("ds_game.gd", "ds_game7.gd")
+
+
+def _shell_restore():
+    for n in SHELL_FILES:
+        b = os.path.join(SHELL_BAK, n)
+        if os.path.exists(b):
+            shutil.copy(b, os.path.join(GEN, n))
+            os.remove(b)
+            print("restored the full scripts/gen/%s" % n)
+
+
+@contextlib.contextmanager
+def shell_swap(on=True):
+    if not on:
+        yield
+        return
+    _shell_restore()
+    tool = os.path.join(REPO, "decomp", "tools", "gd2cpp.py")
+    out = os.path.join(LOCAL, "shell")
+    sc = os.path.join(PROJ, "scripts")
+    refs9 = ",".join(os.path.join(sc, d) for d in ("core", "game", "qol"))
+    for src, extra, refs in (("ds_game.gd", [], refs9), ("ds_game7.gd", ["--arm7", "--chunks", "4"], os.path.join(sc, "core"))):
+        subprocess.run([sys.executable, tool, os.path.join(GEN, src), os.path.join(out, "gen_" + src[:-3])] + extra +
+                       ["--refs", refs, "--shell", os.path.join(out, src)], check=True, stdout=subprocess.DEVNULL)
+    os.makedirs(SHELL_BAK, exist_ok=True)
+    for n in SHELL_FILES:
+        shutil.copy(os.path.join(GEN, n), os.path.join(SHELL_BAK, n))
+    try:
+        for n in SHELL_FILES:
+            shutil.copy(os.path.join(out, n), os.path.join(GEN, n))
+        print("scripts/gen/%s: export shells in place" % " + ".join(SHELL_FILES))
+        yield
+    finally:
+        _shell_restore()
+
+
 def cmd_export(a):
     os.makedirs(os.path.join(REPO, "finished"), exist_ok=True)   # part 37: a fresh git clone has no finished/
     if not find_sav():
         print("WARNING: GodotGame/new-game-project/data/save100.sav is missing (it is not in git): the exe will be built "
               "without the completed save (new players start with an empty save)")
-    r = subprocess.run(godot_cmd(False) + ["--import"], cwd=PROJ).returncode
-    r = subprocess.run(godot_cmd(False) + ["--export-release", "Windows Desktop"], cwd=PROJ).returncode or r
+    with shell_swap(not a.full):
+        r = subprocess.run(godot_cmd(False) + ["--import"], cwd=PROJ).returncode
+        r = subprocess.run(godot_cmd(False) + ["--export-release", "Windows Desktop"], cwd=PROJ).returncode or r
+    subprocess.run(godot_cmd(False) + ["--import"], cwd=PROJ)   # the editor's caches back on the full files
     for s, t in (("docs/PLAYER_README.txt", "README.txt"), ("docs/BUGFIXES.txt", "BUGFIXES.txt"), ("LICENSE", "LICENSE.txt"),
                  ("docs/THIRD_PARTY_NOTICES.txt", "THIRD_PARTY_NOTICES.txt")):
         shutil.copy(os.path.join(REPO, *s.split("/")), os.path.join(REPO, "finished", t))
@@ -330,6 +375,11 @@ SCENARIOS = {
 
 
 def cmd_hashcheck(a):
+    with shell_swap(a.shell):
+        return _hashcheck(a)
+
+
+def _hashcheck(a):
     names = a.only.split(",") if a.only else list(SCENARIOS)
     bdir = os.path.join(LOCAL, "baselines", "hash")
     os.makedirs(bdir, exist_ok=True)
@@ -416,6 +466,11 @@ def cmd_cppdiff(a):
 
 
 def cmd_bench(a):
+    with shell_swap(a.shell):
+        return _bench(a)
+
+
+def _bench(a):
     import re
     to, inputs, flags = SCENARIOS["fight"]
     res = []
@@ -510,18 +565,21 @@ def main():
     q.add_argument("--tag", default=default_tag())
     q = sp.add_parser("baseline"); q.add_argument("--tag", default=default_tag())
     q = sp.add_parser("pngdiff"); q.add_argument("a"); q.add_argument("b")
-    sp.add_parser("export")
+    q = sp.add_parser("export"); q.add_argument("--full", action="store_true")   # --full: with the GDScript bodies
     q = sp.add_parser("bench"); q.add_argument("name"); q.add_argument("--mask", default=""); q.add_argument("--exe", action="store_true")
+    q.add_argument("--shell", action="store_true")
     q.add_argument("--runs", type=int, default=2); q.add_argument("--flags", default="")
     q = sp.add_parser("cppdiff"); q.add_argument("scenario"); q.add_argument("--near", type=int, default=0)
     q.add_argument("--span", type=int, default=20)
     q = sp.add_parser("hashcheck"); q.add_argument("--record", action="store_true"); q.add_argument("--only", default="")
     q.add_argument("--every", type=int, default=20); q.add_argument("--flags", default="")
+    q.add_argument("--shell", action="store_true")   # with the export shells in place of scripts/gen/ds_game*.gd
     q = sp.add_parser("clip"); q.add_argument("run"); q.add_argument("--from", dest="frm", type=int, required=True)
     q.add_argument("--to", type=int, required=True); q.add_argument("--out", required=True)
     q.add_argument("--scale", type=int, default=3); q.add_argument("--crf", type=int, default=18)
     q.add_argument("--top", action="store_true")
     a = p.parse_args()
+    _shell_restore()                      # (an earlier run stopped while the export shells were in place)
     if a.cmd == "env":
         print("REPO ", REPO); print("PROJ ", PROJ); print("GODOT", find_godot()); print("ROM  ", find_rom() or "(none)")
         print("SAV  ", find_sav() or "(none)"); print("OUT  ", LOCAL); print("TAG  ", default_tag())
