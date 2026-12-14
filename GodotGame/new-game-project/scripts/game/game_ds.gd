@@ -718,7 +718,9 @@ func _tick_end(pipelined: bool) -> void:
 		_plog.post_us += t1 - t_post
 		_plog.step_us += t1 - t0
 		_plog.step_max = maxi(_plog.step_max, t1 - t0)
-	if Game.args.has("perf") and t1 - t0 > 40000:
+	if _slow_us < 0:
+		_slow_us = int(float(Game.flag("slowms", "40")) * 1000.0)
+	if Game.args.has("perf") and t1 - t0 > _slow_us:
 		print("PERF slow frame %d: %.1f ms" % [frames, (t1 - t0) / 1000.0])
 		var pc: DSCoreBase = machine.core
 		if pc.prof_on and Game.args.has("profslow"):   # PROFILE build: what that frame did
@@ -747,11 +749,17 @@ func _tick_end(pipelined: bool) -> void:
 		elif frames == int(Game.flag("sample_to", "6000")) and _sampler != null:
 			print("SAMPLER %d samples -> %s" % [_sampler.stop(), Game.flag("sample")])
 			_sampler = null
+	if Game.args.has("cppstats_at") and machine.core._cpp != null:   # part 46 debug: the callbacks of one frame
+		var at := int(Game.flag("cppstats_at"))
+		if frames == at - 1:
+			machine.core._cpp.stats(true)
+		elif frames == at:
+			print("CPPSTATS1 f%d %s" % [frames, machine.core._cpp.stats(true)])
 	if frames % 600 == 0 and Game.args.has("perf"):
 		machine.prof_pull()
 		var a7 = machine.core.arm7
 		print("PERF fps %.1f (display %.1f Hz), file path lookups native %d / translated %d" % [Engine.get_frames_per_second(),
-			DisplayServer.screen_get_refresh_rate(), machine.core.fs_fast[0], machine.core.fs_fast[1]])
+			DisplayServer.screen_get_refresh_rate(), machine.core.fs_fast[0] + _fsn(0), machine.core.fs_fast[1] + _fsn(1)])
 		print("PERF frames %d: step %.2f ms (slowest %.1f; scanlines %.2f incl. sound driver %.2f, mixer %.2f), refresh %.2f ms per frame" % [frames,
 			_t_step / 600000.0, _t_step_max / 1000.0, machine.t_lines / 600000.0, a7.t_driver / 600000.0, a7.t_mix / 600000.0, _t_draw / 600000.0])
 		_t_step_max = 0
@@ -848,7 +856,12 @@ func _write_save() -> void:
 ## still processed).
 var _new_frame: bool = false
 var _t_step_max: int = 0
-var _sampler = null                     ## part 46 debug: DSSampler while `sample=FILE` records
+var _slow_us: int = -1                   ## `perf`: frames slower than this are printed (slowms=MS, default 40)
+var _sampler = null
+
+
+func _fsn(i: int) -> int:   ## FSi_FindPath lookups counted in C++ (part 46)
+	return machine.core._cpp.fs_counts()[i] if machine.core._cpp != null else 0                     ## part 46 debug: DSSampler while `sample=FILE` records
 var _plog: DSPerfLog = null           ## part 26: `perflog` / DBZ_PERFLOG=1 frame-time log (scripts/game/ds_perflog.gd)
 
 
@@ -874,7 +887,8 @@ func _push_audio() -> void:
 	if _sh_every > 0 and not buf.is_empty():   # ramhash: running hash of every audio sample produced
 		var ha := HashingContext.new()
 		ha.start(HashingContext.HASH_MD5)
-		ha.update(_sh_aud)
+		if not _sh_aud.is_empty():
+			ha.update(_sh_aud)
 		ha.update(buf.to_byte_array())
 		_sh_aud = ha.finish()
 	if Game.args.has("capture"):

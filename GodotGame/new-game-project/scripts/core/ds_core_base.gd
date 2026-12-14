@@ -933,6 +933,15 @@ func _ncb_fast(sp: int, addr: int, a0: int, a1: int, a2: int) -> Variant:
 	return _fast_call(addr, a0, a1, a2)
 
 
+## an immediate DMA the C++ side does not move itself (I/O source or destination, e.g. card data)
+func _ncb_dma(sp: int, ch: int) -> void:
+	_sp = sp
+	if Game.args.has("dmalog"):
+		var b := 0xB0 + 12 * ch
+		print("DMALOG ch %d src %08x dst %08x cnt %08x" % [ch, IO.decode_u32(b), IO.decode_u32(b + 4), IO.decode_u32(b + 8)])
+	hw._dma_run(ch)
+
+
 ## a translated function overridden in GDScript (QoL, fast paths): the most derived method
 func _ncb_f(sp: int, name: StringName, a0: int, a1: int, a2: int, a3: int, a4: int, a5: int, a6: int, a7: int, a8: int, a9: int, a10: int, a11: int) -> int:
 	_sp = sp

@@ -42,8 +42,9 @@ func _cpp_start() -> bool:
 	n.set_watch(not watch.is_empty())
 	_cpp = n
 	n.tmr_load(timers.state())   # phase 1.6b: the ARM9 timers in C++
-	n.set_native_paths(_fast_dma, _native)   # f_01ff8308 below and _fast_call's main-RAM cases, in C++
+	n.set_native_paths(_fast_dma, _native, fs_native and ClassDB.class_exists("DSFSNative"))   # f_01ff8308 below and _fast_call's main-RAM cases, in C++
 	timers.native = n
+	hw.attach_native(n)   # part 46 (phase 2.1a): palette / OAM / VRAM bus, immediate DMA, VRAM-destination MI functions
 	print("CPP: translated game running as C++ (%d functions, %d overridden in GDScript)" % [fa.size(), hooks.size()])
 	return true
 

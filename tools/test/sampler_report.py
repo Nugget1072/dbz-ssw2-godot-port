@@ -71,11 +71,12 @@ def symbolize(dll, base, rvas):
     for i in range(0, len(rvas), 4000):
         chunk = rvas[i:i + 4000]
         inp = "\n".join("0x%x" % (base + r) for r in chunk) + "\n"
-        out = subprocess.run([SYMBOLIZER, "--obj=" + dll, "--functions=short", "--no-inlines", "--demangle"],
+        out = subprocess.run([SYMBOLIZER, "--obj=" + dll, "--functions=short", "--inlines", "--demangle"],
                              input=inp, capture_output=True, text=True).stdout
         blocks = [b for b in out.split("\n\n") if b.strip()]
         for r, b in zip(chunk, blocks):
-            names[r] = b.strip().split("\n")[0]
+            ls = b.strip().split("\n")
+            names[r] = ls[-2] if len(ls) >= 2 else ls[0]   # the outermost entry: the function the code is in
     return names
 
 

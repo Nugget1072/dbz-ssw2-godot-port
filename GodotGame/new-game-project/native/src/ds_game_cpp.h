@@ -24,7 +24,8 @@ protected:
 public:
 	bool start(const Variant &core, const Array &mref, const PackedInt64Array &hooks, const PackedInt64Array &hle, bool fast_on);
 	void set_watch(bool on);
-	void set_native_paths(bool display_list, bool mem);
+	void set_native_paths(bool display_list, bool mem, bool fs);
+	PackedInt64Array fs_counts();
 	void share(const Variant &io, const Variant &cpu, const Array &gx, bool io_hooked);
 	int64_t body(int64_t idx, int64_t sp, int64_t a0, int64_t a1, int64_t a2, int64_t a3, int64_t a4, int64_t a5, int64_t a6,
 			int64_t a7, int64_t a8, int64_t a9, int64_t a10, int64_t a11);
@@ -45,6 +46,12 @@ public:
 	int64_t run_halt(int64_t sp, int64_t n, int64_t lines, bool resumed);
 	int64_t run_spin(int64_t sp, int64_t cycles, bool resumed);
 	PackedByteArray line_regs(int64_t e);
+	void hw_share(const Variant &hw, const Array &bank, const Variant &pal, const Variant &oam, const Variant &gen, const Variant &vramcnt);
+	void hw_pages(const PackedInt64Array &flat);
+	void card_attach(const Variant &rom);
+	void card_start_gd(int64_t sp);
+	int64_t card_word(int64_t sp, bool in_dma);
+	PackedByteArray card_take(int64_t sp, bool in_dma);
 };
 
 } // namespace godot

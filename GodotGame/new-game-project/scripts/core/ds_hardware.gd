@@ -23,12 +23,18 @@ var bgext_b: Array = [[], [], [], []]
 var objext_b: Array = []
 var pal := PackedByteArray()               ## 0x05000000 palette RAM (A BG, A OBJ, B BG, B OBJ; 512 B each)
 var oam := PackedByteArray()               ## 0x07000000 OAM (A, B; 1 KiB each)
-var rom := PackedByteArray()               ## game card image (for ROM reads through the card interface)
+var rom := PackedByteArray():              ## game card image (for ROM reads through the card interface)
+	set(v):
+		rom = v
+		if _card_native:
+			native.card_attach(v)
+var _card_native: bool = false             ## part 46: the card interface runs in C++ (its state is there)
 var log_card: bool = false
 var bank_gen: PackedInt64Array = PackedInt64Array([0, 0, 0, 0, 0, 0, 0, 0, 0])   ## per-bank write counters
 var dbg_dma_src: int = -1                  ## debug: source of the DMA being written (io_hook)
 var map_gen: int = 0                       ## incremented by remap_vram (renderer caches key on these)
 var dirty_vram: bool = true                ## set on any VRAM/palette/OAM change (renderer cache invalidation)
+var native = null                          ## DSGameCpp (part 46): the bus, VRAM and immediate DMA also run there
 
 const CHIP_ID := 0x00003FC2               ## same value DSBoot writes to 0x027FFC00
 
@@ -146,6 +152,26 @@ func remap_vram() -> void:
 					2: _map(0x6600000, i, 0, size)
 					3: objext_b.append([i, 0])
 	dirty_vram = true
+	if native:
+		native.hw_pages(_pages_flat())
+
+
+## part 46: the C++ side shares the bank / palette / OAM buffers and bank_gen in place and keeps a copy of the page table
+func attach_native(n) -> void:
+	native = n
+	n.hw_share(self, bank, pal, oam, bank_gen, vramcnt)
+	n.hw_pages(_pages_flat())
+	if not log_card:
+		_card_native = true
+		n.card_attach(rom)
+
+
+func _pages_flat() -> PackedInt64Array:
+	var f := PackedInt64Array()
+	for k in pages:
+		for e in pages[k]:
+			f.append_array([k, e[0], e[1]])
+	return f
 
 
 ## CPU address in 0x06000000-0x06FFFFFF -> page key (folding the engine mirrors)
@@ -566,6 +592,11 @@ func _dma_run_inner(ch: int) -> void:
 ## ROMCTRL (0x040001A4) written with bit 31: execute the 8-byte command at 0x040001A8 (big endian).
 ## Only the KEY2 "read data" command (0xB7 aaaaaaaa 00 00 00) matters after boot; other commands return 0xFF.
 func card_start() -> void:
+	if _card_native:
+		var s: int = core._sp
+		native.card_start_gd(s)
+		core._sp = s
+		return
 	var io: PackedByteArray = core.IO
 	var ctrl := io.decode_u32(0x1A4)
 	var bs := (ctrl >> 24) & 7
@@ -613,6 +644,11 @@ func card_start() -> void:
 ## all remaining data words of the current card transfer at once (same end-of-transfer effects as reading
 ## them one by one through 0x04100010)
 func card_take_all() -> PackedByteArray:
+	if _card_native:
+		var s: int = core._sp
+		var r: PackedByteArray = native.card_take(s, _dma_depth > 0)
+		core._sp = s
+		return r
 	if _card_pos >= _card_buf.size():
 		return PackedByteArray()
 	var n := (_card_buf.size() - _card_pos) / 4 * 4
@@ -632,6 +668,11 @@ func card_take_all() -> PackedByteArray:
 
 ## read of 0x04100010 (card data in)
 func card_read_word() -> int:
+	if _card_native:
+		var s: int = core._sp
+		var r: int = native.card_word(s, _dma_depth > 0)
+		core._sp = s
+		return r
 	var io: PackedByteArray = core.IO
 	if _card_pos + 4 > _card_buf.size():
 		return 0xFFFFFFFF

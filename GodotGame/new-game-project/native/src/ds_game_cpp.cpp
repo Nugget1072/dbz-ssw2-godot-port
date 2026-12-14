@@ -4,6 +4,7 @@
 #include "ds_game7_cpp.h"
 #include "ds_sampler.h"
 #include "ds_mem_native.h"
+#include "ds_fs_native.h"
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/variant_internal.hpp>
@@ -32,7 +33,7 @@ std::vector<StringName> g_names;
 struct SN {
 	StringName io_read{ "_ncb_io_read" }, io_write{ "_ncb_io_write" }, st{ "_ncb_st" }, set_i{ "_ncb_set_i" },
 			hle{ "_ncb_hle" }, deliver{ "_ncb_deliver" }, hle_icall{ "_ncb_hle_icall" }, missing{ "_ncb_missing" }, fast{ "_ncb_fast" }, f{ "_ncb_f" },
-			irq_exit{ "_ncb_irq_exit" };
+			irq_exit{ "_ncb_irq_exit" }, dma{ "_ncb_dma" };
 };
 SN *g_sn = nullptr;
 int64_t g_cnt[10] = {0};                          // callbacks per kind (stats): io_read io_write st set_i hle hle_icall missing fast f
@@ -110,6 +111,118 @@ struct Lines {
 };
 Lines g_ln;
 
+// ---- part 46 (phase 2.1a): DSHardware's VRAM page table, palette / OAM / VRAM bus and immediate DMA in C++ (the
+// same steps; the bank / palette / OAM buffers and bank_gen are DSHardware's own, shared in place)
+const int64_t VPAGE = 0x4000;
+const int VPAGES = (0x6900000 - 0x6000000) / 0x4000;
+struct VMap {
+	int b;
+	int64_t off;
+};
+struct Hw {
+	bool on = false;
+	Variant *slot[13] = {};           // bank 0..8, pal, oam, bank_gen (the shared Variants; pointers fetched per access,
+	                                  // as a GDScript write would: a copy-on-write detach never leaves a stale pointer)
+	std::vector<VMap> pages[VPAGES];
+	Variant *hold = nullptr;          // keeps [bank, pal, oam, bank_gen, vramcnt, DSHardware] referenced
+	Variant *obj = nullptr;           // DSHardware (remap_vram's results are set on it; a Variant: no godot-cpp wrapper)
+	uint8_t *buf(int i, int64_t &size) {
+		PackedByteArray *p = VariantInternal::get_byte_array(slot[i]);
+		size = p->size();
+		return p->ptrw();
+	}
+	void gen_inc(int b) {
+		PackedInt64Array *g = VariantInternal::get_int64_array(slot[11]);
+		if (b < g->size()) g->ptrw()[b]++;
+	}
+};
+Hw g_hw;
+
+inline int64_t vram_key(int64_t addr) {   // DSHardware._vram_page
+	const int64_t a = addr & 0xFFFFFF;
+	switch (a & 0xE00000) {
+		case 0x000000: return 0x6000000 + (a & 0x7FFFF);
+		case 0x200000: return 0x6200000 + (a & 0x1FFFF);
+		case 0x400000: return 0x6400000 + (a & 0x3FFFF);
+		case 0x600000: return 0x6600000 + (a & 0x1FFFF);
+	}
+	return 0x6800000 + (a & 0xFFFFF);
+}
+inline const std::vector<VMap> *vram_pages(int64_t pk) {
+	const int64_t i = (pk - 0x6000000) / VPAGE;
+	return (i >= 0 && i < VPAGES) ? &g_hw.pages[i] : nullptr;
+}
+inline int64_t dec_n(const uint8_t *p, int64_t size) {   // decode_u8 / u16 / u32 (other sizes: u32)
+	if (size == 1) return p[0];
+	if (size == 2) { uint16_t v; memcpy(&v, p, 2); return v; }
+	uint32_t v;
+	memcpy(&v, p, 4);
+	return v;
+}
+
+int64_t vram_read(int64_t addr, int64_t size) {
+	const int64_t key = vram_key(addr), pk = key & ~(VPAGE - 1);
+	const std::vector<VMap> *l = vram_pages(pk);
+	if (l == nullptr || l->empty()) return 0;
+	int64_t v = 0;
+	const int64_t n = size == 1 ? 1 : (size == 2 ? 2 : 4);
+	for (const VMap &e : *l) {
+		const int64_t o = e.off + (key - pk);
+		int64_t bs;
+		const uint8_t *b = g_hw.buf(e.b, bs);
+		if (o >= 0 && o + n <= bs) v |= dec_n(b + o, size);
+	}
+	return v;
+}
+
+void vram_write(int64_t addr, int64_t size, int64_t v) {
+	const int64_t key = vram_key(addr), pk = key & ~(VPAGE - 1);
+	const std::vector<VMap> *l = vram_pages(pk);
+	if (l == nullptr) return;
+	const int64_t n = size == 1 ? 1 : (size == 2 ? 2 : 4);
+	for (const VMap &e : *l) {
+		const int64_t o = e.off + (key - pk);
+		int64_t bs;
+		uint8_t *b = g_hw.buf(e.b, bs);
+		if (o >= 0 && o + n <= bs) {
+			const uint32_t x = (uint32_t)v;
+			memcpy(b + o, &x, (size_t)n);
+		}
+		g_hw.gen_inc(e.b);
+	}
+}
+
+// DSHardware.vram_write_bytes (without its debug I/O hook: the C++ paths are off while one is set)
+void vram_write_bytes(int64_t dst, const uint8_t *src, int64_t n) {
+	int64_t i = 0;
+	while (i < n) {
+		const int64_t key = vram_key(dst + i), pk = key & ~(VPAGE - 1);
+		const int64_t chunk = std::min<int64_t>(n - i, VPAGE - (key - pk));
+		const std::vector<VMap> *l = vram_pages(pk);
+		if (l != nullptr) {
+			for (const VMap &e : *l) {
+				const int64_t o = e.off + (key - pk);
+				int64_t bs;
+				uint8_t *b = g_hw.buf(e.b, bs);
+				if (o >= 0 && o + chunk <= bs) memcpy(b + o, src + i, (size_t)chunk);
+				g_hw.gen_inc(e.b);
+			}
+		}
+		i += chunk;
+	}
+}
+
+// ---- part 46 (phase 2.1b): DSHardware's game-card interface (ROMCTRL command, data port, card DMA) in C++
+struct Card {
+	bool on = false;
+	Variant *rom = nullptr;           // DSHardware.rom (shared)
+	std::vector<uint8_t> buf;         // _card_buf
+	int64_t pos = 0;                  // _card_pos
+	int dma_depth = 0;                // DMAs running in C++ (DSHardware._dma_depth counts those in GDScript)
+};
+Card g_card;
+int64_t g_fs[2] = { 0, 0 };          // FSi_FindPath in C++: [native, translated] (DSCoreBase.fs_fast)
+
 inline int64_t usec() {
 	return std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
 }
@@ -139,6 +252,12 @@ namespace rt {
 static inline int64_t sx32(int64_t v) { return (int64_t)(int32_t)(uint32_t)v; }
 void raise_irq(Ctx &c, int bit);
 void deliver(Ctx &c);
+int64_t bus_read(Ctx &c, int64_t addr, int64_t size);
+void bus_write(Ctx &c, int64_t addr, int64_t size, int64_t v);
+void dma_control(Ctx &c, int ch);
+void card_start(Ctx &c);
+int64_t card_read_word(Ctx &c, bool in_dma);
+static void vramcnt_write(Ctx &c, int64_t o, int64_t size);
 int64_t tmr_read(Ctx &c, int64_t o, int64_t size);
 void tmr_write(Ctx &c, int64_t o, int64_t size, int64_t v);
 static inline int64_t io_get(Ctx &c, int64_t o, int64_t size) {
@@ -204,6 +323,8 @@ int64_t io_read(Ctx &c, int64_t a, int64_t size) {
 	if (c.IO != nullptr && o >= 0 && o + size <= c.iosize && !(o >= 0x100 && o < 0x110) && o != 0x004 && o != 0x006 &&
 			o != 0x184 && o != 0x180 && o != 0x600 && o != 0x602)
 		return io_get(c, o, size);
+	if (g_hw.on && !c.io_hooked && a >= 0x05000000) return bus_read(c, a, size);   // DSCoreBase.io_read -> hw.bus_read
+	if (a == 0x04100010LL && g_card.on) return card_read_word(c, g_card.dma_depth > 0);
 	if (c.IO != nullptr && c.cpu != nullptr && o >= 0 && o + size <= c.iosize) {
 		if (o >= 0x100 && o < 0x110 && g_tmr.on) return tmr_read(c, o, size);
 		if (o == 0x004) {                  // DISPSTAT (+ VCOUNT): DSCoreBase.io_read
@@ -249,6 +370,29 @@ void io_write(Ctx &c, int64_t a, int64_t size, int64_t v) {
 			((o < 0x80) || (o >= 0x1000 && o < 0x1080 && o + size <= 0x1080))) {
 		io_put(c, o, size, v);           // a display register: stored; DSMachine's line capture copies the block again
 		c.cpu[4] = 1;
+		return;
+	}
+	if (!c.io_hooked && g_hw.on && a >= 0x05000000) {   // DSCoreBase.io_write -> hw.bus_write
+		bus_write(c, a, size, v);
+		return;
+	}
+	if (!c.io_hooked && g_hw.on && c.IO != nullptr && o >= 0x240 && o < 0x24A && o + size <= 0x24A) {
+		io_put(c, o, size, v);
+		vramcnt_write(c, o, size);
+		return;
+	}
+	if (!c.io_hooked && g_card.on && c.IO != nullptr && o >= 0x1A4 && o < 0x1A8 && o + size <= 0x1A8) {
+		io_put(c, o, size, v);           // ROMCTRL; bit 31 written as 1 starts the command (DSHardware.card_start)
+		if (o + size > 0x1A7 && ((v >> (8 * (0x1A7 - o))) & 0x80) != 0) card_start(c);
+		return;
+	}
+	if (!c.io_hooked && g_hw.on && c.IO != nullptr && o >= 0xB0 && o < 0xE0 && o + size <= 0xE0) {
+		// DMA registers: stored, then a write reaching a channel's control byte that turns it on starts it
+		// (DSCoreBase.io_write -> DSHardware.dma_control_written)
+		const int ch = (int)((o - 0xB0) / 12);
+		const bool was_on = (io32(c, 0xB0 + 12 * ch + 8) & 0x80000000u) != 0;
+		io_put(c, o, size, v);
+		if (o + size > 0xB0 + 12 * ch + 11 && !was_on) dma_control(c, ch);
 		return;
 	}
 	if (!c.io_hooked && c.IO != nullptr && g_tmr.on && o >= 0x100 && o < 0x110 && o + size <= 0x110) {
@@ -350,6 +494,16 @@ int64_t hle(Ctx &c, int64_t addr, int64_t a0, int64_t a1, int64_t a2, int64_t a3
 		}
 		case 0x020B5C28LL: { int64_t q, r; udiv64(a0, a1, q, r); return q; }                 // _rt_u64_div
 		case 0x020B5C34LL: { int64_t q, r; udiv64(a0, a1, q, r); return a1 != 0 ? r : a0; }   // _rt_u64_mod
+		case 0x020B1A2CLL:                   // DSCoreBase._card_set_task: the CARD worker's job runs right here
+			if (g_card.on) {
+				const int64_t CC = 0x020E5240LL, B = 0x02000000LL;
+				wr32(c, CC + 0xD4 - B, CC + 0x40);
+				wr32(c, CC + 0x3C - B, a0);
+				wr32(c, CC + 0xE0 - B, rd_u32(c, CC + 0xE0 - B) | 8);
+				icall(c, a0, CC, 0, 0, 0, 0, 0, 0, 0);
+				return 0;
+			}
+			break;
 		case 0x020B5C80LL: return a1 == 0 ? a0 : div(a0, a1);                                   // _rt_s64_div
 		case 0x020B5C70LL: return a1 == 0 ? a0 : sub(a0, mul(div(a0, a1), a1));                // _rt_s64_mod
 	}
@@ -391,13 +545,87 @@ int64_t icall(Ctx &c, int64_t addr, int64_t a0, int64_t a1, int64_t a2, int64_t 
 static inline bool ram(int64_t a) { a &= 0xFFFFFFFFLL; return a >= 0x02000000 && a < 0x02800000; }
 static inline bool vram(int64_t a) { a &= 0xFFFFFFFFLL; return a >= 0x06000000 && a < 0x07000000; }
 
+static int64_t fast_card_read(Ctx &c, int64_t sl);
+
+// DSCoreBase._pattern: n bytes repeating the low `unit` bytes of v
+static std::vector<uint8_t> pattern(int64_t v, int unit, int64_t n) {
+	std::vector<uint8_t> b((size_t)n);
+	for (int64_t i = 0; i < n; i++) b[(size_t)i] = (uint8_t)(v >> (8 * (i % unit)));
+	return b;
+}
+
+// DSCoreBase._fast_vram: the MI functions with a VRAM destination (1 done, 0 the translated code runs)
+static int fast_vram(Ctx &c, const Array &h, int64_t addr, int64_t a0, int64_t a1, int64_t a2, int64_t *out) {
+	const int64_t size = a2 & 0xFFFFFFFFLL;
+	const int64_t B = 0x2000000;
+	int64_t dest = a1;
+	std::vector<uint8_t> bytes;
+	switch (addr) {
+		case 0x020ABB30LL:
+		case 0x020ABB64LL:
+		case 0x020ABB90LL: {
+			if (size >= 0x80000000LL) { *out = a0; return 1; }
+			const int unit = addr == 0x020ABB30LL ? 2 : 4;
+			bytes = pattern(a0, unit, (size + unit - 1) / unit * unit);
+			break;
+		}
+		case 0x020ABB48LL:
+		case 0x020ABB78LL:
+		case 0x020ABBDCLL: {
+			if (size >= 0x80000000LL) { *out = a0; return 1; }
+			const int unit = addr == 0x020ABB48LL ? 2 : 4;
+			const int64_t n = (size + unit - 1) / unit * unit;
+			if (!ram(a0) || !ram(a0 + n - 1)) return 0;
+			const int64_t so = a0 - B;
+			if (so < 0 || so + n > c.msize) return 0;
+			bytes.assign(c.M + so, c.M + so + n);
+			break;
+		}
+		case 0x020ABC4CLL:
+			dest = a0;
+			if (size > 0x10000000LL) return -1;   // (absurd sizes: GDScript)
+			bytes.assign((size_t)size, (uint8_t)(a1 & 0xFF));
+			break;
+		case 0x020ABCE0LL: {
+			if (!ram(a0) || !ram(a0 + size - 1)) return 0;
+			const int64_t so = a0 - B;
+			if (so < 0 || so + size > c.msize) return 0;
+			bytes.assign(c.M + so, c.M + so + size);
+			break;
+		}
+		case 0x020ABE18LL:
+		case 0x020ABF84LL: {
+			if (!ram(a0)) return 0;
+			const Array res = addr == 0x020ABE18LL ? DSMemNative::uncompress_lz8_buf(h, a0 - B) : DSMemNative::uncompress_rl8_buf(h, a0 - B);
+			if (res.is_empty()) return 0;
+			const PackedByteArray pb = res[0];
+			if (!pb.is_empty()) vram_write_bytes(dest & 0xFFFFFFFFLL, pb.ptr(), pb.size());
+			*out = (int64_t)res[1] + B;
+			return 1;
+		}
+		default:
+			return 0;
+	}
+	if (!bytes.empty()) vram_write_bytes(dest & 0xFFFFFFFFLL, bytes.data(), (int64_t)bytes.size());
+	*out = a0;
+	return 1;
+}
+
 // DSCoreBase._fast_call's main-RAM cases (DSMemNative, the same static functions): 1 done (*out), 0 the translated
 // code runs (null), -1 not handled here (GDScript: spin wait, CARD read, path lookup, VRAM destinations)
 static int fast_native(Ctx &c, int64_t addr, int64_t a0, int64_t a1, int64_t a2, int64_t *out) {
 	if (g_mref == nullptr || g_mref->get_type() != Variant::ARRAY) return -1;
+	if (addr == 0x020B23F0LL && g_card.on && !c.io_hooked) { *out = fast_card_read(c, a0); return 1; }
+	if (addr == 0x020ADF08LL && c.fs_native) {   // FSi_FindPath (DSCoreBase._fast_call: DSFSNative.find_path)
+		const int64_t r = DSFSNative::find_path(*VariantInternal::get_array(g_mref), a0, c.sp);
+		g_fs[r >= 0 ? 0 : 1]++;
+		if (r < 0) return 0;
+		*out = r;
+		return 1;
+	}
 	if (addr == 0x020AB3DCLL || addr == 0x020B23F0LL || addr == 0x020ADF08LL) return -1;
-	if (vram(a1) || (addr == 0x020ABC4CLL && vram(a0))) return -1;
 	const Array &h = *VariantInternal::get_array(g_mref);
+	if (vram(a1) || (addr == 0x020ABC4CLL && vram(a0))) return g_hw.on && !c.io_hooked ? fast_vram(c, h, addr, a0, a1, a2, out) : -1;
 	const int64_t B = 0x2000000;
 	switch (addr) {
 		case 0x020ABB30LL:
@@ -502,6 +730,358 @@ int64_t gd_call(Ctx &c, int i, int64_t a0, int64_t a1, int64_t a2, int64_t a3, i
 int64_t untranslated(Ctx &c, int i) {
 	ERR_PRINT(vformat("DSGameCpp: %s has no C++ body", FUNC_NAME[i]));
 	return 0;
+}
+
+// DSHardware.bus_read / bus_write (generic ARM9 bus: DMA, run-time dispatched loads / stores outside main RAM)
+int64_t bus_read(Ctx &c, int64_t addr, int64_t size) {
+	addr &= 0xFFFFFFFFLL;
+	switch (addr >> 24) {
+		case 0x02: {
+			const int64_t o = addr - 0x02000000;
+			if (o < SIZE && o + (size == 1 ? 1 : (size == 2 ? 2 : 4)) <= c.msize) return dec_n(c.M + o, size);
+			return 0;
+		}
+		case 0x04: return io_read(c, addr, size);
+		case 0x05:
+		case 0x07: {
+			int64_t bs;
+			const uint8_t *b = g_hw.buf((addr >> 24) == 0x05 ? 9 : 10, bs);
+			const int64_t o = addr & 0x7FF;
+			if (o + (size == 1 ? 1 : (size == 2 ? 2 : 4)) > bs) return 0;
+			return dec_n(b + o, size);
+		}
+		case 0x06: return vram_read(addr, size);
+	}
+	return 0;
+}
+
+void bus_write(Ctx &c, int64_t addr, int64_t size, int64_t v) {
+	addr &= 0xFFFFFFFFLL;
+	switch (addr >> 24) {
+		case 0x02: {
+			const int64_t o = addr - 0x02000000;
+			const int64_t n = size == 1 ? 1 : (size == 2 ? 2 : 4);
+			if (o < SIZE && o + n <= c.msize) { const uint32_t x = (uint32_t)v; memcpy(c.M + o, &x, (size_t)n); }
+			return;
+		}
+		case 0x04: io_write(c, addr, size, v); return;
+		case 0x05:
+		case 0x07: {
+			if (size == 1) return;
+			int64_t bs;
+			uint8_t *b = g_hw.buf((addr >> 24) == 0x05 ? 9 : 10, bs);
+			const int64_t o = addr & 0x7FF;
+			const int64_t n = size == 2 ? 2 : 4;
+			if (o + n <= bs) { const uint32_t x = (uint32_t)v; memcpy(b + o, &x, (size_t)n); }
+			return;
+		}
+		case 0x06: vram_write(addr, size, v); return;
+	}
+}
+
+// DSHardware.remap_vram, the same steps and orders: the CPU page table (C++ copy + DSHardware.pages) and the texture /
+// palette / extended-palette slot lists, from VRAMCNT (GBATEK "VRAM bank allocation")
+static const int64_t BANK_SIZE[9] = { 0x20000, 0x20000, 0x20000, 0x20000, 0x10000, 0x4000, 0x4000, 0x8000, 0x4000 };
+static const int64_t LCDC_BASE[9] = { 0x6800000, 0x6820000, 0x6840000, 0x6860000, 0x6880000, 0x6890000, 0x6894000, 0x6898000, 0x68A0000 };
+
+static void remap_vram() {
+	Hw &h = g_hw;
+	static const StringName s_map_gen("map_gen"), s_pages("pages"), s_tex("tex_slots"), s_texpal("texpal_slots"),
+			s_bgext_a("bgext_a"), s_objext_a("objext_a"), s_bgext_b("bgext_b"), s_objext_b("objext_b"), s_dirty("dirty_vram");
+	Variant &o = *h.obj;
+	o.set(s_map_gen, (int64_t)o.get(s_map_gen) + 1);
+	for (int i = 0; i < VPAGES; i++) h.pages[i].clear();
+	std::vector<std::pair<int64_t, Array>> pl;   // DSHardware.pages in insertion order
+	auto pair = [](int64_t a, int64_t b) { Array e; e.resize(2); e[0] = a; e[1] = b; return e; };
+	auto lists = [](int n) { Array a; for (int i = 0; i < n; i++) a.append(Array()); return a; };
+	Array tex = lists(4), texpal = lists(6), bgext_a = lists(4), objext_a, bgext_b = lists(4), objext_b;
+	auto map = [&](int64_t base, int b, int64_t off, int64_t size) {   // DSHardware._map
+		for (int64_t p = 0; p < size; p += VPAGE) {
+			const int64_t key = base + p;
+			size_t j = 0;
+			while (j < pl.size() && pl[j].first != key) j++;
+			if (j == pl.size()) pl.push_back({ key, Array() });
+			pl[j].second.append(pair(b, off + p));
+			const int64_t pi = (key - 0x6000000) / VPAGE;
+			if (pi >= 0 && pi < VPAGES) h.pages[pi].push_back({ b, off + p });
+		}
+	};
+	auto add = [&](Array &slots, int idx, int b, int64_t off) { ((Array)slots[idx]).append(pair(b, off)); };
+	int64_t cs;
+	const uint8_t *cnts = h.buf(12, cs);
+	for (int i = 0; i < 9 && i < cs; i++) {
+		const int cnt = cnts[i];
+		const int64_t size = BANK_SIZE[i];
+		if ((cnt & 0x80) == 0) continue;
+		const int mst = cnt & 7, ofs = (cnt >> 3) & 3;
+		switch (i) {
+			case 0: case 1: case 2: case 3:
+				switch (mst) {
+					case 0: map(LCDC_BASE[i], i, 0, size); break;
+					case 1: map(0x6000000 + 0x20000LL * ofs, i, 0, size); break;
+					case 2: if (i < 2) map(0x6400000 + 0x20000LL * (ofs & 1), i, 0, size); break;
+					case 3: add(tex, ofs, i, 0); break;
+					case 4:
+						if (i == 2) map(0x6200000, i, 0, size);
+						else if (i == 3) map(0x6600000, i, 0, size);
+						break;
+				}
+				break;
+			case 4:
+				switch (mst) {
+					case 0: map(LCDC_BASE[i], i, 0, size); break;
+					case 1: map(0x6000000, i, 0, size); break;
+					case 2: map(0x6400000, i, 0, size); break;
+					case 3: for (int k = 0; k < 4; k++) add(texpal, k, i, k * 0x4000LL); break;
+					case 4: for (int k = 0; k < 4; k++) add(bgext_a, k, i, k * 0x2000LL); break;
+				}
+				break;
+			case 5: case 6: {
+				const int64_t o2 = (ofs & 1) * 0x4000LL + (ofs >> 1) * 0x10000LL;
+				switch (mst) {
+					case 0: map(LCDC_BASE[i], i, 0, size); break;
+					case 1: map(0x6000000 + o2, i, 0, size); break;
+					case 2: map(0x6400000 + o2, i, 0, size); break;
+					case 3: add(texpal, (ofs & 1) + (ofs >> 1) * 4, i, 0); break;
+					case 4:
+						add(bgext_a, (ofs & 1) * 2, i, 0);
+						add(bgext_a, (ofs & 1) * 2 + 1, i, 0x2000);
+						break;
+					case 5: objext_a.append(pair(i, 0)); break;
+				}
+				break;
+			}
+			case 7:
+				if (mst == 0) map(LCDC_BASE[i], i, 0, size);
+				else if (mst == 1) map(0x6200000, i, 0, size);
+				else if (mst == 2) for (int k = 0; k < 4; k++) add(bgext_b, k, i, k * 0x2000LL);
+				break;
+			case 8:
+				switch (mst) {
+					case 0: map(LCDC_BASE[i], i, 0, size); break;
+					case 1: map(0x6208000, i, 0, size); break;
+					case 2: map(0x6600000, i, 0, size); break;
+					case 3: objext_b.append(pair(i, 0)); break;
+				}
+				break;
+		}
+	}
+	Dictionary pages;
+	for (auto &e : pl) pages[e.first] = e.second;
+	o.set(s_pages, pages);
+	o.set(s_tex, tex);
+	o.set(s_texpal, texpal);
+	o.set(s_bgext_a, bgext_a);
+	o.set(s_objext_a, objext_a);
+	o.set(s_bgext_b, bgext_b);
+	o.set(s_objext_b, objext_b);
+	o.set(s_dirty, true);
+}
+
+// DSCoreBase.io_write's VRAMCNT case: per byte written, DSHardware.set_vramcnt (a remap when the value changes)
+static void vramcnt_write(Ctx &c, int64_t o, int64_t size) {
+	int64_t cs;
+	uint8_t *cnts = g_hw.buf(12, cs);
+	for (int64_t k = 0; k < size; k++) {
+		const int64_t r = o + k - 0x240;   // DSHardware.vramcnt_index
+		const int i = (r >= 0 && r <= 6) ? (int)r : ((r == 8 || r == 9) ? (int)r - 1 : -1);
+		if (i < 0 || i >= cs) continue;
+		const uint8_t v = c.IO[o + k];
+		if (cnts[i] != v) {
+			cnts[i] = v;
+			remap_vram();
+			cnts = g_hw.buf(12, cs);
+		}
+	}
+}
+
+// DSHardware._dma_run_inner for the transfers that do not touch I/O (display list -> GXFIFO, main RAM -> main RAM /
+// VRAM, palette / OAM / VRAM loops); false (nothing done) for the rest: GDScript runs those (card data, I/O loops)
+static bool dma_run(Ctx &c, int ch) {
+	const int base = 0xB0 + 12 * ch;
+	const int64_t src = io32(c, base) & 0x0FFFFFFE;
+	const int64_t dst = io32(c, base + 4) & 0x0FFFFFFE;
+	const int64_t cnt = io32(c, base + 8);
+	int64_t n = cnt & 0x1FFFFF;
+	if (n == 0) n = 0x200000;
+	const int64_t w = (cnt & (1LL << 26)) != 0 ? 4 : 2;
+	const int64_t sctl = (cnt >> 23) & 3, dctl = (cnt >> 21) & 3;
+	const int64_t sstep = sctl == 0 ? w : (sctl == 1 ? -w : 0);
+	const int64_t dstep = (dctl == 0 || dctl == 3) ? w : (dctl == 1 ? -w : 0);
+	const int64_t bytes = n * w;
+	if (w == 4 && sstep == 4 && dstep == 0 && (src >> 24) == 0x02 && dst >= 0x4000400 && dst < 0x4000440) {
+		const int64_t so = src - 0x02000000;
+		if (so + n * 4 > c.msize || c.gx == nullptr) return false;
+		PackedInt32Array wds;
+		wds.resize(n);
+		memcpy(wds.ptrw(), c.M + so, (size_t)(n * 4));
+		Array e;
+		e.resize(4);
+		e[0] = (int64_t)-1;
+		e[1] = src;
+		e[2] = n;
+		e[3] = wds;
+		c.gx->append(e);
+	} else if (sstep == w && dstep == w && (src >> 24) == 0x02 && (dst >> 24) == 0x02) {
+		if (!DSMemNative::copy8(*VariantInternal::get_array(g_mref), src - 0x02000000, dst - 0x02000000, bytes)) return false;
+	} else if (sstep == w && dstep == w && (src >> 24) == 0x02 && (dst >> 24) == 0x06) {
+		const int64_t so = src - 0x02000000;
+		if (so + bytes > c.msize) return false;
+		vram_write_bytes(dst, c.M + so, bytes);
+	} else {
+		auto okr = [](int64_t a) { const int64_t r = (a & 0xFFFFFFFFLL) >> 24; return r == 0x02 || r == 0x05 || r == 0x06 || r == 0x07; };
+		const int64_t s_end = src + sstep * (n - 1), d_end = dst + dstep * (n - 1);
+		// fixed I/O sources without read side effects in C++: the card data port (card DMA), the DMA fill registers
+		const bool io_src = sstep == 0 && ((g_card.on && src == 0x04100010LL) || (src >= 0x040000E0LL && src + w <= 0x040000F0LL));
+		// I/O destinations: io_write (in C++, or GDScript where C++ does not handle the register)
+		const bool io_dst = (dst >> 24) == 0x04 && (d_end >> 24) == 0x04 && std::max(dst, d_end) < 0x04001100LL;
+		if (!(io_src || (okr(src) && okr(s_end) && (src >> 24) == (s_end >> 24))) ||
+				!(io_dst || (okr(dst) && okr(d_end) && (dst >> 24) == (d_end >> 24))))
+			return false;
+		int64_t s = src, d = dst;
+		g_card.dma_depth++;
+		for (int64_t k = 0; k < n; k++) {
+			bus_write(c, d, w, bus_read(c, s, w));
+			s += sstep;
+			d += dstep;
+		}
+		g_card.dma_depth--;
+	}
+	if (sctl != 2) io32w(c, base, (uint32_t)(src + sstep * n));
+	if (dctl != 2 && dctl != 3) io32w(c, base + 4, (uint32_t)(dst + dstep * n));
+	const int64_t timing = (cnt >> 27) & 7;
+	if ((cnt & (1LL << 25)) == 0 || timing == 0 || timing == 7) io32w(c, base + 8, (uint32_t)(cnt & 0x7FFFFFFF));
+	if ((cnt & (1LL << 30)) != 0) raise_irq(c, 8 + ch);
+	return true;
+}
+
+// DSHardware._dma_run: in C++ when it can, else GDScript
+static void dma_any(Ctx &c, int ch) {
+	if (!c.io_hooked && dma_run(c, ch)) return;
+	const int64_t sp = c.sp;
+	c.calls_gd++;
+	CbTime ct((6LL << 28) | ch);
+	c.core->call(g_sn->dma, sp, ch);
+	c.sp = sp;
+}
+
+// DSHardware.dma_control_written: immediate (and geometry-FIFO) transfers run now
+void dma_control(Ctx &c, int ch) {
+	const int64_t cnt = io32(c, 0xB0 + 12 * ch + 8);
+	if ((cnt & 0x80000000LL) == 0) return;
+	const int64_t timing = (cnt >> 27) & 7;
+	if (timing != 0 && timing != 7) return;
+	dma_any(c, ch);
+}
+
+// ---- the game card (DSHardware.card_start / card_take_all / card_read_word, the same steps)
+static const int64_t CHIP_ID = 0x00003FC2;
+
+void card_start(Ctx &c) {
+	const int64_t ctrl = io32(c, 0x1A4);
+	const int64_t bs = (ctrl >> 24) & 7;
+	const int64_t length = bs == 0 ? 0 : (bs == 7 ? 4 : (0x100LL << bs));
+	const uint8_t *cmd = c.IO + 0x1A8;
+	g_card.buf.assign((size_t)length, 0);
+	if (cmd[0] == 0xB7) {
+		int64_t a = ((int64_t)cmd[1] << 24) | ((int64_t)cmd[2] << 16) | ((int64_t)cmd[3] << 8) | cmd[4];
+		if (a < 0x8000) a = 0x8000 + (a & 0x1FF);   // secure area reads are redirected on retail hardware
+		const PackedByteArray *rom = VariantInternal::get_byte_array(g_card.rom);
+		const int64_t rs = rom->size();
+		const int64_t have = a < rs ? std::min<int64_t>(length, rs - a) : 0;
+		if (have > 0) memcpy(g_card.buf.data(), rom->ptr() + a, (size_t)have);
+		for (int64_t k = std::max<int64_t>(have, 0); k < length; k++) g_card.buf[(size_t)k] = 0xFF;
+	} else if (cmd[0] == 0xB8 || cmd[0] == 0x90) {
+		for (int64_t k = 0; k < length; k++) g_card.buf[(size_t)k] = (uint8_t)(CHIP_ID >> (8 * (k & 3)));
+	} else {
+		std::fill(g_card.buf.begin(), g_card.buf.end(), 0xFF);
+	}
+	g_card.pos = 0;
+	if (length == 0) {
+		io32w(c, 0x1A4, (uint32_t)(ctrl & ~0x80800000LL));
+		return;
+	}
+	io32w(c, 0x1A4, (uint32_t)((ctrl | 0x00800000LL) | 0x80000000LL));
+	for (int ch = 0; ch < 4; ch++) {   // DMA channels armed with start timing "DS cartridge slot" (5)
+		int guard = 0;
+		while (g_card.pos < (int64_t)g_card.buf.size() && guard < 0x10000) {
+			const int64_t cnt = io32(c, 0xB0 + 12 * ch + 8);
+			if ((cnt & 0x80000000LL) == 0 || ((cnt >> 27) & 7) != 5) break;
+			dma_any(c, ch);
+			guard++;
+		}
+	}
+}
+
+static void card_done(Ctx &c, bool in_dma) {   // the transfer's last word was taken
+	io32w(c, 0x1A4, (uint32_t)(io32(c, 0x1A4) & ~0x80800000LL));
+	if ((io16(c, 0x1A0) & 0x4000) != 0) {   // transfer-ready IRQ
+		if (in_dma) c.cpu[5] = 1;            // card_irq_pending: raised at the next scanline
+		else raise_irq(c, 19);
+	}
+}
+
+int64_t card_read_word(Ctx &c, bool in_dma) {
+	if (g_card.pos + 4 > (int64_t)g_card.buf.size()) return 0xFFFFFFFFLL;
+	uint32_t v;
+	memcpy(&v, g_card.buf.data() + g_card.pos, 4);
+	g_card.pos += 4;
+	if (g_card.pos >= (int64_t)g_card.buf.size()) card_done(c, in_dma);
+	return v;
+}
+
+// card_take_all: the remaining whole words of the transfer (count returned; the data at g_card.buf[start..])
+int64_t card_take_all(Ctx &c, int64_t &start, bool in_dma) {
+	start = g_card.pos;
+	if (g_card.pos >= (int64_t)g_card.buf.size()) return 0;
+	const int64_t n = ((int64_t)g_card.buf.size() - g_card.pos) / 4 * 4;
+	g_card.pos += n;
+	if (g_card.pos >= (int64_t)g_card.buf.size()) card_done(c, in_dma);
+	return n;
+}
+
+// DSCoreBase._fast_card_read (0x020B23F0, the CARD ROM read loop), the same steps
+static int64_t fast_card_read(Ctx &c, int64_t sl) {
+	const int64_t SB = 0x020E5240LL, B = 0x02000000LL;
+	auto r32 = [&](int64_t a) { return rd_u32(c, a - B); };
+	auto w32 = [&](int64_t a, int64_t v) { wr32(c, a - B, v); };
+	while (true) {
+		const int64_t r0 = r32(SB + 0x18);
+		const int64_t r1 = r0 & 0xFFFFFE00LL;
+		int64_t r8;
+		if (r1 == r0 && (r32(SB + 0x1C) & 3) == 0 && r32(SB + 0x20) >= 0x200) {
+			r8 = r32(SB + 0x1C);
+		} else {
+			r8 = (sl + 0x20) & 0xFFFFFFFFLL;
+			w32(sl + 8, r1);
+		}
+		icall(c, 0x020B277CLL, (r1 >> 8) | 0xB7000000LL, (r1 << 24) & 0xFFFFFFFFLL, 0, 0, 0, 0, 0, 0);
+		io_write(c, 0x040001A4LL, 4, r32(sl + 4));
+		int64_t at;
+		const int64_t got = card_take_all(c, at, false);
+		const int64_t n = std::min<int64_t>(got / 4, 0x200) * 4;
+		if (n > 0) {
+			const uint8_t *d = g_card.buf.data() + at;
+			if (ram(r8) && ram(r8 + n - 1) && in(c, r8 - B, n)) {
+				memcpy(c.M + (r8 - B), d, (size_t)n);
+			} else {
+				for (int64_t k = 0; k < n; k += 4) {
+					uint32_t x;
+					memcpy(&x, d + k, 4);
+					w32(r8 + k, x);
+				}
+			}
+		}
+		if (r8 == r32(SB + 0x1C)) {
+			w32(SB + 0x18, r32(SB + 0x18) + 0x200);
+			w32(SB + 0x1C, r32(SB + 0x1C) + 0x200);
+			const int64_t left = (r32(SB + 0x20) - 0x200) & 0xFFFFFFFFLL;
+			w32(SB + 0x20, left);
+			if (left != 0) continue;
+			return 0;
+		}
+		if (icall(c, 0x020B281CLL, sl, 0, 0, 0, 0, 0, 0, 0) == 0) return 0;
+	}
 }
 
 // DSMachine._irq_exit (DSCoreBase.on_irq_exit): only when it would reschedule does GDScript run it
@@ -730,7 +1310,7 @@ static int line_step(Ctx &c) {
 void DSGameCpp::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("start", "core", "mref", "hooks", "hle", "fast_on"), &DSGameCpp::start);
 	ClassDB::bind_method(D_METHOD("set_watch", "on"), &DSGameCpp::set_watch);
-	ClassDB::bind_method(D_METHOD("set_native_paths", "display_list", "mem"), &DSGameCpp::set_native_paths);
+	ClassDB::bind_method(D_METHOD("set_native_paths", "display_list", "mem", "fs"), &DSGameCpp::set_native_paths);
 	ClassDB::bind_method(D_METHOD("share", "io", "cpu", "gx", "io_hooked"), &DSGameCpp::share);
 	ClassDB::bind_method(D_METHOD("body", "idx", "sp", "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11"), &DSGameCpp::body);
 	ClassDB::bind_method(D_METHOD("icall", "addr", "sp", "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7"), &DSGameCpp::icall);
@@ -749,6 +1329,13 @@ void DSGameCpp::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("run_halt", "sp", "n", "lines", "resumed"), &DSGameCpp::run_halt);
 	ClassDB::bind_method(D_METHOD("run_spin", "sp", "cycles", "resumed"), &DSGameCpp::run_spin);
 	ClassDB::bind_method(D_METHOD("line_regs", "e"), &DSGameCpp::line_regs);
+	ClassDB::bind_method(D_METHOD("hw_share", "hw", "bank", "pal", "oam", "gen", "vramcnt"), &DSGameCpp::hw_share);
+	ClassDB::bind_method(D_METHOD("hw_pages", "flat"), &DSGameCpp::hw_pages);
+	ClassDB::bind_method(D_METHOD("card_attach", "rom"), &DSGameCpp::card_attach);
+	ClassDB::bind_method(D_METHOD("fs_counts"), &DSGameCpp::fs_counts);
+	ClassDB::bind_method(D_METHOD("card_start_gd", "sp"), &DSGameCpp::card_start_gd);
+	ClassDB::bind_method(D_METHOD("card_word", "sp", "in_dma"), &DSGameCpp::card_word);
+	ClassDB::bind_method(D_METHOD("card_take", "sp", "in_dma"), &DSGameCpp::card_take);
 }
 
 // core = the DSGame object; mref = [M]; hooks = function indices overridden in GDScript; hle = DSCoreBase.hle keys
@@ -787,9 +1374,12 @@ void DSGameCpp::set_watch(bool on) { g_ctx.watch_on = on; }
 
 // part 46: C++ versions of GDScript fast paths: the display-list DMA (DSGameFast.f_01ff8308, `fastdma`) and the
 // main-RAM MI functions of DSCoreBase._fast_call (DSMemNative)
-void DSGameCpp::set_native_paths(bool display_list, bool mem) {
+PackedInt64Array DSGameCpp::fs_counts() { return PackedInt64Array({ g_fs[0], g_fs[1] }); }
+
+void DSGameCpp::set_native_paths(bool display_list, bool mem, bool fs) {
 	g_ctx.dl_native = display_list;
 	g_ctx.mem_native = mem;
+	g_ctx.fs_native = fs;
 }
 
 // I/O registers, CPSR/in-IRQ array and the 3D command log of DSCoreBase, shared in place (see DSMemNative arr())
@@ -877,7 +1467,7 @@ String DSGameCpp::stats(bool on) {
 		}
 		std::sort(tv.begin(), tv.end(), [](auto &a, auto &b) { return a.first > b.first; });
 		s += vformat(" | GDScript time (us per 600 frames, exclusive), total %d:", per_us > 0 ? (int64_t)(tot / per_us) : -1);
-		static const char *kinds[6] = { "f", "rd", "wr", "hle", "fast", "irqexit" };
+		static const char *kinds[7] = { "f", "rd", "wr", "hle", "fast", "irqexit", "dma" };
 		for (size_t i = 0; i < tv.size() && i < 24; i++) {
 			const int64_t key = tv[i].second;
 			const int kind = (int)(key >> 28);
@@ -1054,4 +1644,86 @@ PackedInt64Array DSGameCpp::lines_prof_take() {
 	a.push_back(g_ln.t_irq);
 	g_ln.t_lines = g_ln.t_tmr = g_ln.t_cap = g_ln.t_irq = 0;
 	return a;
+}
+
+
+// part 46 (phase 2.1a): DSHardware's buffers (shared in place) and its VRAM page table
+void DSGameCpp::hw_share(const Variant &hw, const Array &bank, const Variant &pal, const Variant &oam, const Variant &gen, const Variant &vramcnt) {
+	Hw &h = g_hw;
+	h.on = false;
+	if (bank.size() != 9 || pal.get_type() != Variant::PACKED_BYTE_ARRAY || oam.get_type() != Variant::PACKED_BYTE_ARRAY ||
+			gen.get_type() != Variant::PACKED_INT64_ARRAY || vramcnt.get_type() != Variant::PACKED_BYTE_ARRAY)
+		return;
+	if (h.hold == nullptr) h.hold = new Variant();
+	Array keep;
+	keep.append(bank);
+	keep.append(pal);
+	keep.append(oam);
+	keep.append(gen);
+	keep.append(vramcnt);
+	*h.hold = keep;
+	Array &k = *VariantInternal::get_array(h.hold);
+	Array &bk = *VariantInternal::get_array(&k[0]);
+	for (int i = 0; i < 9; i++) {
+		Variant &bv = bk[i];
+		if (bv.get_type() != Variant::PACKED_BYTE_ARRAY) return;
+		h.slot[i] = &bv;
+	}
+	h.slot[9] = &k[1];
+	h.slot[10] = &k[2];
+	h.slot[11] = &k[3];
+	h.slot[12] = &k[4];
+	if (h.obj == nullptr) h.obj = new Variant();
+	*h.obj = hw;
+	h.on = true;
+}
+
+// flat [page key, bank, offset, ...] in DSHardware.pages order
+void DSGameCpp::hw_pages(const PackedInt64Array &flat) {
+	for (int i = 0; i < VPAGES; i++) g_hw.pages[i].clear();
+	for (int64_t i = 0; i + 2 < flat.size(); i += 3) {
+		const int64_t p = (flat[i] - 0x6000000) / VPAGE;
+		if (p >= 0 && p < VPAGES && flat[i + 1] >= 0 && flat[i + 1] < 9) g_hw.pages[p].push_back({ (int)flat[i + 1], flat[i + 2] });
+	}
+}
+
+
+// part 46 (phase 2.1b): the card state lives here while attached (DSHardware's card functions call these)
+void DSGameCpp::card_attach(const Variant &rom) {
+	g_card.on = false;
+	if (rom.get_type() != Variant::PACKED_BYTE_ARRAY) return;
+	if (g_card.rom == nullptr) g_card.rom = new Variant();
+	*g_card.rom = rom;
+	g_card.buf.clear();
+	g_card.pos = 0;
+	g_card.dma_depth = 0;
+	g_card.on = true;
+}
+
+void DSGameCpp::card_start_gd(int64_t sp) {
+	NativeTime nt_;
+	dsg::Ctx &c = g_ctx;
+	c.sp = sp;
+	dsg::rt::card_start(c);
+}
+
+int64_t DSGameCpp::card_word(int64_t sp, bool in_dma) {
+	NativeTime nt_;
+	dsg::Ctx &c = g_ctx;
+	c.sp = sp;
+	return dsg::rt::card_read_word(c, in_dma || g_card.dma_depth > 0);
+}
+
+PackedByteArray DSGameCpp::card_take(int64_t sp, bool in_dma) {
+	NativeTime nt_;
+	dsg::Ctx &c = g_ctx;
+	c.sp = sp;
+	int64_t at;
+	const int64_t n = dsg::rt::card_take_all(c, at, in_dma || g_card.dma_depth > 0);
+	PackedByteArray out;
+	if (n > 0) {
+		out.resize(n);
+		memcpy(out.ptrw(), g_card.buf.data() + at, (size_t)n);
+	}
+	return out;
 }
