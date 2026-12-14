@@ -369,13 +369,16 @@ Results (editor build, headless, mean of 2-3 runs; E = four E-cores):
 | game-thread time in a fight, E (audit target <= 1.33 = 2 ms Deck) | ~9.3 | 0.83-0.86 |
 | slowest fight frame, E (target <= 16 ms) | 35.8 (P) | <= 11 |
 | scene-change frames, E (target <= 50 ms) | 105-112 (audit) | 12-14 (one 20-30 ms frame in some runs) |
-| start-up / peak memory (target <= 2 s / 500 MB) | 8.9 s / 1,962 MB | 1.84 s / 269 MB (shells) |
+| start-up / peak memory (target <= 2 s / 500 MB) | 8.9 s / 1,962 MB | 1.84 s / 269 MB (shells); exported exe 0.92 s / 203 MB |
+| windowed real time, exported exe, E-cores, V-Sync on, 144 Hz (`ssw2.py realtime --exe --mask F0000`, 2 runs) | game thread 8.29 ms (audit, fight) | shown fps 59.9-60.0 every 5 s window; game speed 59.832 / 59.824 mean (windows 59.73-60.08 = +-1 frame per window); worst frame interval 27.8 / 31.0 ms (the 60-on-144 Hz cadence, R-06); game thread 2.0 ms mean (E-cores at real-time load clock lower than headless), slowest 15-16 ms at a scene change, <= 6 ms in the fight |
 Exactness: hashcheck 2,125/2,125 (also `--shell` and `cpp=0`), offcheck PASS after every step; difflong (C++ vs
 GDScript, 50,000 frames per scenario: fight, allstar, bossrush, endless): 100/100 state hashes identical each, PASS.
 Phase 1 gap "fresh Ghidra regeneration differs" CLOSED: the pipeline now reproduces the shipped translation from an
 empty work dir, ARM9 and ARM7 (veneer thunks, icall overrides on a fresh dir, overrides re-applied after
 auto-analysis, ARM7 start list; decomp/notes/transpiler.md "Reproducible from a fresh Ghidra project"); the
 regenerated files were adopted (ARM7: 5 Thumb BIOS wrappers + 0x027E3674's frame now right, both never executed).
+Real-time note: the editor build showed one 316 ms and some 48-58 ms frame intervals in menus with the game and main
+threads at <= 16 ms (time outside the port: engine / OS); the exported exe did not show them in two runs.
 Open (audit items not done): Linux .so rebuild (needs Linux / WSL; WSL is not installed); translator unit tests
 (audit 6.3: C-01..C-07 are latent, not seen live); B-02 shutdown path, B-04 LAN input map growth, B-05 self-test, R-02..R-06 renderer items, P-05
 (moot: the C++ build runs 0x020ABFF0 compiled), P-13; real-time windowed checks on the E-cores (game speed / shown fps)

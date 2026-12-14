@@ -498,6 +498,10 @@ Speed (never from one run; repeats within ~3 % headless):
   game thread in a fight 0.83-0.86 ms E (~1.3 ms Deck guess); slowest fight frame <= 11 ms E; scene changes 12-14 ms E
   (frames 216 / 2721; some runs show one 20-30 ms frame elsewhere from OS scheduling on four cores).
   Start-up with the export shells 1.84 s, peak working set 269 MB (was 8.9 s / 1,962 MB).
+- Real time (audit section 9): `ssw2.py realtime NAME --exe --mask F0000` (windowed, V-Sync on, default settings,
+  perflog; keep the window visible): part 46 exported exe 2 runs: shown fps >= 59.9 in every 5 s window, mean game
+  speed 59.83, worst frame interval <= 31 ms (60-on-144 Hz cadence), game thread 2.0 ms mean on E-cores. A 5 s window
+  can read +-0.2 frames/s from one frame more or less in it: judge the mean, not one window.
 - Where the time goes: `perf cppstats` (callbacks into GDScript with exclusive CPU time; `cppstats_at=F` for one frame),
   `perf slowms=8` (every slow frame), `sample=FILE sample_from=F sample_to=T sample_us=50` with the `PROF=1` DLL
   (`GodotGame/new-game-project/native`: `PROF=1 OUT=<dir> bash build.sh`, copy the DLL into `bin/` only while no game
