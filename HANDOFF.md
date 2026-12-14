@@ -500,5 +500,11 @@ folder of anything not needed.
   `native/build-windows-prof`, `decomp/extract`, `reference/`.
 Checks: HASHCHECK PASS (12 scenarios, 4,155, with the rebuilt DLL), offcheck PASS, export OK (`finished/` DLL = `bin/`,
 `scripts/gen` unchanged).
+- **GitHub release v2.0** (tag v2.0 on 9cfafa8, "Latest"; user: "label it v2.0", no ROM): the part-49 build, zip + the
+  same 7 files loose as for v1.1 (exe, DLL, README, BUGFIXES, BOSS_CHARACTERS, LICENSE, THIRD_PARTY_NOTICES; never the
+  ROM / .sav / .cfg of finished/), text = docs/RELEASE_NOTES.md ("What's new in v2.0" = parts 46-48). V: 400 random
+  256-byte ROM chunks + the header and 289 chunks of the extracted ARM9 / ARM7 / files: none in the exe or the DLL;
+  no user name / path in any file; the exe boots as C++ (temporary save / settings); all 8 assets downloaded again =
+  the tested files. The user reports 60 fps on the Steam Deck with this build.
 Next: unchanged from part 48 (user test of the new build). The Linux game library (.so) is still the part-45 one; it
 only matters for a native Linux build.
