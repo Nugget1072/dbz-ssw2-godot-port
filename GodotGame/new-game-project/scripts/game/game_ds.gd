@@ -98,7 +98,12 @@ func _ready() -> void:
 					print("IOHOOK f%d %08x <- %x (%d) " % [frames, a, v, sz], get_stack().slice(1, 11).map(func(d): return "%s:%d" % [d["function"], d["line"]]))
 	core.arm7.log_snd = Game.args.has("sndlog")
 	machine.boot(rom)
-	core.cpp_start()                                   # part 46: the C++ build of the translated game (cpp=0: GDScript)
+	if not core.cpp_start() and core.has_method("_shell"):   # part 46: the C++ build of the translated game (cpp=0: GDScript)
+		machine.stop()                                 # an exported build carries no GDScript bodies: it needs the DLL
+		_rom_missing("The game's native library is missing or could not be loaded.\n\nKeep\n%s\nnext to the game "
+			% ("libdsnative.windows.x86_64.dll" if OS.get_name() == "Windows" else "libdsnative.linux.x86_64.so")
+			+ "(copy the whole folder), then start the game again.")
+		return
 	machine.native_os()
 	if Game.args.has("capinterp"):
 		display.smooth = true
@@ -107,7 +112,10 @@ func _ready() -> void:
 		qol = QoLController.new()
 		add_child(qol)
 		qol.setup(self, machine, rom)
-	for e in Game.flag("inputs").split(",", false):
+	var inputs := Game.flag("inputs")
+	if Game.args.has("inputs_file"):   # tests: inputs_file=PATH, the same entries (too long for a command line)
+		inputs += "," + FileAccess.get_file_as_string(Game.flag("inputs_file")).strip_edges().replace("\n", ",")
+	for e in inputs.split(",", false):
 		var p := e.split(":")
 		_script_keys.append([int(p[0]), p[1].split("+"), int(p[2]) if p.size() > 2 else 4])
 	if DSPerfLog.wanted():   # part 26: `perflog` / DBZ_PERFLOG=1 -> frame-time lines in perflog.txt next to the game
@@ -122,11 +130,13 @@ func _ready() -> void:
 
 
 ## No usable ROM: say on screen where to put it (the port contains no game data of its own).
-func _rom_missing() -> void:
+func _rom_missing(other := "") -> void:
 	machine = null
 	var msg := "DRAGON BALL Z\nSUPERSONIC WARRIORS 2\n\nGame ROM not found.\n\nPut your own dump of the European cartridge " \
 		+ "(any file name, e.g. game.nds) in the game's folder:\n\n%s\n\nthen start the game again." % Assets.rom_folder
-	if not Assets.rom_rejected.is_empty():
+	if not other.is_empty():   # (part 46: the same screen for a missing native library)
+		msg = "DRAGON BALL Z\nSUPERSONIC WARRIORS 2\n\n" + other
+	elif not Assets.rom_rejected.is_empty():
 		msg += "\n\nNot usable:\n" + "\n".join(Assets.rom_rejected)
 	printerr(msg)
 	var bg := ColorRect.new()

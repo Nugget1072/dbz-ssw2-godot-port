@@ -1,6 +1,6 @@
 # HANDOFF — state of the port
 
-_Last updated: 2026-10-21 (part 45 — HITBOXES setting; part 44 — release clean-up, README / release notes, showcase clips; part 43 — gamemodes BOSS RUSH and TOURNAMENT; part 42 — POWERS before CHALLENGES, slower Dragon Balls, cheats NONDIRECTIONAL, Z-VANISH, BODY CHANGE, cheat-mix bug hunt in local MP + LAN; part 41 — cheats VAMPIRE, TIME SKIP, DRAGON BALL HUNT, new cheat page POWERS, marker / bomb sizes fixed; part 40 — RANDOMIZER ultimates fixed, FLIGHTLESS jump, SMASH KNOCKBACK off camera, cheats HOT POTATO + RICOCHET KI; part 39 ULTRA INSTINCT etc.; part 38 ENDLESS; parts 36-37 were the first Claude Code
+_Last updated: 2026-12-14 (part 46 — performance audit: the game runs as C++, start-up 1.8 s; part 45 — HITBOXES setting; part 44 — release clean-up, README / release notes, showcase clips; part 43 — gamemodes BOSS RUSH and TOURNAMENT; part 42 — POWERS before CHALLENGES, slower Dragon Balls, cheats NONDIRECTIONAL, Z-VANISH, BODY CHANGE, cheat-mix bug hunt in local MP + LAN; part 41 — cheats VAMPIRE, TIME SKIP, DRAGON BALL HUNT, new cheat page POWERS, marker / bomb sizes fixed; part 40 — RANDOMIZER ultimates fixed, FLIGHTLESS jump, SMASH KNOCKBACK off camera, cheats HOT POTATO + RICOCHET KI; part 39 ULTRA INSTINCT etc.; part 38 ENDLESS; parts 36-37 were the first Claude Code
 sessions on the user's PC; part 35 was the last Cowork part: `docs/CLAUDE_CODE.md`)._ Start with `CLAUDE.md` (rules, map, commands).
 Per-part history: `docs/HISTORY.md`.
 
@@ -17,7 +17,8 @@ ALL-STAR (parts 34-35), ENDLESS (part 38), BOSS RUSH and TOURNAMENT (part 43). M
 
 ## How it works (details: decomp/notes/transpiler.md, decomp/DATA_NOTES.md via DATA_NOTES_INDEX.md)
 ARM9 program (3,316 functions incl. NitroSDK) → Ghidra decompiler output → `ghidra2gd.py` → GDScript class `DSGame`
-(`scripts/gen/ds_game.gd`), running on `DSCoreBase` (flat memory, IO, synthetic stack growing upward, fast paths) +
+(`scripts/gen/ds_game.gd`, the reference) → `gd2cpp.py` → C++ (`native/src/gen/`, part 46: what runs; GDScript with
+`cpp=0` or without the native library), running on `DSCoreBase` (flat memory, IO, synthetic stack growing upward, fast paths) +
 `DSHardware` (VRAM banks, DMA, IPC/FIFO, card, IRQs, DIV/SQRT, timers) + `DSMachine` (scanline model, DS threads as
 Godot threads with a baton). The ARM7 sound driver is translated the same way (`ds_game7.gd`) on register-level sound
 hardware (`ds_sound.gd`). Drawing: `ds_display.gd` (both 2D engines in shaders, DS blending/brightness, 6-bit colour),
@@ -49,7 +50,8 @@ functions (off = `super`), `QoLController` + `QoLMenu` etc. (`docs/QOL_ARCHITECT
 - 3D: the DS interpolates attributes per span, the GPU per triangle → a few texels differ on scaled/rotated quads;
   translucent-over-translucent blending and DS edge rules for diagonal edges (≈1–2 k px/frame in the intro's
   scaled-portrait scene).
-- Screen changes that load ~200 files hitch (90–210 ms on the cloud VM; 250-690 ms game-thread spikes in the Deck perflog).
+- Screen changes that load ~200 files hitched (90–210 ms on the cloud VM; 250-690 ms game-thread spikes in the Deck
+  perflog); part 46: 12-14 ms on the four-E-core proxy (card, FS, DMA and VRAM paths in C++), not re-measured on a Deck.
 - Smooth motion (FPS > 60) moves things between their DS positions; animation frames, fades and palette effects
   still change at the game's 60 per second, and in-between frames show the last game frame ~½–1 frame late.
 - The original's wireless VS needs a second DS: only its host screen is reachable (the port's LAN mode replaces it).
@@ -63,14 +65,16 @@ functions (off = `super`), `QoLController` + `QoLMenu` etc. (`docs/QOL_ARCHITECT
 - Seen, not fixed: a huge Z-Battle course score with many cheats (game formula; cheat scores are never ranked).
 
 ## Next steps (in order)
+0. Part 46 (performance audit) is done: user test of the new build (fights, scene changes, start-up, Steam Deck under
+   Proton with `perflog`); rebuild the Linux .so on Linux (`native/build.sh`: it is still the part-45 one, so Linux runs
+   the GDScript build). Open audit items: section "Part 46" below.
 1. User feedback on the part-32 build: PERFORMANCE MODE on the Deck (ask for `perflog.txt` from a battle); LAN on two
    real PCs / Wi-Fi / Deck (`-- lanpace pingdbg` for the pause lag). Still unconfirmed from earlier builds: weird
    effects through the presenter on their GPU, FPS at MAX, zoom in real play, a real gamepad in CONTROLS, shuffle hitch,
    auto pause, taskbar icon.
 2. QoL: single-screen layout (flag `single_screen` exists in `DSDisplay`; needs touch remapping + a toggle key).
-3. Screen-change hitches: native fast path for FS_ReadFile / decompression on the ROM archive (FSi_SendCommand
-   0x020AE998, ~7 commands per file). Other native ideas (not built): packed GX command log, scanline loop in C++.
-   Rebuilding the native library breaks running games — only when no game runs.
+3. (Part 46 did the screen-change hitches and the scanline loop in C++.) Rebuilding the native library breaks running
+   games — only when no game runs.
 4. Z-Battle course end / Maximum end / Dragon Balls screens: play through (or `poke=` the progress) and compare
    with melonDS.
 5. 3D exactness: per-span attribute interpolation (pass the polygon's vertices/planes to the shader).
@@ -338,3 +342,39 @@ hooks in QoLGame `_fx_any` / `_fx_draw`; map: QOL_ARCHITECTURE; facts: DATA_NOTE
 - **GitHub release v1.1** (tag v1.1, "Latest"): the part-45 build (zip + the same 7 files loose, text =
   docs/RELEASE_NOTES.md with "What's new"). V: downloaded again, zip = loose files = the tested finished exe; with a
   ROM copy: HITBOXES off = battle baseline 21/21, on = the editor's hitbox run 21/21 (17 pictures with boxes).
+
+## Part 46: performance audit (round-2 audit `AUDIT_REPORT.txt`, all three phases) (2026-12-13/14) — DONE
+User decisions: all phases 0-2; rule 6 widened to "game-observable exact" (CLAUDE.md rule 6); toolchain installed in
+`tools/` (WORK_OUTSIDE_FOLDER); no Steam Deck: the 4-E-core proxy (affinity F0000, x1.5 for a Deck guess).
+What changed (commits "Part 46 (phase …)"; details TESTING 37, DATA_NOTES "Part 46 findings"):
+- Phase 0: whole-machine state hash (`ramhash=`) + `ssw2.py hashcheck` (six scenarios, 2,125 checkpoints) + `bench`;
+  blocking frame hand-over with a watchdog thread (P-02, B-01, B-06); display-list fast path (P-01); scanline loop:
+  idle timers, display-register capture only after a write (P-08); R-01 map_gen only on a real mapping change; B-03
+  LZ8 fails before writing; LAN network thread sleeps with a high-resolution timer (`DSMemNative.sleep_usec`).
+- Phase 1: translator and DLL build on Windows (M-01; Thumb BIOS wrappers fixed in ghidra_DecompAll.java); `gd2cpp.py`
+  translates `ds_game.gd` and `ds_game7.gd` to C++ (3,316 + 901 functions, GDScript int semantics); DSGameNative /
+  DSGame7Native stubs; the scanline loop, timers, IRQ dispatch, ARM7 alarms / driver loop, display-list send and MI
+  fast paths in C++; DSSampler profiler; export shells (P-11).
+- Phase 2: VRAM / palette / OAM bus, VRAMCNT remap, immediate DMA, game card + CARD read loop + CARDi_SetTask, FS path
+  lookup (P-03, P-04, P-07) in C++; OS_RescheduleThread decided in C++ (only the Godot-thread hand-over stays in
+  GDScript); idle QoL overrides gated (`_hook_set`: RAINBOW KI tint f_020A71C8, CAMERA ZOOM f_02019328).
+  2.3 (sound) = the ARM7 driver as C++ (0.08 ms/frame on E-cores) + the existing native mixer: no separate sequencer.
+  2.2 threads as fibers: NOT done, on purpose: Godot's GDScript debug call stack is per OS thread and fibers would
+  switch stacks holding GDScript frames; measured gain would be < 0.1 ms/frame (15-50 us per switch, ~1.8 switches per
+  frame on E-cores, only main <-> sound-stream thread). 2.4 = the exactness definition in DATA_NOTES + rule 6.
+Results (editor build, headless, mean of 2-3 runs; E = four E-cores):
+| | before (part 45) | after |
+|---|---|---|
+| fight step, P / E (ms per game frame) | 6.15 / 11.26 | 0.57 / 1.60 |
+| game-thread time in a fight, E (audit target <= 1.33 = 2 ms Deck) | ~9.3 | 0.83-0.86 |
+| slowest fight frame, E (target <= 16 ms) | 35.8 (P) | <= 11 |
+| scene-change frames, E (target <= 50 ms) | 105-112 (audit) | 12-14 (one 20-30 ms frame in some runs) |
+| start-up / peak memory (target <= 2 s / 500 MB) | 8.9 s / 1,962 MB | 1.84 s / 269 MB (shells) |
+Exactness: hashcheck 2,125/2,125 (also `--shell`), offcheck PASS after every step; difflong (C++ vs GDScript, 50,000
+frames) — see the last line of this section.
+Open (audit items not done): Linux .so rebuild (needs Linux / WSL; WSL is not installed); translator unit tests
+(audit 6.3: C-01..C-07 are latent, not seen live); the 21-function veneer difference of a fresh Ghidra regeneration
+(phase 1.0); B-02 shutdown path, B-04 LAN input map growth, B-05 self-test, R-02..R-06 renderer items, P-05
+(0x020ABFF0 needs a translator FASTPATH), P-13; real-time windowed checks on the E-cores (game speed / shown fps)
+and a real Steam Deck run by the user.
+

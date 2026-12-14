@@ -476,3 +476,33 @@ on BATTLE_PATH and the battle code: after game changes, re-check the logs above 
 - Menu: `qol_preview.tscn` states `p45_hitboxes` / `p45_hitboxes_on` (settings 3 row 4 + its text). (The preview's
   `controls1_swap` state prints a SCRIPT ERROR in QoLMenu.finish_wait: older, unrelated to part 45.)
 - Off: `offcheck` PASS.
+## 37. Part 46 (performance audit: C++ backend, state hashes, benches)
+Exactness of a performance change = the whole machine's state is unchanged, not only the pictures:
+- `py tools\test\ssw2.py hashcheck` — six scenarios (`intro fight cheats allstar bossrush endless`, `SCENARIOS` in
+  ssw2.py: fixed inputs / flags, 2,125 checkpoints) run headless turbo with `ramhash=20`; every `STATEHASH` line
+  (RAM, I/O, VRAM, palette, OAM, ARM7 WRAM, sound registers, 3D command log + a running hash of every audio sample) must
+  equal `local/baselines/hash/<name>.txt`. `--record` writes the baselines (only on the reference code), `--only a,b`,
+  `--flags "..."` (e.g. `cpp=0`), `--shell` (with the export shells in place, below). Machine-independent.
+- `ssw2.py difflong [--frames 50000] [--every 500] [--only fight,...]` — the C++ build against the GDScript reference
+  (`cpp=0`) in two parallel instances over a long run (the scenario's inputs, then its mashing to `--frames` through
+  `inputs_file=`): `DIFFLONG: PASS` = every state hash identical (audit acceptance for phase 1: >= 50,000 frames).
+- `ssw2.py cppdiff SCENARIO [--near F] [--span N]` — after a hashcheck failure of the C++ build: the first frame where
+  C++ and GDScript differ, with `STATEPARTS` and the differing RAM ranges.
+- Off-identity (`offcheck`) stays the picture check; run both after every change.
+Speed (never from one run; repeats within ~3 % headless):
+- `ssw2.py bench NAME [--runs 2] [--mask F0000] [--exe] [--shell] [--flags "..."]` — headless uncapped run of the
+  fight path; prints menus / fight ms per game frame (main-thread step incl. hand-over waits) and the slowest frame.
+  `--mask F0000` pins the process to four E-cores of the i7-13700HX = the audit's Steam Deck stand-in (x1.5 for a Deck
+  guess). The audit's game-thread figure is the perflog's `run` (add `--flags "perflog"`, line `PERFLOG f6021 … run`).
+- Part 46 results (editor build, mean of 2-3 runs): fight 6.15 -> 0.57 ms P, 11.26 -> 1.60 ms E (step);
+  game thread in a fight 0.83-0.86 ms E (~1.3 ms Deck guess); slowest fight frame <= 11 ms E; scene changes 12-14 ms E
+  (frames 216 / 2721; some runs show one 20-30 ms frame elsewhere from OS scheduling on four cores).
+  Start-up with the export shells 1.84 s, peak working set 269 MB (was 8.9 s / 1,962 MB).
+- Where the time goes: `perf cppstats` (callbacks into GDScript with exclusive CPU time; `cppstats_at=F` for one frame),
+  `perf slowms=8` (every slow frame), `sample=FILE sample_from=F sample_to=T sample_us=50` with the `PROF=1` DLL
+  (`GodotGame/new-game-project/native`: `PROF=1 OUT=<dir> bash build.sh`, copy the DLL into `bin/` only while no game
+  runs, put the normal one back after) and `py tools\test\sampler_report.py FILE DLL --top 30`.
+Export shells: `ssw2.py export` swaps `scripts/gen/ds_game.gd` / `ds_game7.gd` for shells (`gd2cpp.py --shell`: the
+class with only the names hand-written GDScript uses) and restores the full files afterwards, also after an
+interrupted run (any ssw2.py command restores them first). `export --full` keeps the GDScript bodies (a build that
+runs without the native library). Check after an export: `git status` shows no change in `scripts/gen/`.

@@ -126,6 +126,8 @@ struct Hw {
 	std::vector<VMap> pages[VPAGES];
 	Variant *hold = nullptr;          // keeps [bank, pal, oam, bank_gen, vramcnt, DSHardware] referenced
 	Variant *obj = nullptr;           // DSHardware (remap_vram's results are set on it; a Variant: no godot-cpp wrapper)
+	std::vector<int64_t> sig;         // the mapping DSHardware holds (valid while sig_ok: GDScript remaps clear it)
+	bool sig_ok = false;
 	uint8_t *buf(int i, int64_t &size) {
 		PackedByteArray *p = VariantInternal::get_byte_array(slot[i]);
 		size = p->size();
@@ -794,7 +796,6 @@ static void remap_vram() {
 	static const StringName s_map_gen("map_gen"), s_pages("pages"), s_tex("tex_slots"), s_texpal("texpal_slots"),
 			s_bgext_a("bgext_a"), s_objext_a("objext_a"), s_bgext_b("bgext_b"), s_objext_b("objext_b"), s_dirty("dirty_vram");
 	Variant &o = *h.obj;
-	o.set(s_map_gen, (int64_t)o.get(s_map_gen) + 1);
 	for (int i = 0; i < VPAGES; i++) h.pages[i].clear();
 	std::vector<std::pair<int64_t, Array>> pl;   // DSHardware.pages in insertion order
 	auto pair = [](int64_t a, int64_t b) { Array e; e.resize(2); e[0] = a; e[1] = b; return e; };
@@ -871,6 +872,41 @@ static void remap_vram() {
 				break;
 		}
 	}
+	// part 46 (audit R-01): an unchanged mapping leaves DSHardware alone (map_gen = the renderer's cache key)
+	std::vector<int64_t> sig;
+	for (auto &e : pl) {
+		sig.push_back(e.first);
+		for (int64_t k = 0; k < e.second.size(); k++) {
+			const Array p = e.second[k];
+			sig.push_back(p[0]);
+			sig.push_back(p[1]);
+		}
+		sig.push_back(-1);
+	}
+	for (const Array *sl : { &tex, &texpal, &bgext_a, &bgext_b }) {
+		for (int64_t k = 0; k < sl->size(); k++) {
+			const Array l = (*sl)[k];
+			for (int64_t j = 0; j < l.size(); j++) {
+				const Array p = l[j];
+				sig.push_back(p[0]);
+				sig.push_back(p[1]);
+			}
+			sig.push_back(-2);
+		}
+		sig.push_back(-3);
+	}
+	for (const Array *sl : { &objext_a, &objext_b }) {
+		for (int64_t j = 0; j < sl->size(); j++) {
+			const Array p = (*sl)[j];
+			sig.push_back(p[0]);
+			sig.push_back(p[1]);
+		}
+		sig.push_back(-4);
+	}
+	if (h.sig_ok && sig == h.sig) return;
+	h.sig = sig;
+	h.sig_ok = true;
+	o.set(s_map_gen, (int64_t)o.get(s_map_gen) + 1);
 	Dictionary pages;
 	for (auto &e : pl) pages[e.first] = e.second;
 	o.set(s_pages, pages);
@@ -1726,6 +1762,7 @@ void DSGameCpp::hw_share(const Variant &hw, const Array &bank, const Variant &pa
 
 // flat [page key, bank, offset, ...] in DSHardware.pages order
 void DSGameCpp::hw_pages(const PackedInt64Array &flat) {
+	g_hw.sig_ok = false;   // DSHardware.remap_vram ran in GDScript
 	for (int i = 0; i < VPAGES; i++) g_hw.pages[i].clear();
 	for (int64_t i = 0; i + 2 < flat.size(); i += 3) {
 		const int64_t p = (flat[i] - 0x6000000) / VPAGE;

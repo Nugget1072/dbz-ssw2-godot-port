@@ -4,7 +4,7 @@ DRAGON BALL Z: SUPERSONIC WARRIORS 2 - Godot port
 HOW TO PLAY
   1. Put your own ROM of the European cartridge in this folder, next to DBZ_SSW2_Port.exe.
      Any file name works (game.nds, dbz.bin, ...); the game checks the contents, not the name.
-  2. Run DBZ_SSW2_Port.exe (keep libdsnative.windows.x86_64.dll next to it; it makes the game faster).
+  2. Run DBZ_SSW2_Port.exe (keep libdsnative.windows.x86_64.dll next to it: the game runs on it).
   The game itself contains no ROM or game assets. Copy this folder to any Windows 10/11 PC and it runs.
   Everything is unlocked. Progress is saved in DBZ_SSW2_Port.sav (delete it to reset to 100%).
 
@@ -283,7 +283,8 @@ FUN FACTS
   - Even the DS sound chip's driver (the ARM7 CPU's code) was translated, so music and effects are the real thing.
   - Every fix was checked frame-by-frame against the melonDS emulator, down to the RAM contents.
   - The 3D stages are drawn by your GPU, but with the DS's own rules (pixel snapping, polygon clipping, edges).
-  - Hot spots of the old DS code (3D geometry, sound mixing, file lookups) were rewritten in C++, with identical results.
+  - Since this version the translated game is also compiled to C++, with identical results down to the last
+    RAM byte: about ten times faster than the scripted version, starts in under 2 seconds.
   - One bug made the Story menu say "3/14" maps cleared: a function's oversized stack buffer overwrote its caller's data.
   - The wobbly "MODE SELECT" bar was a polygon-clipping detail: the DS clips a 4-sided shape as one piece, not two triangles.
   - Its last stray pixels only showed on real graphics cards: they rebuild long thin triangles from rounded corners.

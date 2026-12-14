@@ -47,6 +47,8 @@ var _inbox: Array = []                   ## events received by the thread, taken
 var loops := 0                           ## part 32 debug (lanpace): network-thread passes
 
 
+var _hires_sleep: bool = ClassDB.class_has_method("DSMemNative", "sleep_usec")   ## (an older Linux .so has no sleep_usec)
+
 func _init() -> void:
 	lag_ms = int(Game.flag("lanlag", "0"))
 	jitter_ms = int(Game.flag("lanjitter", "0"))
@@ -193,7 +195,10 @@ func _loop() -> void:
 		elif now - _idle_since > 3000:
 			_run = false
 		_mutex.unlock()
-		OS.delay_usec(1000)
+		if _hires_sleep:
+			DSMemNative.sleep_usec(1000)   # (part 46: OS.delay_usec becomes 15.6 ms when Windows coarsens its timer)
+		else:
+			OS.delay_usec(1000)
 
 
 ## quitting (QoLController._exit_tree): the peer is disconnected LATER (what was sent, e.g. a BYE, still arrives: the

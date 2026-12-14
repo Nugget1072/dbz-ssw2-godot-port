@@ -8,7 +8,7 @@ Verified against `scripts/` + `tools/` (part 32). Procedures that use them: `doc
 ## Capture, scripted input, test setup
 | Flag | Meaning |
 |---|---|
-| `capture=DIR cap_every=N cap_to=M [cap_from=A]` | frame-exact screenshots `DIR/p<frame>.png` (relative DIR = next to the exe); RTC frozen, settings.cfg ignored; the save file is loaded but (part 37) written only when `save=` is given (the frozen clock would rewrite its 16 block time stamps); `qolcfg=` never falls back to the player's user:// settings (part 37) |
+| `capture=DIR cap_every=N cap_to=M [cap_from=A]` (`cap_from` = first captured frame) | frame-exact screenshots `DIR/p<frame>.png` (relative DIR = next to the exe); RTC frozen, settings.cfg ignored; the save file is loaded but (part 37) written only when `save=` is given (the frozen clock would rewrite its 16 block time stamps); `qolcfg=` never falls back to the player's user:// settings (part 37) |
 | `cap_fast` | captures draw only the captured frames (not every emulated frame) |
 | `capinterp=A` | captures drawn as in-between frames at A (0..1) — smooth-motion checks |
 | `layersweep=F` | capture the lower screen one layer at a time at frame F |
@@ -62,6 +62,21 @@ Verified against `scripts/` + `tools/` (part 32). Procedures that use them: `doc
 | `fxdump` · `fxdbg` | picture effects (dump / debug, SHAKE lines) |
 | `shadows=1/0` · `shadowdbg` `shadowk=` `shadowc=` `shadowflip=0` | DETAILED SHADOWS; silhouette debug / squash / shear / direction |
 | `zoom=0..4` · `zoomcycle` · `zoomk=F` · `zoomdbg` · `zoomcull=0` | CAMERA ZOOM (2 = the game's own); culling fix off |
+
+## C++ backend, exactness, profiling (part 46)
+| Flag | Meaning |
+|---|---|
+| `cpp=0` | the GDScript build of the translated game (the reference; the C++ build is the default when `libdsnative` has `DSGameCpp`) |
+| `cpplines=0` · `cppos=0` · `hook_gate=0` | scanline loop / OS_RescheduleThread back in GDScript · every QoL override always called (no gating) |
+| `fast=0` · `fastdma=0` | no runtime fast-path layer (`DSGameFast`) · no display-list send fast path (f_01ff8308) |
+| `ramhash=N` · `ramhash_parts=F` | `STATEHASH f<frame> <state> <audio>` every N frames (RAM, I/O, VRAM, palette, OAM, ARM7 WRAM, sound registers, 3D command log, audio samples; `ssw2.py hashcheck`) · from frame F also each part's own hash (`STATEPARTS`) |
+| `capcheck` | verify every display-register line capture skipped by the part-46 dirty flag (off: C++ line loop) |
+| `inputs_file=PATH` | more `inputs=` entries from a file (commas or lines; `ssw2.py difflong`) |
+| `cppstats` · `cppstats_at=F` | with `perf`: C++ -> GDScript callbacks per 600 frames with their exclusive GDScript CPU time (`CPPSTATS`) · the callbacks of frame F alone (`CPPSTATS1`) |
+| `slowms=MS` | with `perf`: print every frame whose step takes longer than MS (default 40) |
+| `sample=FILE` `sample_from=F` `sample_to=T` `sample_us=N` | DSSampler: sampling profile of the game threads from frame F to T every N us (Windows; report: `tools/test/sampler_report.py FILE DLL`; symbols need the `PROF=1` build of `native/build.sh`) |
+| `dmalog` | print the DMAs the C++ side hands back to GDScript (`DMALOG ch … src … dst … cnt …`) |
+| `swlog=N` · `swlat` | print the first N DS thread switches with their GDScript stacks · DS thread hand-over latency (`SWLAT` every 1000 switches) |
 
 ## QoL / menu / controls
 | Flag | Meaning |

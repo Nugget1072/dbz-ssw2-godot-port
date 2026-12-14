@@ -23,8 +23,10 @@ Commands
   baseline [--tag TAG]        record the baselines from the CURRENT code (do it once on a known-good state, before
                               changing anything) -> local/baselines/TAG/
   pngdiff DIR_A DIR_B         pixel-compare same-named p<frame>.png captures of two runs
-  export                      export the Windows release build into finished/ and copy README / BUGFIXES
-  bench NAME [--mask HEX] [--exe] [--runs N] [--flags "a b"]
+  export [--full]             export the Windows release build into finished/ and copy README / BUGFIXES; the export
+                              carries shells of scripts/gen/ds_game*.gd (part 46: the game runs as C++; the full files
+                              are restored afterwards), --full keeps the GDScript bodies
+  bench NAME [--mask HEX] [--exe] [--shell] [--runs N] [--flags "a b"]
                               CPU cost per game frame (part 46): the hashcheck "fight" scenario headless, uncapped,
                               `turbo perf`; prints menus / fight averages (ms per game frame) and the slowest frame from
                               the PERF lines. --mask F0000 = pinned to 4 E-cores (the Steam Deck stand-in of the round-2
@@ -34,11 +36,15 @@ Commands
                               GDScript build (cpp=0) and as the C++ build with a state hash every frame (from F-N to F,
                               F = the scenario's first differing checkpoint if not given), reports the first differing
                               frame and the main-RAM ranges that differ after it.
-  hashcheck [--record] [--only a,b] [--every N]
+  difflong [--frames N] [--every N] [--only a,b]
+                              the C++ build against the GDScript reference (cpp=0), two instances in parallel, over
+                              N frames (default 50,000) per LONG scenario; DIFFLONG: PASS = all state hashes identical
+  hashcheck [--record] [--only a,b] [--every N] [--flags "a b"] [--shell]
                               the exactness check of performance work (part 46): plays the SCENARIOS below headless
                               (`turbo pipeline=0 ramhash=N`) and compares their STATEHASH lines (whole machine + audio)
                               with local/baselines/hash/<scenario>.txt; --record writes those baselines (from the
                               CURRENT code: record before changing anything). Machine- and GPU-independent.
+                              --shell: with the export shells in place of scripts/gen/ds_game*.gd (restored after).
   clip RUN --from F --to T --out FILE.mp4 [--scale 3] [--crf 18] [--top]
                               MP4 (H.264 + AAC) of a `run --every 1` capture: frames F..T with their part of the run's
                               audio.wav, nearest-neighbour scaled (--top: upper screen only). Needs ffmpeg (PATH or
@@ -412,6 +418,56 @@ def _hashcheck(a):
 
 
 
+# part 46 (audit acceptance, phase 1): the C++ build against the GDScript reference (cpp=0) over a long run per
+# scenario: the scenario's own inputs, then its mashing continued to --frames; two instances in parallel
+LONG = {
+    "fight": (BATTLE_PATH + "," + _FIGHT_ACTS, []),
+    "allstar": (BATTLE_PATH, ["allstar=1", "asp1=0,6,1", "asmseed=4"]),
+    "bossrush": (BATTLE_PATH, ["allstar=1", "bossrush=1", "brstart=15", "asp1=24,0,6", "asmseed=4"]),
+    "endless": (BATTLE_PATH, ["allstar=1", "endless=1", "esseed=7", "asmseed=4"]),
+}
+
+
+def _mash(f0, to):
+    return ",".join([_spam(f0, to, 12, "Y", 3), _spam(f0 + 6, to, 60, "A", 3), _spam(f0 + 200, to, 400, "X+A", 8),
+                     _spam(f0 + 400, to, 500, "R+B", 4), _spam(f0 + 600, to, 700, "R", 60)])
+
+
+def cmd_difflong(a):
+    import threading
+    names = a.only.split(",") if a.only else list(LONG)
+    bad = 0
+    for n in names:
+        inputs, flags = LONG[n]
+        start = 6700 if n == "fight" else 4200
+        f = os.path.join(LOCAL, "runs", "difflong_%s_inputs.txt" % n)
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        open(f, "w").write(_mash(start, a.frames))
+        logs = {}
+
+        def one(mode):
+            logs[mode] = run_game("difflong_%s_%s" % (n, mode), to=a.frames, inputs=inputs, headless=True, fast=True,
+                                  timeout=4 * 3600, flags=["turbo", "pipeline=0", "ramhash=%d" % a.every, "inputs_file=" + f,
+                                                           "cpp=" + mode] + flags)
+        ts = [threading.Thread(target=one, args=(m,)) for m in ("0", "1")]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
+        h = {m: [l.split()[:3] for l in open(logs[m] + ".log", encoding="utf-8", errors="replace") if l.startswith("STATEHASH ")]
+             for m in logs}
+        first = next((i for i in range(min(len(h["0"]), len(h["1"]))) if h["0"][i] != h["1"][i]), None)
+        last = h["0"][-1][1] if h["0"] else "-"
+        if first is None and len(h["0"]) == len(h["1"]) and h["0"]:
+            print("%s: %d/%d state hashes identical (C++ vs GDScript, to %s)" % (n, len(h["1"]), len(h["0"]), last))
+        else:
+            bad += 1
+            print("%s: DIFFERENT (first at %s; %d vs %d hashes)" % (n, h["0"][first][1] if first is not None else "-",
+                                                                   len(h["1"]), len(h["0"])))
+    print("DIFFLONG: %s" % ("PASS" if bad == 0 else "FAIL (%d scenario(s))" % bad))
+    return 1 if bad else 0
+
+
 def cmd_cppdiff(a):
     to, inputs, flags = SCENARIOS[a.scenario]
     near = a.near
@@ -571,6 +627,8 @@ def main():
     q.add_argument("--runs", type=int, default=2); q.add_argument("--flags", default="")
     q = sp.add_parser("cppdiff"); q.add_argument("scenario"); q.add_argument("--near", type=int, default=0)
     q.add_argument("--span", type=int, default=20)
+    q = sp.add_parser("difflong"); q.add_argument("--only", default=""); q.add_argument("--frames", type=int, default=50000)
+    q.add_argument("--every", type=int, default=500)
     q = sp.add_parser("hashcheck"); q.add_argument("--record", action="store_true"); q.add_argument("--only", default="")
     q.add_argument("--every", type=int, default=20); q.add_argument("--flags", default="")
     q.add_argument("--shell", action="store_true")   # with the export shells in place of scripts/gen/ds_game*.gd
@@ -606,6 +664,8 @@ def main():
         return cmd_bench(a)
     elif a.cmd == "cppdiff":
         return cmd_cppdiff(a)
+    elif a.cmd == "difflong":
+        return cmd_difflong(a)
     elif a.cmd == "hashcheck":
         return cmd_hashcheck(a)
     elif a.cmd == "clip":

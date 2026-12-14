@@ -2,8 +2,9 @@
 
 **What this is.** A faithful port of *Dragon Ball Z: Supersonic Warriors 2* (Nintendo DS, the user's European dump,
 code ADBP) to **Godot 4.7.2**: the ARM9 program (3,316 functions) and the ARM7 sound driver were decompiled with Ghidra
-and machine-translated to GDScript, running on an emulated DS (hardware at register level); Godot draws the screens
-from emulated VRAM/registers. Complete and playable; current work: polish, exactness, QoL (single-screen next).
+and machine-translated to GDScript (the reference), and from that to C++ (part 46: what the game runs), on an emulated
+DS (hardware at register level); Godot draws the screens from emulated VRAM/registers. Complete and playable; current
+work: polish, exactness, QoL (single-screen next).
 
 ## Rules (from the user — do not break)
 1. Work only inside this folder (`SupersonicMain`). Anything that must happen elsewhere is written down in
@@ -18,11 +19,16 @@ from emulated VRAM/registers. Complete and playable; current work: polish, exact
    images before claiming anything is fixed. Fix root causes, not symptoms.
 5. `scripts/gen/ds_game.gd` and `ds_game7.gd` are GENERATED — never hand-edit; fix the translator
    (`decomp/tools/ghidra2gd.py`, `decomp/tools/transpile/`), the Ghidra script or the runtime (`scripts/core/`).
-6. HLE only at the CPU/ARM7 boundary (`decomp/tools/transpile/hle_list.py`). Exception: exact native fast paths for
-   memory-pure SDK functions (C++ in `native/src`, translated body kept as fallback, lockstep identical).
+6. HLE only at the CPU/ARM7 boundary (`decomp/tools/transpile/hle_list.py`). Native code (C++ in `native/src`) may run
+   any translated function or runtime path if it is **game-observable exact**: every whole-machine state hash (RAM,
+   I/O, VRAM, palette, OAM, ARM7 WRAM, sound registers, 3D command log, audio) identical to the GDScript reference
+   (`hashcheck`, `difflong`); what is outside that state (renderer caches, timing, debug counters) is listed in
+   DATA_NOTES "Part 46 findings". The GDScript path stays as the fallback / reference (`cpp=0`, per-path flags).
+   The C++ game is generated from `scripts/gen/*.gd` by `decomp/tools/gd2cpp.py` (never hand-edit `native/src/gen*`).
 7. The GDScript and C++ versions of the 3D geometry engine (`scripts/render/ds_gx.gd`, `native/src/ds_gx_native.cpp`)
    must stay output-identical (`tools/cmp_gx.gd`).
-8. After translator/runtime changes rerun the lockstep tests; after renderer changes rerun the capture checks.
+8. After translator/runtime changes rerun `hashcheck` (+ the lockstep tests for the GDScript build); after renderer
+   changes rerun the capture checks.
 9. Every decoded fact goes into `decomp/DATA_NOTES.md` with confidence H/M/L and its ARM9 address.
 10. Before each user task: rewrite the user's prompt into a more detailed brief, send it, then work from it.
     Keep `HANDOFF.md` (the status doc) and this file current when done; deliver the build to `finished/`.
@@ -44,8 +50,11 @@ from emulated VRAM/registers. Complete and playable; current work: polish, exact
 Godot project: `scripts/gen/` translated game · `scripts/core/` DS runtime · `scripts/render/` 2D engines
 (`ds_display.gd`), 3D (`ds_gx.gd`, `ds_render3d.gd`, `shaders/ds_poly.gdshader`), `ds_presenter.gd` ·
 `scripts/game/game_ds.gd` main scene (pacing, input, save, flags) · `scripts/qol/` port additions · `native/` C++
-GDExtension (geometry, mixer, SDK memory functions, FS lookup) → `bin/` · `tools/*.gd` debug tools · `assets_qol/` the
-user's art. `scripts/pilot/` = the Pilot autoload (scripted test input, `pilot=`). The pre-translation hand-built scenes
+GDExtension → `bin/`: the translated game (`src/gen/`, `src/gen7/`, generated) + its runtime (`ds_game_cpp.cpp`: I/O,
+scanline loop, timers, IRQs, DMA, VRAM bus, card, OS reschedule; `ds_game7_cpp.cpp`), geometry, mixer, SDK memory
+functions, FS lookup, sampler · `scripts/gen/ds_game_native.gd` / `ds_game7_native.gd` (generated stubs: GDScript ->
+C++) · `scripts/core/ds_game_fast.gd` (DSGameFast: fast paths, `cpp_start`) · `tools/*.gd` debug tools ·
+`assets_qol/` the user's art. `scripts/pilot/` = the Pilot autoload (scripted test input, `pilot=`). The pre-translation hand-built scenes
 (`scenes/battle/`, `scripts/{battle,ui,audio}/`) were removed in part 44 (git history has them).
 
 ## Run, test, deliver (Claude Code on the user's Windows PC, from part 35 on — details `docs/CLAUDE_CODE.md`)
@@ -63,17 +72,28 @@ user's art. `scripts/pilot/` = the Pilot autoload (scripted test input, `pilot=`
 - Flags go after `--` (`Game.args`): full list `docs/DEBUG_FLAGS.md`. Keys: arrows, X = A, Z = B, S = X, C = Y, A = L,
   D = R, Enter = Start, Backspace = Select, mouse = touch (lower screen), F3 FPS, F11 fullscreen (remappable: CONTROLS).
 - Tests: `docs/TESTING.md`. **Off-identity after every change**: `py tools\test\ssw2.py offcheck` must PASS
-  (battle 21/21 PNGs + 1382 `CHT f` lines, intro 221/221). PNG baselines are per machine: the first session records
+  (battle 21/21 PNGs + 1382 `CHT f` lines, intro 221/221). **State hashes after every runtime / native change**:
+  `py tools\test\ssw2.py hashcheck` must PASS (2,125 checkpoints); `difflong` (C++ vs GDScript, 50,000 frames per
+  scenario) after translator / gd2cpp changes. Speed: `ssw2.py bench NAME --runs 3 [--mask F0000]` (TESTING 37). PNG baselines are per machine: the first session records
   the PC's own (`baseline`, on the delivered state, before any change); CHT lines are machine-independent.
 - **Delivery**: `py tools\test\ssw2.py export` (= `--export-release "Windows Desktop"` → `finished/DBZ_SSW2_Port.exe`,
   copies `docs/PLAYER_README.txt` → `finished/README.txt`, `docs/BUGFIXES.txt` → `finished/BUGFIXES.txt`, `LICENSE` →
   `LICENSE.txt`, `docs/THIRD_PARTY_NOTICES.txt`; export
   templates 4.7.2 needed; close running games first). `docs/BOSS_CHARACTERS.txt` → `finished/` only if changed.
-  Never rebuild the native library (`native/build.sh`, `tools/linux/export.sh`) while a game runs. Then commit (git:
-  check `git status` shows nothing ROM-derived).
+  Never rebuild the native library (`native/build.sh`, `tools/linux/export.sh`) while a game runs. The export carries
+  shells of `scripts/gen/ds_game*.gd` (start-up 1.8 s / 0.27 GB instead of 8.9 s / 1.96 GB) and restores the full files;
+  after it `git status` must show no change in `scripts/gen/`. Then commit (git: check `git status` shows nothing
+  ROM-derived).
 - Linux (cloud / WSL): `tools/linux/env.sh` (GODOT, ROM, SAV, Xvfb), setup `docs/TOOLING.md`; `ssw2.py` works there too.
 
 ## Gotchas
+- Part 46 C++ backend: after a change to `scripts/gen/*.gd`, `scripts/core/ds_game_fast.gd`'s fast paths or a NEW QoL
+  override of a translated function (`f_0xxxxxxx` in `qol_game.gd`), regenerate with `decomp/tools/gd2cpp.py`
+  (commands: `docs/CLAUDE_CODE.md`) and rebuild the DLL, or the C++ side never calls the override (HOOKED list).
+  Windows DLL: Git Bash `cd GodotGame/new-game-project/native && OUT=<dir> bash build.sh`, copy into `bin/` with no game
+  running. The Linux .so is still the part-45 one (Linux runs the GDScript build until it is rebuilt on Linux).
+- An override that only calls `super` while its feature is idle can be gated (`_hook_set(name, live)`, part 46): the
+  C++ side then skips the GDScript round trip. Set the gate wherever the feature's state changes.
 - Godot `--script` tools run before autoloads exist in `_init`; do the work in `_process` (see `parsecheck.gd`).
   Scripts that use classes referring to the `Game` autoload (QoL classes) do not even compile under `--script`: run
   them as a scene (`tools/qol_preview.tscn`).

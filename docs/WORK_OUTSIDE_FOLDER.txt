@@ -128,3 +128,13 @@ Session 1, part 2 (cloud sandbox, Linux) — same rule as above, nothing written
   device code in Chrome (git credentials NOT configured). gh keeps its login in the Windows Credential Manager and
   its settings in %APPDATA%\GitHub CLI\ (outside the folder). Remove with: tools\gh\bin\gh.exe auth logout.
 - Release test copies (downloaded release + a copy of the user's ROM): local/reltest/ (git-ignored).
+
+2026-12-13 (part 46, performance audit; the user approved "all of the toolchain"):
+- Toolchain unpacked into tools/ (all git-ignored, nothing installed system-wide): Ghidra 11.4.2 (tools/ghidra_11.4.2_PUBLIC),
+  a JDK 21 for it (tools/jdk21), llvm-mingw 20260922 UCRT x86_64 (tools/llvm-mingw-20260922-ucrt-x86_64, the same
+  release the Linux cross build uses), CMake 4.5.1 (tools/cmake-4.5.1-windows-x86_64), Ninja (tools/ninja), godot-cpp
+  for Godot 4.7 (tools/godot-cpp). Build output: GodotGame/new-game-project/native/build-windows(-prof)/ and local/.
+- Outside the folder: Ghidra keeps its user settings / caches in %APPDATA%\ghidra and %LOCALAPPDATA%\ghidra (delete
+  them to remove all trace). The user allowed Java (tools\jdk21) through the Windows firewall when Ghidra first
+  started (Windows Defender Firewall -> Allowed apps: remove the "OpenJDK Platform binary" entries to undo).
+- Nothing else outside SupersonicMain (scratch scripts and measurements only in Claude Code's temp scratchpad).

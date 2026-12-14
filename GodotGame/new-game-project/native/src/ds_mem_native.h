@@ -28,6 +28,7 @@ public:
 	static bool copy8(const Array &h, int64_t soff, int64_t doff, int64_t size);
 	// MI_UncompressLZ8: returns the source offset after the data (-1 when out of range)
 	static int64_t uncompress_lz8(const Array &h, int64_t soff, int64_t doff);
+	static void sleep_usec(int64_t usec);
 	// MI_UncompressRL8 (0x020ABF84): returns the source offset after the data (-1 when out of range); _buf
 	// variant for VRAM destinations
 	static int64_t uncompress_rl8(const Array &h, int64_t soff, int64_t doff);

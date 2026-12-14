@@ -3421,3 +3421,33 @@ Evidence: local/runs br1-br3, tn1-tn3, gm1 (ssw2.py; `asdbg tndbg`), preview `to
   0201F2CC, 0201F474-0201F6D8, 020302C0, 02032634, 02032E24, 02033E44) are thin wrappers with no geometry. | H |
 - **Throws**: while a throw sequence runs (thrower in a character action >= 0x85, victim 0x34-0x66) neither fighter's
   frame has collision boxes (V hb4, zoom 4): nothing to draw. | M |
+## Part 46 findings (performance audit: C++ backend, runtime in C++) — V = port verified, C = code read
+- **Thread switches in a fight** (V `swlog`, 5,000-frame battle run): only the launcher (main) thread 0x020E32A4
+  (priority 16) and the sound-stream thread 0x020E2680 (priority 10) alternate, ~0.92 pairs per game frame. The stream
+  thread is woken from the IPC receive interrupt (ARM7 -> ARM9 FIFO message: `ipc_push` -> IRQ -> OS_IrqHandler tail
+  -> OS_RescheduleThread 0x020A9F40), runs ~80 us (P) / ~140 us (E-cores) of work and sleeps again (reschedule back from
+  its thread entry). The CARD worker 0x020E5280 ran once (its job normally runs inline: CARDi_SetTask HLE). | H |
+- **OS_RescheduleThread steps the port runs** (C = DSMachine._os_reschedule, now also ds_game_cpp.cpp os_reschedule):
+  u32 [0x020E31BC - 4] != 0 -> return it (rescheduling disabled); u16 [+4] != 0 or inside an IRQ -> u16 [+0] = 1, return 1;
+  else next = FUN_020AA02C(); next == current (+8) or 0 -> return next; else call the switch callbacks u32 [-0x10] and
+  [+0x10] (cur, next) when non-zero, +8 = next, switch. | H |
+- **DMA fills at scene changes** (V `dmalog`): DMA2 fills RAM from its fill register 0x040000E8 (e.g. 0x800 words at
+  0x02100048, 0x22 words at 0x021026CC / 0x02102A4C / ...; CNT 0x85000xxx = enable, 32-bit, source fixed); DMA3 fills
+  the 3D edge-colour table 0x04000330 (4 words) and the fog table 0x04000360 (0x18 words) from 0x040000EC. | H |
+- **Per-frame call counts in a fight** (V `cppstats`, 600 frames, Goku vs Goku): VRAMCNT A/B/C (0x04000240-242) written
+  ~0.5x per frame each (texture uploads through LCDC), CARDi_SetTask 0x020B1A2C 7-15k per 600 frames, the CARD read
+  loop 0x020B23F0 ~2 per frame, FSi_FindPath 0x020ADF08 214 calls in one scene-change frame, FUN_020A71C8 (sprite
+  drawer, RAINBOW KI hook) ~10 per frame, FUN_02019328 (camera, CAMERA ZOOM hook) ~4.5 per frame, FUN_0202954C (battle
+  frame) 1-2 per frame. | H |
+- **Port runtime conventions the C++ backend relies on** (C): the synthetic stack pointer `_sp` is handed to every C++ ->
+  GDScript callback and restored after it (a callback may change it only while it runs); `DSCoreBase._cpu` (int64 x 8,
+  shared in place with C++) = [0] CPSR I/F bits, [1] in IRQ, [2] IRQ count, [3] VCOUNT, [4] display registers written
+  since the last line capture, [5] card transfer-ready IRQ pending (raised at the next scanline), [6] quit. The SDK's
+  Thumb BIOS wrappers 0x02000000-0x020007FF (`swi n; bx lr`) must be decoded as Thumb (ghidra_DecompAll.java part 46);
+  decoded as ARM the callers lose their r0-r3 arguments. | H |
+- **Exactness definition used for performance work** (part 46, rule 6): the C++ fast paths are "exact" = every
+  whole-machine state hash (RAM, I/O, VRAM, palette, OAM, ARM7 WRAM, sound registers, 3D command log, audio samples)
+  identical to the GDScript reference at every checkpoint (hashcheck 2,125 checkpoints, difflong 50,000 frames per
+  scenario). Excluded from that state, i.e. allowed to differ: renderer caches (`map_gen`, `bank_gen` only key them;
+  part 46 R-01: map_gen now changes only when the VRAM mapping does), timing (no cycle accuracy), the debug
+  counters (`fs_fast`, `CPPSTATS`). No game-observable exclusion ranges were needed. | H |

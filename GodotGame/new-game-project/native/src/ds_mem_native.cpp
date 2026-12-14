@@ -3,7 +3,12 @@
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/variant_internal.hpp>
 
+#include <chrono>
 #include <cstring>
+#include <thread>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 using namespace godot;
 
@@ -25,6 +30,7 @@ inline int64_t s32(int64_t v) { return (int64_t)(int32_t)(uint32_t)(v & 0xFFFFFF
 
 void DSMemNative::_bind_methods() {
 	ClassDB::bind_static_method("DSMemNative", D_METHOD("clear16", "h", "data", "off", "size"), &DSMemNative::clear16);
+	ClassDB::bind_static_method("DSMemNative", D_METHOD("sleep_usec", "usec"), &DSMemNative::sleep_usec);
 	ClassDB::bind_static_method("DSMemNative", D_METHOD("copy16", "h", "soff", "doff", "size"), &DSMemNative::copy16);
 	ClassDB::bind_static_method("DSMemNative", D_METHOD("clear32", "h", "data", "off", "size"), &DSMemNative::clear32);
 	ClassDB::bind_static_method("DSMemNative", D_METHOD("copy32", "h", "soff", "doff", "size"), &DSMemNative::copy32);
@@ -139,6 +145,10 @@ int64_t DSMemNative::uncompress_lz8(const Array &h, int64_t soff, int64_t doff) 
 	remaining = hdr >> 8;
 	// worst case writes: size + 17 bytes (a reference can overshoot by up to 17)
 	if (doff + remaining + 18 > n) return -1;
+	// part 46 (audit B-03): fail BEFORE writing anything. The source is read at most up to 4 + size + one flag byte
+	// per 8 outputs (all literals) + 1, a reference reaches at most 4096 bytes back: with both in range none of the
+	// -1 exits below can be taken, otherwise the translated code runs on untouched memory.
+	if (soff + 4 + remaining + (remaining + 7) / 8 + 2 > n || doff < 4096) return -1;
 	int64_t s = soff + 4, d = doff;
 	while (remaining > 0) {
 		if (s >= n) return -1;
@@ -278,4 +288,23 @@ Array DSMemNative::uncompress_rl8_buf(const Array &h, int64_t soff) {
 	res.append(out);
 	res.append(src_end);
 	return res;
+}
+
+// part 46 (audit B-06): a sleep that Windows does not stretch to its coarse 15.6 ms timer when the window is covered
+// (high-resolution waitable timer); OS.delay_usec is Sleep(ms) there
+void DSMemNative::sleep_usec(int64_t usec) {
+#ifdef _WIN32
+	static thread_local HANDLE t = CreateWaitableTimerExW(nullptr, nullptr, 0x00000002 /* HIGH_RESOLUTION */, TIMER_ALL_ACCESS);
+	if (t != nullptr) {
+		LARGE_INTEGER due;
+		due.QuadPart = -usec * 10;   // relative, 100 ns units
+		if (SetWaitableTimer(t, &due, 0, nullptr, nullptr, FALSE)) {
+			WaitForSingleObject(t, INFINITE);
+			return;
+		}
+	}
+	Sleep((DWORD)((usec + 999) / 1000));
+#else
+	std::this_thread::sleep_for(std::chrono::microseconds(usec));
+#endif
 }

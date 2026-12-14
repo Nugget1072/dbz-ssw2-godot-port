@@ -7,6 +7,14 @@ both reach the overrides. **With a feature off every override just calls `super`
 221/221, btn battle captures + `CHT` lines; docs/TESTING.md). `noqol` uses plain `DSGame`; the lockstep tool always does.
 Overrides run on the game thread inside the scene's own frame; the main thread calls game code only via
 `QoLController.on_game_thread(c)` (→ `DSMachine.inject`, run inside `_vblank_wait`).
+**Part 46 (C++ backend):** the translated game runs as C++; the class chain is QoLGame -> DSGameFast
+(`scripts/core/ds_game_fast.gd`) -> DSGameNative (generated stubs) -> DSGame. The C++ side calls a GDScript override only
+for the functions in DSGameNative's HOOKED list (gd2cpp.py `--hooks` scans qol_game.gd / ds_game_fast.gd): a NEW
+override of a translated function needs gd2cpp regenerated + the DLL rebuilt (CLAUDE.md gotchas). `super.f_x()` from an
+override runs the C++ body. Gating: `_hook_set("f_x", live)` (DSGameFast) switches the C++ round trip into an override
+off while it would only call `super`; QoLGame gates f_020A71C8 (`_w3_set`: RAINBOW KI tint) and f_02019328 (`_zm_gate`
+once per frame from the f_0200077E override: CAMERA ZOOM factor != 1.0), initial state `_hooks_init()`; `hook_gate=0`
+turns gating off. A gate must be set wherever its feature's state changes (else the override is silently skipped).
 RAM addresses / decoded facts: `decomp/DATA_NOTES.md` (index: `decomp/DATA_NOTES_INDEX.md`). History per part:
 `docs/HISTORY.md`. Sections in qol_game.gd are marked `# ---- <NAME> (part N)` — grep for them.
 

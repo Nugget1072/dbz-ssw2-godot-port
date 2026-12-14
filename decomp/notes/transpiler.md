@@ -99,3 +99,21 @@ address space `M` (0x02000000-0x027FFFFF incl. DTCM), so every pointer is the or
   with `&stack0x.. + X` or as `&local_4 + -DAT_x`. The translator adds the literal (largest one) below the
   lowest named offset when laying out the frame (`big` in ghidra2gd.py), so such buffers no longer overwrite
   the callers' frames. The main thread's synthetic stack now starts at 0x027E0200 (15 KiB below STACK_TOP).
+
+## Part 46: C++ backend (`decomp/tools/gd2cpp.py`)
+- Input is the GENERATED GDScript (`scripts/gen/ds_game.gd`, `ds_game7.gd` with `--arm7`), the tested reference, not
+  Ghidra's C: every GDScript construct ghidra2gd emits is mapped 1:1 with GDScript int64 semantics (wrapping + - * <<
+  through uint64, arithmetic >>, integer / and % as GDScript (division by zero = 0 as the runtime's `_div`), `match` /
+  `break` as goto, bounds-checked RAM access with the same out-of-range results). Output: `native/src/gen*/` (chunked
+  .cpp + header with the function table), `scripts/gen/ds_game_native.gd` / `ds_game7_native.gd` (stubs for the
+  functions hand-written GDScript calls: `--refs` dirs; HOOKED = the functions `--hooks` files override).
+- Runtime: `native/src/ds_game_rt.h` / `ds_game7_rt.h` (DSCoreBase / DSCore7Base `_ld` `_st` `_div` …), callbacks into
+  GDScript `_ncb_*` / `_ncb7_*` with the stack pointer handed over and restored. `--shell PATH` writes the export shell
+  (the class with only the referenced names, each an error if ever called).
+- Exactness: `ssw2.py hashcheck` (the C++ build against the baselines recorded from the GDScript build), `difflong`
+  (both builds side by side, 50,000 frames per scenario), `cppdiff` (first differing frame). Any difference is a
+  gd2cpp or runtime bug: fix it there, never in the generated C++.
+- ghidra_DecompAll.java (part 46): the SDK's Thumb BIOS wrappers 0x02000000-0x020007FF are marked Thumb before
+  functions are created; a fresh Ghidra run reproduces 3,295 of 3,316 functions byte for byte, 21 differ only in how
+  veneers resolve (open).
+

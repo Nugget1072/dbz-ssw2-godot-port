@@ -84,7 +84,8 @@ func _map(base: int, b: int, off: int, size: int) -> void:
 
 ## Rebuild the CPU page table and the texture slot table from VRAMCNT (GBATEK "VRAM bank allocation").
 func remap_vram() -> void:
-	map_gen += 1
+	# part 46 (audit R-01): map_gen (the renderer's VRAM-view cache key) changes only when the mapping does
+	var old := [pages.duplicate(true), tex_slots, texpal_slots, bgext_a, objext_a, bgext_b, objext_b]
 	pages.clear()
 	tex_slots = [[], [], [], []]
 	texpal_slots = [[], [], [], [], [], []]
@@ -152,6 +153,8 @@ func remap_vram() -> void:
 					2: _map(0x6600000, i, 0, size)
 					3: objext_b.append([i, 0])
 	dirty_vram = true
+	if old != [pages, tex_slots, texpal_slots, bgext_a, objext_a, bgext_b, objext_b]:
+		map_gen += 1
 	if native:
 		native.hw_pages(_pages_flat())
 
