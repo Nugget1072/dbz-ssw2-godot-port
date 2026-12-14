@@ -1,5 +1,5 @@
 # Two headless game instances on 127.0.0.1: a LAN lockstep battle (`lanbattle=1`, docs/LAN_DESIGN.md 8), then
-# tools/linux/lan_cmp.py on the two `lanhash` logs (exit 0 = gameplay identical every lockstep frame). Part 36.
+# tools/test/lan_cmp.py on the two `lanhash` logs (exit 0 = gameplay identical every lockstep frame). Part 36.
 # The guest runs with another RTC, CAMERA ZOOM 4 and no cheats of its own (it must get the host's by the snapshot).
 # Usage (from the folder root):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\windows\lan_pair.ps1 -tag lan1 -cheats green_demon
@@ -38,5 +38,5 @@ while (-not (Get-NetUDPEndpoint -LocalPort 8082 -ErrorAction SilentlyContinue) -
 $pg = Start-Process -FilePath $godot -ArgumentList $gargs -RedirectStandardOutput "$H\g.log" -RedirectStandardError "$H\g.err" -PassThru -NoNewWindow
 $ok = $ph.WaitForExit(900000) -and $pg.WaitForExit(900000)
 if (-not $ok) { "TIMEOUT: stopping the two instances"; foreach ($p in @($ph, $pg)) { if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force } } }
-& "$repo\tools\Python3.14.8\python.exe" "$repo\tools\linux\lan_cmp.py" "$H\h.txt" "$H\g.txt"
+& "$repo\tools\Python3.14.8\python.exe" "$repo\tools\test\lan_cmp.py" "$H\h.txt" "$H\g.txt"
 "lan_cmp exit $LASTEXITCODE (0 = gameplay identical); logs in $H"

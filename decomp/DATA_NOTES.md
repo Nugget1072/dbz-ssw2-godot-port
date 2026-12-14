@@ -2294,7 +2294,7 @@ GameDS gate / LAN input path / poll / `_acc` clamp / turbo sleep, QoLController 
 open_menu / AUTO PAUSE hooks, QoLBombs `_sin` + game camera, QoLMpPanel `not mp.lan`. Evidence: /tmp/ssw2/lancore_runs
 (run2.sh = two headless turbo instances on 127.0.0.1 with `lanbattle=1`, kill.sh = the guest killed -9 at a lockstep frame,
 run2rt.sh = real-time pacing, mpreg.sh = LOCAL MP flow log; runs s1, full1, imp1, kill1..3, des1, rej, mp_base / mp_cur;
-compare tool tools/linux/lan_cmp.py).
+compare tool tools/test/lan_cmp.py).
 - **Lockstep result** (V): host P1 (inputs = btnrun menus, `laninputs` = research BAT5 + a pause, cheats one_hit_ko +
   infinite_ki, parties 0.5.26 / 0.5.26 and stage 0x0E from STAGE_RESULT) vs guest P2 (rtc 2026-07-15, a Mode Select detour
   and 97 frames later, zoom=4 shadows=1, own settings.cfg with infinite_health; `laninputs` = research P2B): gameplay hash

@@ -7,15 +7,13 @@ for frame 0 (the loaded state) and every following frame.
 """
 import sys, os, json
 sys.path.insert(0, os.path.dirname(__file__))
-from mh import MH, BTN
+from mh import MH, BTN, default_rom, default_sav
 
 MAIN_COUNTER = 0x020DD4C0       # u16 incremented once per NitroMain loop iteration (game logic step)
 OS_THREAD_INFO = 0x020E31BC     # OSThreadInfo (+8 = current thread); see decomp/DATA_NOTES.md
 LAUNCHER_THREAD = 0x020E32A4    # OSThread of NitroMain (context: +0 cpsr, +4 r0-r12, +0x38 sp, +0x3C lr, +0x40 pc+4)
 _REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-import glob as _g
-ROM = os.environ.get("ROM") or (sorted(_g.glob(os.path.join(_REPO, "baseroms", "*.nds"))) or [""])[0]
-SAV = os.environ.get("SAV") or (sorted(_g.glob(os.path.join(_REPO, "baseroms", "*.sav"))) or [""])[0]
+ROM, SAV = default_rom(), default_sav()   # finished/*.nds and the 100 % save (or $ROM / $SAV)
 
 
 def main():

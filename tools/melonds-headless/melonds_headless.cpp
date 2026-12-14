@@ -5,7 +5,7 @@
 //   - read emulated RAM (main RAM, VRAM banks via ARM9 bus reads)
 //   - save/load savestates (melonDS format, compatible with the Qt app's .mlN files)
 //   - read audio output
-// Built in the cloud sandbox against melonDS 1.1 sources; loaded from Python with ctypes (mh.py).
+// Built on Windows (build.sh, llvm-mingw) against the melonDS 1.1 sources; loaded from Python with ctypes (mh.py).
 #include <cstdio>
 #include <cstdarg>
 #include <cstring>
@@ -147,6 +147,9 @@ static std::vector<u8> ReadAll(const char* path) {
     fclose(f); return v;
 }
 
+#ifdef _WIN32   // export only the C API from the DLL (not the whole linked melonDS core)
+#pragma clang attribute push (__attribute__((dllexport)), apply_to = function)
+#endif
 extern "C" {
 int mh_init(const char* rom_path, const char* sav_path, int jit) {
     auto rom = ReadAll(rom_path);
@@ -224,7 +227,7 @@ int mh_polys(s32* out, int max_ints) {
     auto& g3 = g_nds->GPU.GPU3D;
     int n = 0, np = g3.RenderNumPolygons;
     for (int i = 0; i < np; i++) {
-        Polygon* p = g3.RenderPolygonRAM[i];
+        melonDS::Polygon* p = g3.RenderPolygonRAM[i];   // qualified: wingdi.h has a Polygon() too
         int need = 4 + p->NumVertices * 11;
         if (n + need + 1 > max_ints) break;
         out[n++] = p->Attr; out[n++] = p->TexParam; out[n++] = p->TexPalette; out[n++] = p->NumVertices;
@@ -280,3 +283,6 @@ void mh_arm9_regs(u32* out) {
 }
 void mh_verbose(int v) { Platform::g_verbose = v != 0; }
 }
+#ifdef _WIN32
+#pragma clang attribute pop
+#endif

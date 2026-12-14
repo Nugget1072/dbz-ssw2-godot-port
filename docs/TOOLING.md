@@ -1,13 +1,13 @@
 # Tooling — what is needed for which job, and how to set it up
 
-> **Read this part for…** tools already in the folder / a fresh Linux sandbox: first two tables · translation, export
+> **Read this part for…** tools already in the folder: first table (the Linux table is history) · translation, export
 > and delivery commands: Pipelines · sandbox pitfalls: Environment notes · Steam Deck / Proton slowness, pipelining,
 > `perflog` fields: "part 26" · PERFORMANCE MODE, profile numbers, exact speed-ups and their checks: "part 32".
 > Debug flags: docs/DEBUG_FLAGS.md.
 
-The game itself only needs Godot. The reverse-engineering and verification tools run best on Linux (that is
-where they were built: an Anthropic cloud sandbox, Ubuntu 24.04, 2 cores, no GPU). Nothing here is downloaded
-into the game; everything except the user's ROM is open source. Record anything installed outside this folder
+The game itself only needs Godot. The reverse-engineering and verification tools were built in a Linux cloud sandbox
+(parts 1-34: Ubuntu 24.04, 2 cores, no GPU); since part 35 everything runs on the user's Windows PC, and since part 49
+all testing does too (the Linux test scripts were retired). Nothing here is downloaded into the game; everything except the user's ROM is open source. Record anything installed outside this folder
 in `docs/WORK_OUTSIDE_FOLDER.txt`.
 
 ## Already in this folder (Windows)
@@ -16,11 +16,11 @@ in `docs/WORK_OUTSIDE_FOLDER.txt`.
 | Godot 4.7.2 (editor) | `tools/Godot_v4.7.2-stable_win64.exe/` | running/editing/exporting the project |
 | Python 3.14.8 | `tools/Python3.14.8/` | `decomp/tools/*.py` converters (stdlib only) |
 | melonDS 1.1 | `tools/melonDS-1.1-windows-x86_64/` (keys: `tools/melonDS-config/README.txt`) | playing the original side by side |
-| headless melonDS core | `tools/melonds-headless/` (`libmelonds_headless.so`, Linux) | frame-exact references, RAM dumps |
+| headless melonDS core | `tools/melonds-headless/melonds_headless.dll` (part 49; `build.sh` in Git Bash: melonDS 1.1 source → `local/melonds-src`, llvm-mingw, CMake, Ninja) | frame-exact references, RAM dumps (`ssw2.py melon / match / stagecmp / lockstep`) |
 
 Windows export: Godot → Editor → Manage Export Templates → download 4.7.2 (goes to `%APPDATA%\Godot\`).
 
-## Linux toolchain (recreate in a fresh sandbox)
+## Linux toolchain (history: the parts 1-34 cloud sandbox; not needed for testing since part 49)
 | Need | Version used | How |
 |---|---|---|
 | Godot Linux editor | 4.7.2-stable (official build) | github.com/godotengine/godot/releases → `Godot_v4.7.2-stable_linux.x86_64`; set `GODOT=` |
@@ -28,7 +28,7 @@ Windows export: Godot → Editor → Manage Export Templates → download 4.7.2 
 | Display + GL | Xvfb, Mesa (llvmpipe) | `apt install xvfb mesa-utils`; runs use `--rendering-driver opengl3` on `DISPLAY=:99` |
 | Python packages | Pillow, numpy (tests); pycparser + capstone (translator) | `pip install pillow numpy pycparser capstone` (or `CAPSTONE_PY=<capstone>/bindings/python`) |
 | Ghidra | 11.4.2 + OpenJDK 21 | ghidra-sre.org release zip; `GHIDRA=<dir>` for `decomp/tools/transpile/run.sh` |
-| melonDS headless | melonDS 1.1 source + `tools/melonds-headless/melonds_headless.cpp` | `tools/melonds-headless/build.sh` (cmake, ninja, g++) |
+| melonDS headless | melonDS 1.1 source + `tools/melonds-headless/melonds_headless.cpp` | was a Linux .so; part 49: Windows DLL (table above) |
 | Native GDExtension | godot-cpp (master @ 507ed9d8), API JSON from `godot --dump-extension-api`, CMake + Ninja, llvm-mingw 20260922 (UCRT) for the Windows DLL | `GODOT_CPP=… API=… MINGW=… GodotGame/new-game-project/native/build.sh [linux|windows|all]` |
 
 The Windows DLL is linked statically (`-static`): it only imports KERNEL32 and the Universal CRT that ships with
@@ -36,20 +36,21 @@ Windows 10/11. Without the native library the game still runs (GDScript fallback
 
 ## Pipelines
 - **Assets** (reverse-engineering tools + reference): `python3 decomp/tools/build_all.py` → `decomp/extract/`, `assets/`.
-- **Translation**: `tools/linux/regen.sh [gen|ghidra|all]` → `scripts/gen/ds_game.gd` (ARM9);
-  `decomp/tools/transpile/run7.sh` → `ds_game7.gd` (ARM7). Details: `decomp/notes/transpiler.md`.
-- **Lockstep references**: `python3 tools/melonds-headless/lockstep_ref.py` (see its header; large, keep outside git).
+- **Translation**: `decomp/tools/transpile/run.sh` → `scripts/gen/ds_game.gd` (ARM9), `run7.sh` → `ds_game7.gd`
+  (ARM7), in Git Bash. Details: `decomp/notes/transpiler.md`, commands: `docs/CLAUDE_CODE.md`.
+- **Lockstep references**: `tools/melonds-headless/lockstep_ref.py` (see its header; into `local/lockstep_refs/`,
+  git-ignored), then `ssw2.py lockstep` (docs/TESTING.md 4).
 - **Export**: delivery = Windows only: `cd GodotGame/new-game-project && $GODOT --headless --path . --export-release
   "Windows Desktop"` (→ `finished/DBZ_SSW2_Port.exe`), then copy `docs/PLAYER_README.txt` → `finished/README.txt` and
-  `docs/BUGFIXES.txt` → `finished/BUGFIXES.txt`. `tools/linux/export.sh` (native libs for both platforms + Windows and
-  Linux exports into `finished/`) rebuilds `bin/`: never run it (or `native/build.sh`) while any game instance runs.
+  `docs/BUGFIXES.txt` → `finished/BUGFIXES.txt` (= `ssw2.py export`). Never run `native/build.sh` (it rebuilds `bin/`)
+  while any game instance runs. A Linux export (part 49: no script any more) needs the Linux .so rebuilt on Linux.
 - **Delivering to the user's PC from a cloud sandbox**: files over ~25 MB are split, sent, committed into the
   folder and joined there (the exe is ~115 MB); check the MD5 after joining.
 
-## Environment notes (cloud sandbox)
+## Environment notes (cloud sandbox, parts 1-34: history)
 - Each shell call is time-limited (~10 min): run long captures with `nohup … &` and poll.
 - `pkill -f <pattern>` can match and kill your own shell: find PIDs with `ps`/`pgrep` and `kill` them.
-- Xvfb dies when the container restarts; `tools/linux/env.sh` restarts it.
+- Xvfb died when the container restarted (the retired `tools/linux/env.sh` restarted it).
 - Capture mode renders every frame and runs at ~6–8 fps on llvmpipe; the intro run (2,210 frames) takes ~6 min.
 
 ## Session 1 part 26: Proton / Wine performance (Steam Deck report)

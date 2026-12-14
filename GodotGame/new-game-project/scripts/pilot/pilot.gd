@@ -1,7 +1,7 @@
 extends Node
 ## Scripted play-through for automated testing (autoload "Pilot"). Inactive unless launched with
 ##   -- pilot="run:60 press:A:4 shot:name ..." shots=<dir> [scene=res://...]
-## The command syntax is the same as tools/melonds-headless/mhs.py, so one script drives both the
+## The command syntax is accepted by `tools/test/ssw2.py melon` too, so one script drives both the
 ## original (in melonDS) and the port, and the screenshots can be compared frame for frame.
 ##   run:N              advance N frames with no input
 ##   press:A+Right:N    hold the listed DS buttons for N frames (default 4)

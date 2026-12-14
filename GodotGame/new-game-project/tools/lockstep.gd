@@ -1,6 +1,8 @@
-extends SceneTree
+extends Node
 ## Lockstep test of the translated game against reference RAM dumps from the original (melonDS).
-##   godot --headless --path . --script res://tools/lockstep.gd -- ref=<dir> out=<dir> frames=N [rom=...]
+##   godot --headless --path . res://tools/lockstep.tscn -- ref=<dir> out=<dir> frames=N [rom=...] [sav=...]
+## (a scene since part 49: the runtime refers to the Game autoload, which `--script` runs do not have;
+## `py tools/test/ssw2.py lockstep REFDIR` runs it and compares)
 ##   [watch=addr+len,...] [trace=frame,...] [pxilog] [cardlog]
 ## <ref> comes from tools/melonds-headless/lockstep_ref.py. If it has frame_0000.io the game resumes from that
 ## snapshot (taken in NitroMain's vblank wait); a reference made with STATE=boot starts from power-on.
@@ -18,7 +20,7 @@ var args := {}
 var _snap := PackedByteArray()
 
 
-func _init() -> void:
+func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		var kv := a.split("=", true, 1)
 		args[kv[0]] = kv[1] if kv.size() > 1 else "1"
@@ -51,8 +53,8 @@ func _init() -> void:
 	# the clock the reference was made with (tools/melonds-headless freezes the RTC there; the game reads it at
 	# boot), so results do not change from run to run
 	core.arm7.fixed_clock = Time.get_datetime_dict_from_datetime_string(String(args.get("rtc", "2026-01-01T12:00:00")), true)
-	var rom := FileAccess.get_file_as_bytes(String(args.get("rom", _first("baseroms", "nds"))))
-	core.arm7.backup = FileAccess.get_file_as_bytes(String(args.get("sav", _first("baseroms", "sav"))))
+	var rom := FileAccess.get_file_as_bytes(String(args.get("rom", _first("finished", "nds"))))
+	core.arm7.backup = FileAccess.get_file_as_bytes(String(args.get("sav", "res://data/save100.sav")))
 	var io_path := ref.path_join("frame_0000.io")
 	var t0 := Time.get_ticks_usec()
 	var start: Dictionary = {}
@@ -124,7 +126,7 @@ func _init() -> void:
 	print("LOCKSTEP done in %.1f ms; missing functions hit: %s" % [(Time.get_ticks_usec() - t0) / 1000.0,
 		", ".join(core._missing_seen.keys().map(func(a): return "%08x" % a))])
 	print("LOCKSTEP arm7 unknown tags: ", core.arm7.unknown_seen.keys())
-	quit()
+	get_tree().quit()
 
 
 func _ram_now() -> PackedByteArray:
@@ -147,7 +149,7 @@ func _dump(fr: int) -> void:
 	f.close()
 
 
-## first <folder>/*.<ext> of the repository (baseroms/ holds the user's ROM and original save)
+## first <folder>/*.<ext> of the repository (finished/ holds the user's ROM)
 static func _first(folder: String, ext: String) -> String:
 	var root := ProjectSettings.globalize_path("res://").path_join("../..").path_join(folder).simplify_path()
 	var d := DirAccess.open(root)

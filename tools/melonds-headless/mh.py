@@ -1,18 +1,35 @@
 #!/usr/bin/env python3
-"""Python wrapper for libmelonds_headless (frame-exact melonDS 1.1 core).
+"""Python wrapper for melonds_headless.dll (frame-exact melonDS 1.1 core; build.sh). Standard library only.
 
     from mh import MH
     e = MH(rom, sav)
     e.run(300)                         # 300 frames, no input
     e.press(["Start"], frames=4); e.run(60)
-    e.screens().save("x.png")          # 256x384 both screens
+    e.screens().save("x.png")          # 256x384 both screens (pngio.Img)
     e.u32(0x02000000)                  # RAM reads
     e.save_state("s.mst"); e.load_state("s.mst")
 """
-import ctypes, os
-from PIL import Image
+import ctypes, glob, os, sys
 
-LIB = os.environ.get("MH_LIB", os.path.join(os.path.dirname(os.path.abspath(__file__)), "libmelonds_headless.so"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, os.path.join(REPO, "tools", "test"))
+from pngio import Img   # noqa: E402
+
+LIB = os.environ.get("MH_LIB", os.path.join(HERE, "melonds_headless.dll"))
+
+
+def default_rom():
+    """$ROM, else the user's dump in finished/ (any name)."""
+    r = os.environ.get("ROM") or (sorted(glob.glob(os.path.join(REPO, "finished", "*.nds"))) or [""])[0]
+    if not r:
+        raise SystemExit("no ROM: put the dump in finished/ or set ROM=")
+    return r
+
+
+def default_sav():
+    """$SAV, else the 100 % save built into the game."""
+    return os.environ.get("SAV") or os.path.join(REPO, "GodotGame", "new-game-project", "data", "save100.sav")
 BTN = {"A": 0, "B": 1, "Select": 2, "Start": 3, "Right": 4, "Left": 5, "Up": 6, "Down": 7,
        "R": 8, "L": 9, "X": 10, "Y": 11}
 
@@ -74,8 +91,10 @@ class MH:
     def screens(self):
         buf = (ctypes.c_uint32 * (256 * 384))()
         self.lib.mh_get_screens(buf)
-        im = Image.frombuffer("RGBA", (256, 384), bytes(buf), "raw", "BGRA", 0, 1).convert("RGB")
-        return im
+        b = bytes(buf)
+        rgb = bytearray(256 * 384 * 3)
+        rgb[0::3] = b[2::4]; rgb[1::3] = b[1::4]; rgb[2::3] = b[0::4]
+        return Img(256, 384, bytes(rgb))
 
     def read(self, addr, n):
         buf = (ctypes.c_uint8 * n)()

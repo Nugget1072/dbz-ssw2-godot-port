@@ -22,7 +22,7 @@ here; nothing from the old sandbox is required. Start every session with `CLAUDE
 | What | Where / how |
 |---|---|
 | Godot 4.7.2 | already in `tools/Godot_v4.7.2-stable_win64.exe/` (use the `_console.exe` from scripts: it prints output) |
-| Python 3.14 | already in `tools/Python3.14.8/` (stdlib is enough for `tools/test/ssw2.py`; the Linux tools in `tools/linux/` also want `pip install pillow numpy`) |
+| Python 3.14 | already in `tools/Python3.14.8/` (stdlib is enough for `tools/test/ssw2.py` and the melonDS tools; PNG reading / writing: `tools/test/pngio.py`) |
 | Export templates 4.7.2 | Godot editor → Editor → Manage Export Templates → Download (installs to `%APPDATA%\Godot\export_templates\4.7.2.stable\`, outside the folder: note it in `docs/WORK_OUTSIDE_FOLDER.txt`). Already installed on the user's PC (checked part 36) |
 | The ROM | the user's European dump (code ADBP) in `finished/` (any `.nds` name; git-ignored) |
 | The 100% save | `GodotGame/new-game-project/data/save100.sav` (present; git-ignored) |
@@ -53,7 +53,7 @@ also works for `ssw2.py` (stdlib only), but write the full path in scripts.
 | Play / edit in the editor | `tools\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe --path GodotGame\new-game-project` |
 
 Debug flags go after `--` on a game run: full list `docs/DEBUG_FLAGS.md`. Test procedures per feature:
-`docs/TESTING.md` (its `tools/linux/*.sh` scripts are the Linux versions; `ssw2.py` covers the routine ones on Windows).
+`docs/TESTING.md` (every check is an `ssw2.py` command on Windows since part 49; the Linux scripts were retired).
 
 ### Baselines (important)
 `local/baselines/<tag>/` holds what the off-identity check compares against:
@@ -88,7 +88,8 @@ Debug flags go after `--` on a game run: full list `docs/DEBUG_FLAGS.md`. Test p
 ## What lived in the cloud sandbox and where it is now
 | Cloud (Cowork) | Now |
 |---|---|
-| `/tmp/ssw2/env16.sh`, `off23.sh`, `btnrun.sh` | `tools/test/ssw2.py` (`env`, `offcheck`, `run --battle`); Linux: `tools/linux/env.sh`, `cap.sh` |
+| `/tmp/ssw2/env16.sh`, `off23.sh`, `btnrun.sh` | `tools/test/ssw2.py` (`env`, `offcheck`, `run --battle`) |
+| `tools/linux/*.sh` + the melonDS `.so` (part 49: retired) | `ssw2.py melon / match / stagecmp / barcheck / lockstep`, `tools/melonds-headless/melonds_headless.dll`, `tools/test/lan_cmp.py` |
 | `/tmp/ssw2/btn`, `btn.log`, `intro/` (baselines) | `local/baselines/linux-llvmpipe/` (git-ignored) |
 | `/tmp/ssw2/prevbg.png` (menu preview background) | `local/prevbg.png` (git-ignored; `tools/qol_preview.tscn bg=local/prevbg.png`) |
 | `/tmp/ssw2/agent_common.md` (helper brief) | `.claude/agents/ssw2-helper.md` |

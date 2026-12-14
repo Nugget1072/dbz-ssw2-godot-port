@@ -21,9 +21,12 @@ case "$(uname -s)" in
     COMMON="-DDSN_STAMP=$STAMP -DGODOT_CPP_DIR=$GODOT_CPP -DGODOTCPP_CUSTOM_API_FILE=$API -DGODOTCPP_BUILD_PROFILE=$HERE/build_profile.json -DCMAKE_BUILD_TYPE=Release -G Ninja"
     # PROF=1: the same build with debug info (-g), in its own build folder (DSSampler reports: symbols)
     BW="$HERE/build-windows${PROF:+-prof}"
+    # part 49: source paths compiled into the DLL (assert / error messages) relative to the repository, never the
+    # builder's own folder (which names the Windows user)
+    PFX="-ffile-prefix-map=$(cygpath -m "$REPO")=."
     cmake -S "$HERE" -B "$BW" $COMMON -DDS_PLATFORM=windows.x86_64 ${PROF:+-DCMAKE_BUILD_TYPE=RelWithDebInfo} \
       -DCMAKE_C_COMPILER=x86_64-w64-mingw32-clang -DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-clang++ \
-      -DCMAKE_SHARED_LINKER_FLAGS="-static" > /dev/null
+      -DCMAKE_C_FLAGS="$PFX" -DCMAKE_CXX_FLAGS="$PFX" -DCMAKE_SHARED_LINKER_FLAGS="-static" > /dev/null
     cmake --build "$BW" -j8
     mkdir -p "$OUT"
     cp "$BW/libdsnative.windows.x86_64.dll" "$OUT/"

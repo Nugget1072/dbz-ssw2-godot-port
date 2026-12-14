@@ -10,12 +10,10 @@ re-arming after the CPU leaves). Interrupts keep running while the CPU spins, as
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
-from mh import MH
+from mh import MH, default_rom, default_sav
 
 _REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-import glob as _g
-ROM = os.environ.get("ROM") or (sorted(_g.glob(os.path.join(_REPO, "baseroms", "*.nds"))) or [""])[0]
-SAV = os.environ.get("SAV") or (sorted(_g.glob(os.path.join(_REPO, "baseroms", "*.sav"))) or [""])[0]
+ROM, SAV = default_rom(), default_sav()   # finished/*.nds and the 100 % save (or $ROM / $SAV)
 
 
 def w32(e, a, v):

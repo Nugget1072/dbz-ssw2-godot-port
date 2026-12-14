@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ssw2.py - portable test harness for the DBZ SSW2 Godot port (Windows and Linux, Python 3.8+, stdlib only).
+"""ssw2.py - test harness for the DBZ SSW2 Godot port (Windows, the bundled Python 3.14; stdlib only).
 
 Written in part 35 so Claude Code (or a person) can run every routine check from inside SupersonicMain.
 Run from anywhere:  python tools/test/ssw2.py <command> ...
@@ -23,6 +23,21 @@ Commands
   baseline [--tag TAG]        record the baselines from the CURRENT code (do it once on a known-good state, before
                               changing anything) -> local/baselines/TAG/
   pngdiff DIR_A DIR_B         pixel-compare same-named p<frame>.png captures of two runs
+  melon OUTDIR CMD... [--state FILE.mst]
+                              the original game in melonDS 1.1 (frame-exact headless core, tools/melonds-headless/,
+                              RTC frozen like the port's runs): to:F run:N p:KEY[+KEY][:N] t:X:Y[:N] s:NAME
+                              (press: / touch: / shot: = the Pilot's names for p: / t: / s:)
+                              seq:N:COUNT[:FIRST[:PREFIX]] (COUNT x: run N, shot r<i>) w:ADDR:VAL16 save:FILE hp
+                              ko:N:EVERY win:N[:KEY] sheet:a,b,c  -> OUTDIR/NAME.png
+  match REFDIR PORTDIR [--start N] [--quiet]
+                              pair each port capture p<N>.png with the closest melonDS shot r<i>.png (the original
+                              has lag frames) and print the differing pixels + a MATCH summary line
+  stagecmp UP RIGHT NAME      one stage (UP / RIGHT presses on the stage select) in melonDS and in the port, battle
+                              intro every 6th frame, matched (part 9: Korin = 2 0, median 26.4 k px)
+  barcheck DIR [--top 362 --bottom 379]
+                              the scrolling MODE SELECT bar's borders in a capture (frames 2440-2560 of mode select)
+  lockstep REFDIR [--frames N] [--sav FILE] [FLAGS]
+                              the translated game against melonDS RAM dumps (tools/melonds-headless/lockstep_ref.py)
   export [--full]             export the Windows release build into finished/ and copy README / BUGFIXES; the export
                               carries shells of scripts/gen/ds_game*.gd (part 46: the game runs as C++; the full files
                               are restored afterwards), --full keeps the GDScript bodies
@@ -61,7 +76,10 @@ Commands
 Everything this tool writes goes under local/ (git-ignored: captures are ROM-derived pictures).
 Environment overrides: GODOT (Godot 4.7.2 binary; on Windows the *_console.exe), ROM, SAV, SSW2_OUT.
 """
-import os, sys, subprocess, shutil, glob, zlib, struct, time, platform, argparse, contextlib
+import os, sys, subprocess, shutil, glob, zlib, struct, time, platform, argparse, contextlib, json, re
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pngio import read_png, diff_px, Img, sheet   # noqa: E402
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PROJ = os.path.join(REPO, "GodotGame", "new-game-project")
@@ -161,52 +179,19 @@ def run_game(name, every=0, frm=1, to=0, inputs="", flags=(), cfg=None, headless
     return d
 
 
-# ---- PNG decoding (stdlib only) -------------------------------------------------------------------------------------
+# ---- PNG decoding (stdlib only: tools/test/pngio.py) ------------------------------------------------------------
 def png_pixels(path):
-    data = open(path, "rb").read()
-    if data[:8] != b"\x89PNG\r\n\x1a\n":
-        raise ValueError("not a PNG: " + path)
-    pos, idat, w = 8, [], 0
-    while pos < len(data):
-        ln, typ = struct.unpack(">I4s", data[pos:pos + 8])
-        body = data[pos + 8:pos + 8 + ln]
-        if typ == b"IHDR":
-            w, h, depth, ctype = struct.unpack(">IIBB", body[:10])
-            if depth != 8 or ctype not in (2, 6):
-                raise ValueError("unsupported PNG format in " + path)
-            bpp = 3 if ctype == 2 else 4
-        elif typ == b"IDAT":
-            idat.append(body)
-        pos += 12 + ln
-    raw = zlib.decompress(b"".join(idat))
-    stride = w * bpp
-    out, prev, i = bytearray(), bytearray(stride), 0
-    for _ in range(h):
-        f = raw[i]; line = bytearray(raw[i + 1:i + 1 + stride]); i += 1 + stride
-        for x in range(stride):
-            a = line[x - bpp] if x >= bpp else 0
-            b = prev[x]
-            c = prev[x - bpp] if x >= bpp else 0
-            if f == 1: line[x] = (line[x] + a) & 255
-            elif f == 2: line[x] = (line[x] + b) & 255
-            elif f == 3: line[x] = (line[x] + (a + b) // 2) & 255
-            elif f == 4:
-                p = a + b - c; pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
-                line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
-        out += line; prev = line
-    if bpp == 4:   # compare RGB only
-        out = bytearray(v for k, v in enumerate(out) if k % 4 != 3)
-    return w, h, bytes(out)
+    return read_png(path)
 
 
 def same_png(a, b):
     if open(a, "rb").read() == open(b, "rb").read():
         return 0
-    wa, ha, pa = png_pixels(a)
-    wb, hb, pb = png_pixels(b)
+    wa, ha, pa = read_png(a)
+    wb, hb, pb = read_png(b)
     if (wa, ha) != (wb, hb):
         return -1
-    return sum(1 for k in range(0, len(pa), 3) if pa[k:k + 3] != pb[k:k + 3])
+    return diff_px(pa, pb, wa)
 
 
 def cmp_dirs(a, b, frames=None):
@@ -720,6 +705,191 @@ def cmd_clip(a):
     return r
 
 
+# ---- melonDS 1.1 reference (frame-exact headless core: tools/melonds-headless/, part 49 on Windows) ---------------
+def _mh():
+    sys.path.insert(0, os.path.join(REPO, "tools", "melonds-headless"))
+    import mh
+    return mh
+
+
+def melon_run(out, cmds, state=None, quiet=False):
+    """Scripted run of the original game in melonDS; returns the emulator. Commands (see `melon`):
+    to:F  run:N  p:KEY[+KEY][:FRAMES]  t:X:Y[:FRAMES]  s:NAME  seq:N:COUNT[:FIRST[:PREFIX]]  w:ADDR:VAL16
+    save:STATE  hp  ko:N:EVERY  win:N[:KEY]  sheet:a,b,c"""
+    mh = _mh()
+    rom, sav = find_rom(), find_sav()
+    if not rom:
+        sys.exit("no ROM found: put the user's dump in finished/ (any .nds name) or set ROM=")
+    e = mh.MH(rom, sav)
+    if state:
+        e.load_state(state)
+    os.makedirs(out, exist_ok=True)
+
+    def shot(name):
+        e.screens().save(os.path.join(out, name + ".png"))
+        if not quiet:
+            print("shot", name, e.frame)
+
+    def w16(a, v):
+        e.lib.mh_write8(a, v & 0xFF); e.lib.mh_write8(a + 1, (v >> 8) & 0xFF)
+    team = lambda k: 0x021075C8 + k * 0x8E8          # fighter team records (DATA_NOTES): +0x24A = HP
+    alias = {"press": "p", "hold": "p", "touch": "t", "shot": "s"}   # the Pilot's / old mhs.py command names
+    for c in cmds:
+        p = c.split(":")
+        p[0] = alias.get(p[0], p[0])
+        if p[0] == "to":
+            e.run(max(0, int(p[1]) - e.frame))
+        elif p[0] == "run": e.run(int(p[1]))
+        elif p[0] == "p": e.press(p[1].split("+"), int(p[2]) if len(p) > 2 else 4)
+        elif p[0] == "t": e.touch(int(p[1]), int(p[2]), int(p[3]) if len(p) > 3 else 6)
+        elif p[0] == "s": shot(p[1])
+        elif p[0] == "seq":                         # seq:N:COUNT[:FIRST[:PREFIX]] = COUNT x (run N, shot PREFIX<i>)
+            n, cnt = int(p[1]), int(p[2])
+            first = int(p[3]) if len(p) > 3 else 1
+            pre = p[4] if len(p) > 4 else "r"
+            for i in range(first, first + cnt):
+                e.run(n); e.screens().save(os.path.join(out, "%s%d.png" % (pre, i)))
+            if not quiet:
+                print("seq %s%d..%s%d at frame %d" % (pre, first, pre, first + cnt - 1, e.frame))
+        elif p[0] == "w": w16(int(p[1], 16), int(p[2]))
+        elif p[0] == "save": e.save_state(p[1])
+        elif p[0] == "hp":
+            print("HP", e.frame, [(k, e.u8(team(k) + 0x1A), e.s16(team(k) + 0x24A)) for k in range(8)],
+                  hex(e.u32(0x020DE3D0)))
+        elif p[0] == "ko":                          # ko:N:EVERY: N frames, enemy HP zeroed every EVERY frames + A
+            n, ev, t = int(p[1]), int(p[2]), 0
+            while t < n:
+                if e.s16(team(1) + 0x24A) > 0: w16(team(1) + 0x24A, 0)
+                e.press(["A"], 4); e.run(ev - 4); t += ev
+        elif p[0] == "win":                         # win:N[:KEY]: enemy HP 1, ours full, KEY (B) pressed
+            n, key, t = int(p[1]), (p[2] if len(p) > 2 else "B"), 0
+            while t < n:
+                if e.s16(team(1) + 0x24A) > 1: w16(team(1) + 0x24A, 1)
+                w16(team(0) + 0x24A, 0x2968)
+                e.press([key], 3); e.run(9); t += 12
+        elif p[0] == "sheet":
+            sheet([Img.open(os.path.join(out, n + ".png")) for n in p[1].split(",")]).save(os.path.join(out, "sheet.png"))
+        else:
+            sys.exit("melon: unknown command " + c)
+    return e
+
+
+def _num(path):
+    return int(re.findall(r"\d+", os.path.basename(path))[0])
+
+
+def match_dirs(refdir, portdir, start=1, window=400, accept=2000, show=True):
+    """Pairs each port capture p<N>.png with the closest melonDS shot r<i>.png (monotonic search: the original has
+    lag frames while loading, the port does not). Returns [(N, i, differing pixels)]."""
+    refs = {_num(f): f for f in glob.glob(os.path.join(refdir, "r*.png"))}
+    if not refs:
+        sys.exit("no r*.png in " + refdir)
+    nref, cache, res, last = max(refs), {}, [], start
+
+    def ref(i):
+        if i not in cache:
+            cache[i] = read_png(refs[i])[2]
+        return cache[i]
+    for f in sorted(glob.glob(os.path.join(portdir, "p*.png")), key=_num):
+        w, h, px = read_png(f)
+        best = None
+        for i in range(last, min(nref, last + window) + 1):
+            if i not in refs:
+                continue
+            d = diff_px(px, ref(i))
+            if best is None or d < best[0]:
+                best = (d, i)
+            if d == 0:
+                break
+        if best is None:
+            break
+        res.append((_num(f), best[1], best[0]))
+        if show:
+            print("port %5d -> ref %5d  diff px %d" % (_num(f), best[1], best[0]))
+        if best[0] < accept:
+            last = best[1]
+    return res
+
+
+def match_summary(res):
+    ds = sorted(d for _, _, d in res)
+    if not ds:
+        return "MATCH: no frames"
+    return "MATCH: %d frames, %d pixel-identical, total %d px, median %d, max %d" % (
+        len(ds), sum(1 for d in ds if d == 0), sum(ds), ds[len(ds) // 2], ds[-1])
+
+
+def cmd_melon(a):
+    t0 = time.time()
+    e = melon_run(a.out, a.cmds, a.state)
+    print("melon: frame %d, %.1f s -> %s" % (e.frame, time.time() - t0, a.out))
+
+
+def cmd_match(a):
+    res = match_dirs(a.ref, a.port, a.start, show=not a.quiet)
+    print(match_summary(res))
+
+
+def cmd_stagecmp(a):
+    """The same stage in melonDS (from reference/states/st_stagesel.mst) and in the port, battle intro, every 6th
+    frame. Part 9: Korin (2 0) median 26.4 k px (mostly the fighters' idle animation phase)."""
+    st = os.path.join(REPO, "reference", "states", "st_stagesel.mst")
+    if not os.path.exists(st):
+        sys.exit("missing " + st)
+    base = os.path.join(LOCAL, "stagecmp")
+    ref, name = os.path.join(base, "ref_" + a.name), "stagecmp_" + a.name
+    shutil.rmtree(ref, ignore_errors=True)
+    cmds = ["run:30"] + ["p:Up", "run:26"] * a.up + ["p:Right", "run:26"] * a.right + ["p:A", "seq:6:110:0"]
+    melon_run(ref, cmds, st, quiet=True)
+    inp, f = BATTLE_PATH.rsplit(",", 1)[0], 3330         # the battle path up to the stage select
+    for k in ["Up"] * a.up + ["Right"] * a.right:
+        inp += ",%d:%s:4" % (f, k); f += 30
+    inp += ",%d:A:4" % f
+    run_game(name, 6, f + 330, f + 640, inp)
+    res = match_dirs(ref, os.path.join(LOCAL, "runs", name), 0, show=False)
+    with open(os.path.join(base, a.name + "_match.txt"), "w") as o:
+        o.writelines("port %d -> ref %d  diff px %d\n" % r for r in res)
+    print(match_summary(res))
+
+
+def cmd_barcheck(a):
+    """The scrolling MODE SELECT bar: along all 256 columns the top border must be black at row TOP-1, white at TOP,
+    and the bottom border white at BOTTOM, black at BOTTOM+1 (mode select: 362 / 379, as in melonDS)."""
+    yt, yb = a.top, a.bottom
+    checks = ((yt - 1, "k"), (yt, "w"), (yt + 1, "d"), (yb - 1, "d"), (yb, "w"), (yb + 1, "k"))
+    files = sorted(glob.glob(os.path.join(a.dir, "p*.png")), key=_num)
+    nbad = 0
+    for f in files:
+        w, h, px = read_png(f)
+        lum = lambda x, y: (px[(y * w + x) * 3] * 299 + px[(y * w + x) * 3 + 1] * 587 + px[(y * w + x) * 3 + 2] * 114) // 1000
+        bad = [(x, y) for x in range(256) for y, e in checks
+               if (e == "k" and lum(x, y) > 60) or (e == "w" and lum(x, y) < 180) or (e == "d" and lum(x, y) > 150)]
+        if bad:
+            nbad += 1; print(os.path.basename(f), len(bad), bad[:6])
+    print("BARCHECK: frames with misplaced border pixels: %d of %d" % (nbad, len(files)))
+    return 1 if nbad or not files else 0
+
+
+def cmd_lockstep(a):
+    """The translated game against melonDS RAM dumps (references: tools/melonds-headless/lockstep_ref.py)."""
+    out = os.path.join(LOCAL, "lockstep", os.path.basename(os.path.normpath(a.ref)))
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out)
+    cmd = godot_cmd(False) + ["--quit-after", "5", "res://tools/lockstep.tscn", "--", "ref=" + os.path.abspath(a.ref),
+                              "out=" + out, "frames=%d" % a.frames, "rom=" + find_rom(), "sav=" + (a.sav or find_sav())] + a.flags
+    with open(out + ".log", "w", encoding="utf-8", errors="replace") as log:
+        try:
+            subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=a.timeout, cwd=PROJ)
+        except subprocess.TimeoutExpired:
+            log.write("\nssw2.py: TIMEOUT after %d s\n" % a.timeout)
+    lines = open(out + ".log", encoding="utf-8", errors="replace").read().splitlines()
+    for l in [l for l in lines if ("SCRIPT" in l or "ERROR" in l) and "ObjectDB" not in l and "resources still" not in l][:10]:
+        print("  " + l)
+    for l in [l for l in lines if "LOCKSTEP" in l][-3:]:
+        print(l)
+    return subprocess.run([sys.executable, os.path.join(REPO, "decomp", "tools", "lockstep_cmp.py"), a.ref, out]).returncode
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = p.add_subparsers(dest="cmd")
@@ -735,6 +905,14 @@ def main():
     q.add_argument("--tag", default=default_tag())
     q = sp.add_parser("baseline"); q.add_argument("--tag", default=default_tag())
     q = sp.add_parser("pngdiff"); q.add_argument("a"); q.add_argument("b")
+    q = sp.add_parser("melon"); q.add_argument("out"); q.add_argument("cmds", nargs="+"); q.add_argument("--state")
+    q = sp.add_parser("match"); q.add_argument("ref"); q.add_argument("port"); q.add_argument("--start", type=int, default=1)
+    q.add_argument("--quiet", action="store_true")
+    q = sp.add_parser("stagecmp"); q.add_argument("up", type=int); q.add_argument("right", type=int); q.add_argument("name")
+    q = sp.add_parser("barcheck"); q.add_argument("dir"); q.add_argument("--top", type=int, default=362)
+    q.add_argument("--bottom", type=int, default=379)
+    q = sp.add_parser("lockstep"); q.add_argument("ref"); q.add_argument("--frames", type=int, default=18)
+    q.add_argument("--sav", default=""); q.add_argument("--timeout", type=int, default=600); q.add_argument("flags", nargs="*")
     q = sp.add_parser("export"); q.add_argument("--full", action="store_true")   # --full: with the GDScript bodies
     q = sp.add_parser("realtime"); q.add_argument("name"); q.add_argument("--scenario", default="fight")
     q.add_argument("--mask", default=""); q.add_argument("--exe", action="store_true"); q.add_argument("--flags", default="")
@@ -776,6 +954,16 @@ def main():
     elif a.cmd == "pngdiff":
         same, diff, miss = cmp_dirs(a.a, a.b)
         print("identical %d, different %d %s, missing %d" % (same, len(diff), diff[:10], len(miss)))
+    elif a.cmd == "melon":
+        cmd_melon(a)
+    elif a.cmd == "match":
+        cmd_match(a)
+    elif a.cmd == "stagecmp":
+        cmd_stagecmp(a)
+    elif a.cmd == "barcheck":
+        return cmd_barcheck(a)
+    elif a.cmd == "lockstep":
+        return cmd_lockstep(a)
     elif a.cmd == "export":
         return cmd_export(a)
     elif a.cmd == "realtime":

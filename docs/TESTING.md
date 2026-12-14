@@ -3,37 +3,39 @@
 > **Read this part for…** setup + baselines: intro and top of 1-8 (captures vs melonDS, bars, `cmp_gx`, lockstep, GPU,
 > portable build, perf, pacing) · a QoL feature's test: sections 9-24 by part (menu 9, cheats 10-16, zoom 17, weird
 > 18-23, MP 24) · LAN: 25 + docs/LAN_DESIGN.md 8 · performance mode / part 32: docs/TOOLING.md "part 32" Checks.
-> Off-identity baselines every change must keep: intro 221/221, barcheck 0, btn/off23 battle 21/21 PNGs + `CHT f`
+> Off-identity baselines every change must keep: intro 221/221, barcheck 0 (all checks: `ssw2.py`, Windows), btn/off23 battle 21/21 PNGs + `CHT f`
 > lines, headless pacing 59.8. Flag reference: docs/DEBUG_FLAGS.md.
 
-**Part 35: on Windows (Claude Code) use `tools/test/ssw2.py`** (`offcheck`, `baseline`, `run`, `pngdiff`; stdlib only;
-baselines in `local/baselines/<tag>/`; docs/CLAUDE_CODE.md). The `tools/linux/*.sh` scripts below are the Linux
-originals; their `/tmp/ssw2` scratch folder is replaced by `local/` in ssw2.py.
+**All testing runs on Windows with `tools/test/ssw2.py`** (bundled `tools\Python3.14.8\python.exe`, standard library
+only; output in `local/`, git-ignored; docs/CLAUDE_CODE.md). Part 49 retired the Linux tooling (`tools/linux/*.sh`,
+Xvfb, Pillow/numpy; git history has it): the melonDS reference core is now a Windows DLL and every check below is an
+`ssw2.py` command. Older sections still name the retired scripts where they record what was run then.
 
 The rule: a change is done when the port matches the original game, shown with images or RAM dumps — not when
-it "looks right". The ground truth is melonDS 1.1 (frame-exact headless core in `tools/melonds-headless/`).
-All scripts below are in `tools/linux/` (bash + Python 3 with Pillow/numpy; set `GODOT=` to the Godot 4.7.2 Linux
-binary; `ROM`/`SAV` default to `finished/*.nds` and the project's `data/save100.sav` — `tools/linux/env.sh` still checks the
-removed `baseroms/` / `100Save/` first; scratch output in `/tmp/ssw2`). They need an
-X display for the GPU (Xvfb is started automatically). Setup: `docs/TOOLING.md`.
+it "looks right". The ground truth is melonDS 1.1: the frame-exact headless core in `tools/melonds-headless/`
+(`melonds_headless.dll`, built from the unmodified melonDS 1.1 source by `build.sh` in Git Bash; Python wrapper
+`mh.py`). ROM / save default to `finished/*.nds` and the project's `data/save100.sav` (override: `ROM=` / `SAV=`).
 
 ## 1. Frame captures vs melonDS (screens)
-- Port: `tools/linux/cap.sh DIR EVERY TO [FROM] [inputs=...]` → `DIR/p<frame>.png` (both screens, 256x384). The game
-  pauses while each frame is saved, and the RTC is frozen at 2026-01-01 12:00 (the game seeds its RNG from the
-  clock), so runs are deterministic and repeatable.
-- melonDS: `python3 tools/linux/melon.py OUTDIR run:N s:name ...` (optionally `ST=reference/states/<x>.mst`), or
-  `tools/melonds-headless/mhs.py`. The same RTC freeze is built into the core.
-- Match: `python3 tools/linux/match.py REFDIR PORTDIR` pairs each port frame with the closest melonDS frame (the
-  original has lag frames while loading; the port does not) and prints the differing pixel count.
-- Baselines (part 9): intro run `cap.sh DIR 10 2210 10` vs a melonDS run `run:1 s:r<i>` for 2,300 frames → 163 of
-  221 sampled frames pixel-identical, total 216 k px. Stage: `tools/linux/stagecmp.sh 2 0 korin` → median 26.4 k px
-  (mostly fighter animation phase). A change that makes these worse needs a reason.
-- Useful input scripts: mode select `inputs=2141:Start:4,2300:Start:4` (from frame ~2400); Free Battle
-  character select `inputs=2141:Start:4,2396:T128/120:6` ; full stage setup: see `tools/linux/stage.sh`.
+- Port: `ssw2.py run NAME --every N --from F --to T --inputs ...` → `local/runs/NAME/p<frame>.png` (both screens,
+  256x384). The game pauses while each frame is saved, and the RTC is frozen at 2026-01-01 12:00 (the game seeds its
+  RNG from the clock), so runs are deterministic and repeatable.
+- melonDS: `ssw2.py melon OUTDIR CMD... [--state reference/states/<x>.mst]` (`to:F run:N p:KEY t:X:Y s:NAME
+  seq:N:COUNT w: save: hp ko: win: sheet:`; the Pilot's `press:` / `touch:` / `shot:` work too). The same RTC freeze
+  is built into the core. 2,300 frames with a shot each take ~7 s.
+- Match: `ssw2.py match REFDIR PORTDIR` pairs each port frame with the closest melonDS frame (the original has lag
+  frames while loading; the port does not), prints the differing pixel count and a `MATCH:` summary line.
+- Baselines (part 9, reproduced exactly with the Windows core in part 49): intro = the offcheck intro capture
+  (`local/baselines/windows/intro`, frames 10..2210 step 10) vs `ssw2.py melon DIR seq:1:2300` → 163 of 221 sampled
+  frames pixel-identical, total 216 k px. Stage: `ssw2.py stagecmp 2 0 korin` → median 26.4 k px (mostly the
+  fighters' animation phase). A change that makes these worse needs a reason.
+- Useful input scripts: mode select `--inputs 2141:Start:4,2300:Start:4` (from frame ~2400); Free Battle
+  character select `2141:Start:4,2396:T128/120:6`; the stage-select path: `ssw2.py` `BATTLE_PATH` / `cmd_stagecmp`.
 
 ## 2. Scrolling menu bars
-`python3 tools/linux/barcheck.py DIR` on a mode-select capture (frames 2440–2560): the bar's black/white border
-rows must be identical in all 256 columns and every frame (melonDS: rows 362/379 of the 384-row capture).
+`ssw2.py barcheck DIR` on a mode-select capture (`ssw2.py run barcap --every 1 --from 2440 --to 2560 --inputs
+2141:Start:4,2300:Start:4`): the bar's black/white border rows must be identical in all 256 columns and every frame
+(melonDS: rows 362/379 of the 384-row capture). Part 49: 0 of 122.
 
 ## 3. 3D geometry engine
 - GDScript vs C++ parity: capture with `gxdump=FROM:N`, then
@@ -42,16 +44,21 @@ rows must be identical in all 256 columns and every frame (melonDS: rows 362/379
 - `tools/dump_gx.gd gx=... frame=K` prints the triangles sent to the GPU; `tools/bench_gx.gd` benchmarks.
 
 ## 4. Lockstep (CPU/translation correctness)
-`tools/linux/lockstep.sh REFDIR [frames]` runs the translated program against melonDS RAM dumps made by
-`tools/melonds-headless/lockstep_ref.py` and lists differing RAM ranges per frame (`decomp/tools/lockstep_cmp.py`).
-References: `t1` (battle snapshot, 18 frames; known diffs 0x020E18A9 / 0x020E1931 + the sound-stream buffer at 0x022E6400; `LSSAV=` overrides the original save) and `boot`
-(power-on; aligns until the first heavy load, then lag frames). Rerun after any translator/runtime change.
+`ssw2.py lockstep REFDIR [--frames N] [--sav FILE]` runs the translated program (`tools/lockstep.tscn`, a scene since
+part 49: the runtime needs the Game autoload) against melonDS RAM dumps and lists differing RAM ranges per frame
+(`decomp/tools/lockstep_cmp.py`). References: `tools\Python3.14.8\python.exe tools/melonds-headless/lockstep_ref.py
+STATE|boot local/lockstep_refs/NAME "run:6 press:A:4 run:8"`.
+- Battle snapshot (part 49: `reference/states/battle_ready.mst`, the command list above, 18 frames): only the
+  sound-stream buffer at 0x022E6400 differs (ARM7 output, HLE; part-9 notes also list 0x020E18A9 / 0x020E1931).
+- `boot` (power-on, `run:120`): the port aligns at reference frame 99 (melonDS spends 99 frames loading, the port has
+  no lag), then differs in ~340 bytes of SDK data / the 0x023F7xxx system area (HLE'd hardware state).
+Rerun after any translator/runtime change.
 
 ## 5. On the user's GPU (Windows)
-The cloud has no GPU (Mesa llvmpipe), and some bugs only show on real hardware (part 9: texels one row off on an
+Parts 1-34 ran in a cloud without GPU (Mesa llvmpipe); some bugs only show on real hardware (part 9: texels one row off on an
 NVIDIA RTX 4070). Export, then double-click `tools/windows/capture_test.bat`: it writes `finished/cap/p*.png`
-for frames 2440–2560 of mode select. Compare with `cmpdirs.py` against the same frames captured elsewhere
-(part 9: 0 differing pixels between the RTX 4070 and llvmpipe) and run `barcheck.py` on them.
+for frames 2440–2560 of mode select. Compare with `ssw2.py pngdiff` against the same frames captured elsewhere
+(part 9: 0 differing pixels between the RTX 4070 and llvmpipe) and run `ssw2.py barcheck` on them.
 
 ## 6. Portable build
 Copy `finished/` (without the ROM) into an empty folder: the game must show "Game ROM not found" with the
@@ -251,7 +258,7 @@ The release build stdout is only flushed on a clean exit: always pass `quit_at=`
 
 ## 25. Part 30 (LAN multiplayer)
 - Two headless instances on 127.0.0.1 (docs/LAN_DESIGN.md 8): `lanbattle=1` lockstep with different rtc / menu detour /
-  zoom on the guest → `lanhash` identical (tools/linux/lan_cmp.py); full flow `lan=host` / `lan=join:127.0.0.1 lanauto
+  zoom on the guest → `lanhash` identical (tools/test/lan_cmp.py); full flow `lan=host` / `lan=join:127.0.0.1 lanauto
   lanpicks= lanstage=` (two battles, loops, pause paths); impairment `lanlag=80 lanjitter=20 lanloss=10`; kill -9 /
   leave in every stage; `landesync=L`; 10 000-frame battle; 6 rounds heap stable; exported exe under Wine.
 - Off: no session → btn 21/21 + CHT lines, intro 221/221, LOCAL MP flow log identical.
@@ -583,3 +590,17 @@ distinct gameplay hashes. offcheck PASS after all changes.
 LAN (N-01..N-09, X-02): `lan_fuzz.tscn` → `LANFUZZ PASS`; `tools\windows\lan_pair.ps1 -tag x02 -hextra "zoom=0" …` (host
 CAMERA ZOOM 0, guest 4): gameplay / RNG / scene hashes identical every lockstep frame (part 48: 2,600 frames, 480
 distinct gameplay hashes, `lan_cmp exit 0`; the G hash covers non-gameplay RAM such as the RTC and differs as before).
+
+## 40. Part 49 (all testing on Windows)
+The Linux test tooling is retired; the frame-exact melonDS 1.1 core is a Windows DLL
+(`tools/melonds-headless/melonds_headless.dll`, `build.sh` in Git Bash: upstream tag 1.1, llvm-mingw, static) and the
+former shell scripts are `ssw2.py` commands (`melon`, `match`, `stagecmp`, `barcheck`, `lockstep`; sections 1-4).
+`tools/lockstep.gd` runs as a scene (`tools/lockstep.tscn`). Acceptance, all against the cloud-era (Linux) numbers:
+- Intro: `ssw2.py melon local/p49/intro_ref seq:1:2300` (7 s) + `ssw2.py match local/p49/intro_ref
+  local/baselines/windows/intro` → `MATCH: 221 frames, 163 pixel-identical, total 216338 px` (part 9: 163 / 216 k).
+- Stage: `ssw2.py stagecmp 2 0 korin` → median 26,429 px (part 9: 26.4 k).
+- Bars: `ssw2.py run barcap --every 1 --from 2440 --to 2560 --inputs 2141:Start:4,2300:Start:4` + `barcheck` → 0 of 122.
+- Lockstep from `battle_ready.mst` (`run:6 press:A:4 run:8`, 18 frames): only the sound-stream buffer 0x022E6400
+  differs (as documented); from `boot` (`run:120`): aligned at reference frame 99.
+- The savestates in `reference/states/` (made with the Linux core) load in the Windows core; `texdump.py` works
+  (stdlib PNG writer `tools/test/pngio.py`).

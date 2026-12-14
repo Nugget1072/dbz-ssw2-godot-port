@@ -41,7 +41,7 @@ work: polish, exactness, QoL (single-screen next).
 | `decomp/tools/` | ROM extraction, converters, Ghidra script, translator (`ghidra2gd.py`, `transpile/`), lockstep compare |
 | `decomp/DATA_NOTES.md` (+ `DATA_NOTES_INDEX.md`), `decomp/notes/` | knowledge base (never read DATA_NOTES whole: use the index + grep) |
 | `decomp/extract/` | generated: extracted ROM files + translation work dir (git-ignored) |
-| `tools/` | Windows: Godot 4.7.2, Python 3.14.8, melonDS 1.1 (+ config). `test/ssw2.py` portable test harness (Windows + Linux), `melonds-headless/` frame-exact melonDS core (Linux), `linux/` Linux test scripts, `windows/` GPU capture + pace tests + `lan_pair.ps1` (two-instance LAN check) |
+| `tools/` | Windows: Godot 4.7.2, Python 3.14.8, melonDS 1.1 (+ config), build toolchain (llvm-mingw, CMake, Ninja, godot-cpp), Ghidra + JDK. `test/` = `ssw2.py` the test harness (+ `pngio.py`, `lan_cmp.py`, `showcase.py`), `melonds-headless/` frame-exact melonDS 1.1 core (Windows DLL), `windows/` GPU capture + pace tests + `lan_pair.ps1` (two-instance LAN check) |
 | `local/` | git-ignored: test runs (`runs/`), baselines (`baselines/<tag>/`), menu-preview background `prevbg.png`, `release/` (release zip + showcase clips: game footage, never in git) |
 | `.claude/` | Claude Code: `settings.json` (permissions; generated files protected), `commands/` (/brief /offcheck /deliver /handoff), `agents/ssw2-helper.md` |
 | `reference/` | melonDS reference shots; `reference/states/` savestates (git-ignored, ROM-derived) |
@@ -80,11 +80,12 @@ C++) · `scripts/core/ds_game_fast.gd` (DSGameFast: fast paths, `cpp_start`) · 
   copies `docs/PLAYER_README.txt` → `finished/README.txt`, `docs/BUGFIXES.txt` → `finished/BUGFIXES.txt`, `LICENSE` →
   `LICENSE.txt`, `docs/THIRD_PARTY_NOTICES.txt`; export
   templates 4.7.2 needed; close running games first). `docs/BOSS_CHARACTERS.txt` → `finished/` only if changed.
-  Never rebuild the native library (`native/build.sh`, `tools/linux/export.sh`) while a game runs. The export carries
+  Never rebuild the native library (`native/build.sh`) while a game runs. The export carries
   shells of `scripts/gen/ds_game*.gd` (start-up 1.8 s / 0.27 GB instead of 8.9 s / 1.96 GB) and restores the full files;
   after it `git status` must show no change in `scripts/gen/`. Then commit (git: check `git status` shows nothing
   ROM-derived).
-- Linux (cloud / WSL): `tools/linux/env.sh` (GODOT, ROM, SAV, Xvfb), setup `docs/TOOLING.md`; `ssw2.py` works there too.
+- All testing runs on Windows (part 49): melonDS 1.1 reference = `tools/melonds-headless/melonds_headless.dll` (its
+  `build.sh`), `ssw2.py melon | match | stagecmp | barcheck | lockstep` (TESTING 1-4). The Linux test scripts are retired.
 
 ## Gotchas
 - Part 46 C++ backend: after a change to `scripts/gen/*.gd`, `scripts/core/ds_game_fast.gd`'s fast paths or a NEW QoL

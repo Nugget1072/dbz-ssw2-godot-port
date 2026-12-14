@@ -8,7 +8,6 @@ import sys, os, struct, json, pickle
 sys.path.insert(0, os.path.dirname(__file__))
 from mh import MH
 import texdump
-from PIL import Image
 
 
 def find(blobs, probe, minlen=32):
@@ -24,7 +23,8 @@ def find(blobs, probe, minlen=32):
 def main():
     state, frames, eng, outdir = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
     os.makedirs(outdir, exist_ok=True)
-    blobs = pickle.load(open("/tmp/blob_index.pkl", "rb")) if os.path.exists("/tmp/blob_index.pkl") else texdump.build_index()
+    idx = os.path.join(texdump._REPO, "local", "blob_index.pkl")
+    blobs = pickle.load(open(idx, "rb")) if os.path.exists(idx) else texdump.build_index()
     e = MH(texdump.ROM, texdump.SAV); e.load_state(state); e.run(frames)
     e.screens().save(os.path.join(outdir, "_screen.png"))
     g = e.gpu2d(eng)

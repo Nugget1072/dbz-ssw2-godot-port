@@ -7,14 +7,12 @@ usage: texdump.py STATE FRAMES OUTDIR [--index index.pkl]
 import sys, os, struct, json, pickle
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "../../decomp/tools"))
-from mh import MH
-from PIL import Image
+from mh import MH, default_rom, default_sav
+from pngio import Canvas
 
 _REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-import glob as _g
-ROM = os.environ.get("ROM") or (sorted(_g.glob(os.path.join(_REPO, "baseroms", "*.nds"))) or [""])[0]
-SAV = os.environ.get("SAV") or (sorted(_g.glob(os.path.join(_REPO, "baseroms", "*.sav"))) or [""])[0]
-EXT = os.environ.get("EXT", "/home/claude/work/ext")
+ROM, SAV = default_rom(), default_sav()   # finished/*.nds and the 100 % save (or $ROM / $SAV)
+EXT = os.environ.get("EXT", os.path.join(_REPO, "decomp", "extract"))   # build_all.py output (fs/)
 
 
 def tp_decode(t):
@@ -48,7 +46,7 @@ def decode_tex(img, pal, tp, palbase):
     nbytes = w * h * bpp // 8
     raw = img[off:off + nbytes]
     pb = palbase * (8 if fmt == 2 else 16)
-    out = Image.new("RGBA", (w, h)); px = out.load()
+    out = Canvas(w, h); px = out.load()
     for y in range(h):
         for x in range(w):
             i = y * w + x
@@ -91,7 +89,7 @@ def build_index():
 def main():
     state, frames, outdir = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     os.makedirs(outdir, exist_ok=True)
-    idx_path = "/tmp/blob_index.pkl"
+    idx_path = os.path.join(_REPO, "local", "blob_index.pkl")
     if os.path.exists(idx_path): blobs = pickle.load(open(idx_path, "rb"))
     else:
         blobs = build_index(); pickle.dump(blobs, open(idx_path, "wb"))

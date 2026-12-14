@@ -445,7 +445,7 @@ source text (dev) or the exported `.gdc` scripts (exports), `res://data/build_id
 the exit frame (FUN_02001014 reseeds the RNG from the RTC there) has no checksum; input packets are 24 + 7·n bytes and resent
 at most every 15 ms (plus one per new record: a resend per turbo iteration flooded ENet); the abort injects START only in
 battle state 7 (A in 0x0F+ except 0x11) and `f_0201546c` returns 4 as soon as the pause menu takes input (sub-state 1);
-the compare tool is `tools/linux/lan_cmp.py`.
+the compare tool is `tools/test/lan_cmp.py`.
 Part 31 additions (9.3): `session_id` (0 = none; host: random at HELLO, WELCOME "session"), `flow` (the proposal both are in),
 `start_info` (the STAGE_RESULT the running battle started on), `battle_fresh(info = battle_info)` (sid / flow / round are this
 session's), `battle_redirect()` / `request_room(why)` (QoLGame's 5 → 7 redirect, game thread), `rem_where` (the other's last
@@ -456,7 +456,8 @@ it as CONNECTION REFUSED); notices "OUT OF STEP" / "BATTLE STOPPED".
 
 ---------------------------------------------------------------------------------------------------------------
 ## 8. Test harness (research question 6)
-- Two Godot processes on this machine, headless, localhost; each with its own settings / save / name:
+- Two Godot processes on this machine, headless, localhost; each with its own settings / save / name (on Windows
+  `tools/windows/lan_pair.ps1` runs this whole sequence; the sketch below is the shape of it):
 ```
 H=/tmp/ssw2/<you>_lan; mkdir -p $H; cp "$SAV" $H/h.sav; cp "$SAV" $H/g.sav
 $GODOT --headless --fixed-fps 60 --path $PROJ res://scenes/GameDS.tscn -- nds=$ROM sav=$H/h.sav save=$H/h.out.sav \
@@ -464,7 +465,7 @@ $GODOT --headless --fixed-fps 60 --path $PROJ res://scenes/GameDS.tscn -- nds=$R
   laninputs=<P1 battle input, frames relative to lockstep L> lanhash=$H/h.txt lanquit=2600 cheats=… > $H/h.log 2>&1 &
 $GODOT … sav=$H/g.sav qolcfg=$H/g.cfg … lan=join:127.0.0.1:8082 lanname=GUEST lanauto lanpicks=5.0 lanstage=3 \
   laninputs=<P2's own input> lanhash=$H/g.txt lanquit=2600 rtc=2026-07-15T09:41:27 > $H/g.log 2>&1
-python3 tools/linux/lan_cmp.py $H/h.txt $H/g.txt        # first differing lockstep frame (gameplay hash + G block)
+python tools/test/lan_cmp.py $H/h.txt $H/g.txt        # first differing lockstep frame (gameplay hash + G block)
 ```
   Kill only the PIDs you started. Give the guest a different `rtc=`, a menu detour in `inputs=` and other local settings
   (`zoom=4 shadows=1`) to prove the sync; use different cheats on the two sides to prove the snapshot (the guest's must

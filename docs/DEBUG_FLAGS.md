@@ -155,7 +155,7 @@ Verified against `scripts/` + `tools/` (part 32). Procedures that use them: `doc
 | `laninputs=L:Btn[+Btn\|T<x>/<y>]:N` · `lanpicks=a.b.c[@D]` · `lanstage=ICON[@D]` · `lanrounds=N` · `lanleave=K` | scripted LAN input / picks / stage / rounds / leave |
 | `landelay=N` · `lanlag=MS` · `lanjitter=MS` · `lanloss=PCT` · `lanimpseed=N` | input delay / network impairment |
 | `landbg` · `lanmenudbg` · `pingdbg` · `lanpace` | protocol + lockstep log (`POINT <name>`) / menu debug / one line per pong / `LANP` pace line per 60 lockstep frames |
-| `lanhash=FILE` | per-lockstep-frame hashes for `tools/linux/lan_cmp.py` |
+| `lanhash=FILE` | per-lockstep-frame hashes for `tools/test/lan_cmp.py` |
 | `lanquit=L` · `landesync=L` | quit / corrupt one HP at lockstep frame L |
 | `lanbuild=S` · `lanrom=S` | fake build id / ROM MD5 (reject tests) |
 | `lanpanel=0` · `lanthread=0` | no guest panel / no network thread |

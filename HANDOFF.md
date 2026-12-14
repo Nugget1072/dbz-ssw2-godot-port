@@ -1,6 +1,6 @@
 # HANDOFF — state of the port
 
-_Last updated: 2026-12-14 (part 48 — audit round 3: X-01 C++ stage-scroll exactness fix, 12-scenario hash net + cppsweep, safe player files, window sizes, cheat / LAN fixes, effects as display lists, PERFORMANCE retired; part 47 — audit leftovers: translator fixes + unit tests, LAN robustness, clean exit, renderer; part 46 — performance audit: the game runs as C++, start-up 1.8 s; part 45 — HITBOXES setting; part 44 — release clean-up, README / release notes, showcase clips; part 43 — gamemodes BOSS RUSH and TOURNAMENT; part 42 — POWERS before CHALLENGES, slower Dragon Balls, cheats NONDIRECTIONAL, Z-VANISH, BODY CHANGE, cheat-mix bug hunt in local MP + LAN; part 41 — cheats VAMPIRE, TIME SKIP, DRAGON BALL HUNT, new cheat page POWERS, marker / bomb sizes fixed; part 40 — RANDOMIZER ultimates fixed, FLIGHTLESS jump, SMASH KNOCKBACK off camera, cheats HOT POTATO + RICOCHET KI; part 39 ULTRA INSTINCT etc.; part 38 ENDLESS; parts 36-37 were the first Claude Code
+_Last updated: 2026-12-14 (part 49 — all testing on Windows: melonDS reference core as a Windows DLL, Linux test scripts retired, build paths scrubbed from the DLLs and the unpushed history, local/ cleaned; part 48 — audit round 3: X-01 C++ stage-scroll exactness fix, 12-scenario hash net + cppsweep, safe player files, window sizes, cheat / LAN fixes, effects as display lists, PERFORMANCE retired; part 47 — audit leftovers: translator fixes + unit tests, LAN robustness, clean exit, renderer; part 46 — performance audit: the game runs as C++, start-up 1.8 s; part 45 — HITBOXES setting; part 44 — release clean-up, README / release notes, showcase clips; part 43 — gamemodes BOSS RUSH and TOURNAMENT; part 42 — POWERS before CHALLENGES, slower Dragon Balls, cheats NONDIRECTIONAL, Z-VANISH, BODY CHANGE, cheat-mix bug hunt in local MP + LAN; part 41 — cheats VAMPIRE, TIME SKIP, DRAGON BALL HUNT, new cheat page POWERS, marker / bomb sizes fixed; part 40 — RANDOMIZER ultimates fixed, FLIGHTLESS jump, SMASH KNOCKBACK off camera, cheats HOT POTATO + RICOCHET KI; part 39 ULTRA INSTINCT etc.; part 38 ENDLESS; parts 36-37 were the first Claude Code
 sessions on the user's PC; part 35 was the last Cowork part: `docs/CLAUDE_CODE.md`)._ Start with `CLAUDE.md` (rules, map, commands).
 Per-part history: `docs/HISTORY.md`.
 
@@ -29,7 +29,7 @@ functions (off = `super`), `QoLController` + `QoLMenu` etc. (`docs/QOL_ARCHITECT
 ## Verified (with proof — methods in docs/TESTING.md; parts 11-16 evidence in docs/HISTORY.md)
 | Area | Proof |
 |---|---|
-| Battle logic frame-exact | lockstep from a battle snapshot: RAM identical except known sound-stream bytes |
+| Battle logic frame-exact | lockstep from a battle snapshot: RAM identical except known sound-stream bytes (re-run on Windows in part 49) |
 | Boot → intro → title | 163/221 sampled frames pixel-identical with melonDS, rest within a few hundred px (3D edge rules) |
 | Menus, Story, Z-Battle, Maximum, Free Battle | side-by-side captures vs melonDS; scripted input runs to battle |
 | Stages | `stagecmp.sh` per stage (Korin median 26.4 k px, mostly fighter animation phase) |
@@ -327,7 +327,7 @@ cheats, one with Kid Gohan (not SSJ2 Gohan) parrying Final Boss SSJ Goku's whole
 - `local/` pruned on the user's request (~1.8 GB of old runs); kept: baselines, release zip, research notes, prevbg.png,
   the history-rewrite bundle. Not done: a LICENSE (the user's decision).
 - For a public release later: `scripts/gen/` is a machine translation of the game's program code (kept by the user's
-  decision, part 37); `tools/melonds-headless/libmelonds_headless.so` is a GPL-3 build of melonDS (its source is
+  decision, part 37); `tools/melonds-headless/melonds_headless.dll` (part 49; was the Linux .so) is a GPL-3 build of melonDS (its source is
   upstream; a public repo should say so).
 
 ## Part 45: HITBOXES setting (2026-10-21) — DONE
@@ -466,3 +466,39 @@ Checks (TESTING 39): hashcheck PASS (12 scenarios, 4,155), cppsweep PASS (69), o
 lan_cmp 0, LANFUZZ PASS, PORTFILES PASS, exported-exe player-file checks (damaged files, no settings, read-only
 folder) OK, C-01 run OK, records page preview (Easy / Normal / Hard; `y` built from the font's strokes).
 Next: user test of the new build (window sizes on their screen, a LAN session, a real gamepad unplug).
+
+## Part 49: all testing on Windows + privacy fix + clean-up (2026-12-14) — DONE
+User: use a Windows build of the melonDS core instead of the Linux one, so all testing runs on Windows; then clean the
+folder of anything not needed.
+- **melonDS 1.1 headless core as a Windows DLL**: `tools/melonds-headless/melonds_headless.dll`, built by its `build.sh`
+  in Git Bash from the unmodified upstream source (tag 1.1, cloned into `local/melonds-src`, git-ignored) with the
+  toolchain in `tools/` (llvm-mingw, CMake, Ninja; static: imports only KERNEL32 + UCRT; exports only the 23 `mh_*`
+  functions). `mh.py` and the research scripts (texdump, bgdump, breakref, lockstep_ref) need only the standard
+  library now (`tools/test/pngio.py`: PNG read / write, C-speed pixel diff); their ROM / save defaults are
+  `finished/*.nds` and `data/save100.sav`.
+- **The Linux scripts are `ssw2.py` commands**: `melon` (scripted melonDS run; also takes the Pilot's press: / touch: /
+  shot:), `match`, `stagecmp`, `barcheck`, `lockstep`. `tools/lockstep.gd` runs as a scene (`tools/lockstep.tscn`; as
+  a `--script` it no longer compiled since the runtime refers to the Game autoload). `lan_cmp.py` moved to
+  `tools/test/` (`lan_pair.ps1` updated). Retired (git history keeps them): `tools/linux/` (env / Xvfb, cap, stage,
+  stagecmp, match, cmpdirs, barcheck, lockstep, the outdated qoltest menu scripts, regen / export wrappers),
+  `decomp/tools/melon_harness.py`, `mhs.py`, the Linux .so of the core.
+- **Acceptance (TESTING 40)**, all equal to the cloud-era Linux numbers: intro 163 / 221 frames pixel-identical with
+  melonDS, 216,338 px in total (part 9: 163 / 216 k); `stagecmp 2 0 korin` median 26,429 px (26.4 k); barcheck 0 / 122;
+  lockstep from `battle_ready.mst` with an A press: only the sound-stream buffer 0x022E6400 differs; boot lockstep
+  aligns at reference frame 99; the Linux-made savestates load.
+- **Privacy fix**: the game DLL built on the PC since part 46 carried the builder's absolute folder (which names the
+  Windows user) in assert / error strings; the part-48 sweep had only searched text. Both build scripts now pass
+  `-ffile-prefix-map=<repo>=.` (`native/build.sh` Windows branch, `melonds-headless/build.sh`); the rebuilt DLLs
+  contain no such path. The 12 unpushed commits holding older DLL copies were rewritten on the user's decision:
+  in each DLL copy the path was replaced by a same-length placeholder (nothing else changed: messages, dates,
+  authors and all other files identical, verified commit by commit), old objects pruned (`reflog expire` + `gc`),
+  backup bundles deleted (also the three part-37 bundles, user's decision). A scan of every blob of the unpushed
+  history and of `finished/` finds no user name or email. Everything on GitHub was already clean.
+- **Clean-up** (user: scratch only): `local/` keeps baselines, regen2 / regen7, native_api, melonds-src, release,
+  dl (toolchain zips), prevbg.png, research notes; deleted ~2.5 GB of runs, lockstep dumps, release-test unpacks,
+  clones, old generation / DLL experiments, LAN logs, export temp files. Kept outside: `audit/` (incl. its runs),
+  `native/build-windows-prof`, `decomp/extract`, `reference/`.
+Checks: HASHCHECK PASS (12 scenarios, 4,155, with the rebuilt DLL), offcheck PASS, export OK (`finished/` DLL = `bin/`,
+`scripts/gen` unchanged).
+Next: unchanged from part 48 (user test of the new build). The Linux game library (.so) is still the part-45 one; it
+only matters for a native Linux build.
